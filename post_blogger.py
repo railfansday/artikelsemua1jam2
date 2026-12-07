@@ -1,6 +1,8 @@
 import json
 import os
+import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -22,6 +24,14 @@ def require_env(name: str, optional: bool = False) -> str:
         print(f"ERROR: Environment variable '{name}' belum diatur.")
         sys.exit(1)
     return val
+
+
+def sanitize_blog_id(raw_blog_id: str) -> str:
+    match = re.search(r"\d+", raw_blog_id)
+    if not match:
+        print(f"ERROR: Tidak ditemukan angka ID blog yang valid pada nilai: {raw_blog_id!r}")
+        sys.exit(1)
+    return match.group(0)
 
 
 def load_lines(filepath: str) -> list[str]:
@@ -92,7 +102,10 @@ def generate_article_with_gemini(niche: str, api_key: str) -> tuple[str, str]:
         '{"title": "Judul Artikel Menarik & SEO", "content": "<p>Paragraf pembuka...</p><h2>Subjudul</h2><p>Isi...</p>"}'
     )
 
-    url = f"[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=){urllib.parse.quote(api_key)}"
+    url = (
+        "[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)"
+        f"gemini-2.5-flash:generateContent?key={urllib.parse.quote(api_key)}"
+    )
     body = json.dumps(
         {
             "contents": [{"parts": [{"text": prompt}]}],
@@ -118,7 +131,6 @@ def generate_article_with_gemini(niche: str, api_key: str) -> tuple[str, str]:
         .strip()
     )
 
-    # Bersihkan blok kode jika model tetap membungkus dengan ```
     if raw_text.startswith("```"):
         lines = raw_text.splitlines()
         if lines[0].startswith("```"):
@@ -156,8 +168,9 @@ def publish_to_blogger(
     labels: list[str],
     is_draft: bool,
 ) -> dict:
+    clean_blog_id = sanitize_blog_id(blog_id)
     query = "?isDraft=true" if is_draft else ""
-    url = f"[https://www.googleapis.com/blogger/v3/blogs/](https://www.googleapis.com/blogger/v3/blogs/){urllib.parse.quote(blog_id)}/posts{query}"
+    url = f"https://www.googleapis.com/blogger/v3/blogs/{clean_blog_id}/posts{query}"
 
     payload = {
         "kind": "blogger#post",
@@ -190,7 +203,8 @@ def main() -> None:
     client_id = require_env("BLOGGER_CLIENT_ID")
     client_secret = require_env("BLOGGER_CLIENT_SECRET")
     refresh_token = require_env("BLOGGER_REFRESH_TOKEN")
-    blog_id = require_env("BLOG_ID")
+    raw_blog_id = require_env("BLOG_ID")
+    blog_id = sanitize_blog_id(raw_blog_id)
 
     gemini_api_key = require_env("GEMINI_API_KEY", optional=True)
     post_status = require_env("POST_STATUS", optional=True).upper() or "LIVE"
