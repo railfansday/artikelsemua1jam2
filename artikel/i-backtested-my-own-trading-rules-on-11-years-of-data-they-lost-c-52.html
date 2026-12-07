@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.</title>
+    <meta name="description" content="Sources indicate that TL;DR: I built swing-trading rules from moving averages and high/low flow, scored on three conditions with a minimum reward-to-risk. ">
+    <meta name="keywords" content="backtested, trading, rules, years, data, they">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/i-backtested-my-own-trading-rules-on-11-years-of-data-they-lost-c-52.html">
+    <meta property="og:title" content="I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.">
+    <meta property="og:description" content="Sources indicate that TL;DR: I built swing-trading rules from moving averages and high/low flow, scored on three conditions with a minimum reward-to-risk. ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj9xb7rybyk7eo767eb42.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/i-backtested-my-own-trading-rules-on-11-years-of-data-they-lost-c-52.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj9xb7rybyk7eo767eb42.png"], "datePublished": "2026-12-07T02:41:30", "dateModified": "2026-12-07T02:44:17.798653", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/i-backtested-my-own-trading-rules-on-11-years-of-data-they-lost-c-52.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/i-backtested-my-own-trading-rules-on-11-years-of-data-they-lost-c-52.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that TL;DR: I built swing-trading rules from moving averages and high/low flow, scored on three conditions with a minimum reward-to-risk. Before risking real money, I backtested them on 11 years of daily data. Out of sample: 115 trades, 30% win rate, −0.343R average, −39.47R total. "}}, {"@type": "Question", "name": "What are the key details about I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that verified December 6, 2026. All figures below come from my own backtest files; this is a record of a measurement, not trading advice."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T02:41:30">
+    <meta property="article:modified_time" content="2026-12-07T02:44:17.798653">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.">
+    <meta name="twitter:description" content="Sources indicate that TL;DR: I built swing-trading rules from moving averages and high/low flow, scored on three conditions with a minimum reward-to-risk. ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj9xb7rybyk7eo767eb42.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 3 min read (654 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.%20https://railfansday.github.io/artikelsemua1jam2/artikel/i-backtested-my-own-trading-rules-on-11-years-of-data-they-lost-c-52.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly.&url=https://railfansday.github.io/artikelsemua1jam2/artikel/i-backtested-my-own-trading-rules-on-11-years-of-data-they-lost-c-52.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that TL;DR: I built swing-trading rules from moving averages and high/low flow, scored on three conditions with a minimum reward-to-risk.</li><li style='margin-bottom:6px;'>Industry observers note that verified December 6, 2026.</li><li style='margin-bottom:6px;'>Recent findings suggest that the rules were a hand-built swing system: trend scored on three votes (moving averages, high/low flow, Dow structure), with entry triggers for pullbacks, breakouts, and follow-through, and a minimum reward-to-risk of 1.5.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-52"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-52"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-52"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="I Backtested My Own Trading Rules on 11 Years of Data. They Lost Cleanly." loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj9xb7rybyk7eo767eb42.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-52">Sources indicate that TL;DR: I built swing-trading rules from moving averages and high/low flow, scored on three conditions with a minimum reward-to-risk. Before risking real money, I backtested them on 11 years of daily data. Out of sample: 115 trades, 30% win rate, −0.343R average, −39.47R total. The rules are frozen; only paper trading continues. The more durable lesson was not the loss — it was a +61R profit that turned out to be a bug in my simulator.</p>
+<p>Industry observers note that verified December 6, 2026. All figures below come from my own backtest files; this is a record of a measurement, not trading advice.</p>
+<p>Recent findings suggest that the rules were a hand-built swing system: trend scored on three votes (moving averages, high/low flow, Dow structure), with entry triggers for pullbacks, breakouts, and follow-through, and a minimum reward-to-risk of 1.5. One trade risks at most 0.5% of capital.</p>
+<p>Recent findings suggest that I fixed the test conditions before looking at results: Dukascopy daily bars, January 2015 to November 2026 (about 3,100 bars per pair), three pairs (USD/JPY, EUR/JPY, EUR/USD), costs included, no look-ahead, and a strict development/validation split. Bad results were not to be discarded — that discipline was the whole point.</p>
+<p>Out-of-sample results (the validation period, never used for tuning):.</p>
+<p>Recent findings suggest that removing the entry gate and taking every signal did not save it: 698 trades, −32.10R. Adding a weekly-trend filter did not rescue it either.</p>
+<p>The classical benchmark — Donchian channel plus moving-average trend following, same pairs, same period — also lost: 242 trades, −28.42R. So daily trend following was swimming against the tide in this period and these pairs. But that does not excuse my rules: per trade, the benchmark averaged −0.117R while mine averaged −0.343R, roughly 3x worse. The environment explains part of the loss; the rules themselves explain the rest.</p>
+<p id="sec-mid-52">Midway through testing, one run showed a large profit of about +61R. It looked like the entry gate had been discarding +61R of winners. It had not.</p>
+<p>Sources indicate that the cause was a bug in my split-exit simulator: in looks where the first partial-exit level sat further away than the final target, the simulator booked an impossible profit. Fixing the bug and re-running made the +61R disappear. The corrected rejected-signal group was 654 trades at −21.67R — roughly zero to slightly negative, not a pile of discarded winners.</p>
+<p>Industry observers note that that experience stuck with me more than the loss itself: when a backtest suddenly looks much better, suspect the simulator before celebrating the rules. I hit the same class of trap again later, in a different test, over how to count days when price touched both the stop and the target (counting them as "skipped" silently deletes losers). Test methodology moves results as much as the rules being tested.</p>
+<p>The rules were frozen as "no confirmed edge" and moved to paper trading only — record-keeping, no real money.</p>
+<p>In a recent development, A different shape tested under the same discipline did survive: a mean-reversion type (200-day moving-average direction plus RSI(2) extremes, trading against the move). It was positive in both the development and validation periods, across all pairs — the first shape to survive. Narrowing its stop from 2×ATR to 1.5×ATR then beat the current version in both periods (development +0.213R vs +0.158R; validation +0.134R vs +0.066R), so it was adopted — with the caveat that the difference is under one standard error and not decisive, and it will be re-evaluated once 10 forward paper-trade exits accumulate.</p>
+<p>This is not a story about a winning method. It is a measurement memo:.</p>
+<p>If a plausible-looking rule loses cleanly when measured properly, that is a useful result. It costs far less than finding out with real money.</p>
+<p id="sec-end-52">According to recent reports, by Fujiko P. hD — Sukoshi Fushigi na AI Travel. Japanese original: note (link to be added on publication).</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="28-years-later-ocarina-of-times-saddest-line-is-still-the-best-in-18.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">28 Years Later, Ocarina of Time’s Saddest Line Is Still the Best in Zelda History</a></li><li><a href="24x-national-exchange-launches-235-trading-delivering-on-its-visi-29.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">24X National Exchange Launches 23/5 Trading, Delivering on Its Vision for Around-the-Clock U.S. Equities</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/fujikophd/i-backtested-my-own-trading-rules-on-11-years-of-data-they-lost-cleanly-4lpj" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-to-compare-two-floor-proposal-dxfs-with-python-53.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #53. How to Compare Two Floor Proposal DXFs with Python</a></div>
+        <div><a href="own-or-rent-the-gpus-what-seven-reference-architectures-say-51.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #51. Own or Rent the GPUs: What Seven Reference Architecture &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="we-are-on-the-eve-of-the-singularity-watch-as-altman-talks-data-c-75.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #75. "We Are On The Eve Of The Singularity": Watch As Altman Talks Data Center Crunch, Nanobots, And The Shocking Encryption Panic
+        </a>
+        
+        <a href="woolworths-data-sale-signals-6-to-12-month-cyber-claims-tail-59.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #59. Woolworths data sale signals 6 to 12 month cyber claims tail
+        </a>
+        
+        <a href="2026-tenant-offboarding-revoke-api-keys-before-data-erasure-accur-56.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #56. 2026 Tenant Offboarding: Revoke API Keys Before Data Erasure (Accurate Metered Invoices)
+        </a>
+        
+        <a href="own-or-rent-the-gpus-what-seven-reference-architectures-say-51.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #51. Own or Rent the GPUs: What Seven Reference Architectures Say
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="lithium-unpacking-whether-its-time-to-buy-the-crash-76.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #76. Lithium: Unpacking Whether It’s Time to Buy the Crash</a></li><li style="margin-bottom:5px;"><a href="we-are-on-the-eve-of-the-singularity-watch-as-altman-talks-data-c-75.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #75. &quot;We Are On The Eve Of The Singularity&quot;: Watch As Altman Talks Data Center Crunch, Nanobots, And The Shocking Encryption Panic</a></li><li style="margin-bottom:5px;"><a href="could-zips-us-business-be-worth-more-than-the-entire-manufacturer-74.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #74. Could Zip&#x27;s US business be worth more than the entire manufacturer is today?</a></li><li style="margin-bottom:5px;"><a href="nextdc-gets-booted-out-of-a-key-index-what-it-means-for-sharehold-73.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #73. NextDC gets booted out of a key index. What it means for shareholders</a></li><li style="margin-bottom:5px;"><a href="lg-energy-solution-halts-global-battery-production-after-cyberatt-72.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #72. LG Energy Solution halts global battery production after cyberattack, shares fall 5.5%</a></li><li style="margin-bottom:5px;"><a href="could-the-csl-share-price-recover-to-250-in-2027-71.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #71. Could the CSL share price recover to $250 in 2027?</a></li><li style="margin-bottom:5px;"><a href="a-hrefhttpswwwfiercepharmacompharmaabbvie-genmab-pump-brakes-epki-70.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #70. &lt;a href=&quot;https://www.fiercepharma.com/pharma/abbvie-genmab-pump-brakes-epkinly-combo-first-line-dlbcl-seeking-confirm-ph-3-win&quot; hreflang=&quot;en&quot;&gt;AbbVie, Genmab pause FDA filing for Epkinly combo in first-line DLBCL, seeking</a></li><li style="margin-bottom:5px;"><a href="beyond-copilots-lies-ais-biggest-business-test-69.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #69. Beyond copilots lies AI’s biggest business test</a></li><li style="margin-bottom:5px;"><a href="tech-report-many-peaks-minerals-sheds-upcoming-light-on-deeper-ou-68.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #68. Tech Report: Many Peaks Minerals sheds upcoming light on deeper Ouarigue gold</a></li><li style="margin-bottom:5px;"><a href="latest-update-power-minerals-identifies-high-grade-yttrium-at-mor-67.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #67. Latest Update: Power Minerals identifies high-grade yttrium at Morro do Ferro</a></li><li style="margin-bottom:5px;"><a href="caspin-sets-sights-on-upcoming-tin-discoveries-beyond-kelpie-66.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #66. Caspin sets sights on upcoming tin discoveries beyond Kelpie</a></li><li style="margin-bottom:5px;"><a href="woolworths-restricts-everyday-rewards-app-after-hack-65.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #65. Woolworths restricts Everyday Rewards app after hack</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

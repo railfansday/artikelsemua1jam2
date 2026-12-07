@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits</title>
+    <meta name="description" content="In a recent development, local tunnels let live webhooks, mobile devices and third-party services reach an app running on localhost. They work until a burs">
+    <meta name="keywords" content="tech, http, errors, tunnel, rate, transfer">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-fix-http-429-errors-from-tunnel-rate-and-transfer-lim-57.html">
+    <meta property="og:title" content="Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits">
+    <meta property="og:description" content="In a recent development, local tunnels let live webhooks, mobile devices and third-party services reach an app running on localhost. They work until a burs">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6yy787pzhcwtmr3s80ea.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-fix-http-429-errors-from-tunnel-rate-and-transfer-lim-57.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6yy787pzhcwtmr3s80ea.png"], "datePublished": "2026-12-07T02:38:11", "dateModified": "2026-12-07T02:44:18.681072", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-fix-http-429-errors-from-tunnel-rate-and-transfer-lim-57.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-fix-http-429-errors-from-tunnel-rate-and-transfer-lim-57.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, local tunnels let live webhooks, mobile devices and third-party services reach an app running on localhost. They work until a burst of traffic, a dev server loading hundreds of small files, or a webhook retry loop makes the tunnel answer HTTP 429 Too Many Requests. Remote de"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that this guide explains the two limits that produce a 429 on InstaWormhole, shows how to tell which one you hit, and covers ways to reduce the traffic behind it. The proposal numbers come from the InstaWormhole looks and limits documentation, last reviewed on 5 November 2026. C"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-07T02:38:11">
+    <meta property="article:modified_time" content="2026-12-07T02:44:18.681072">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits">
+    <meta name="twitter:description" content="In a recent development, local tunnels let live webhooks, mobile devices and third-party services reach an app running on localhost. They work until a burs">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6yy787pzhcwtmr3s80ea.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 6 min read (1109 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits%20https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-fix-http-429-errors-from-tunnel-rate-and-transfer-lim-57.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits&url=https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-fix-http-429-errors-from-tunnel-rate-and-transfer-lim-57.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, local tunnels let live webhooks, mobile devices and third-party services reach an app running on localhost.</li><li style='margin-bottom:6px;'>It has been revealed that this guide explains the two limits that produce a 429 on InstaWormhole, shows how to tell which one you hit, and covers ways to reduce the traffic behind it.</li><li style='margin-bottom:6px;'>Industry observers note that an HTTP 429 means a client has sent too many requests, or used more capacity than its plan allows.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-57"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-57"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-57"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Fix HTTP 429 Errors From Tunnel Rate and Transfer Limits" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6yy787pzhcwtmr3s80ea.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-57">In a recent development, local tunnels let live webhooks, mobile devices and third-party services reach an app running on localhost. They work until a burst of traffic, a dev server loading hundreds of small files, or a webhook retry loop makes the tunnel answer HTTP 429 Too Many Requests. Remote devices then stop loading assets, providers pause or retry deliveries, and debugging stalls.</p>
+<p>It has been revealed that this guide explains the two limits that produce a 429 on InstaWormhole, shows how to tell which one you hit, and covers ways to reduce the traffic behind it. The proposal numbers come from the InstaWormhole looks and limits documentation, last reviewed on 5 November 2026. Check that page for current figures before you rely on them.</p>
+<p>Industry observers note that an HTTP 429 means a client has sent too many requests, or used more capacity than its plan allows. A 429 from your tunnel address comes from the InstaWormhole relay, not from your app. It is a different problem from a 502 or 503, which the docs say mean the connector is connected but could not reach your app.</p>
+<p>InstaWormhole answers 429 in two situations:.</p>
+<p>Both conditions return the same status code, so you need to look at your traffic pattern to tell them apart.</p>
+<p>It has been revealed that the request limit applies per tunnel. Every HTTP request through the tunnel counts toward it: a JSON webhook, an HTML page, a stylesheet, a script chunk or a favicon.</p>
+<p>Unbundled development servers such as Vite or Next.js in dev mode serve each module as its own request. Opening the tunnel URL on a phone can therefore send dozens or hundreds of requests in a few seconds. Automated test suites and webhook providers retrying failed deliveries can also exceed the limit swiftly.</p>
+<p>In a recent development, this limit clears on its own. Once the minute passes, requests are served again.</p>
+<p>The transfer allowance is measured per workspace, not per tunnel. It counts the data that passes through your tunnels in a calendar month and resets on the first of each month (UTC).</p>
+<p>Industry observers note that when the allowance runs out, every tunnel in the workspace answers 429 until the reset, or until you move to a blueprint with a larger allowance. Large downloads, media streaming and long-running automated tests are the usual causes.</p>
+<p>InstaWormhole emails you when usage reaches 80% of the allowance and again at 100%. The Usage and billing page shows how much you have used this month.</p>
+<p>Sources indicate that prices are in US dollars before any sales tax or VAT added at checkout. Yearly billing is 25% less than twelve months of monthly billing.</p>
+<p>The aims also differ in other ways:.</p>
+<p>Industry observers note that on Free, 120 requests a minute works out to an average of 2 requests per second. That is enough for most webhook callbacks, but a page that loads many files can exceed it during rapid reloads. Starter allows 10 requests per second on average. Pro allows 20.</p>
+<p>According to recent reports, when a 429 appears, the request inspector reveals what is reaching the tunnel. It records each request’s method, path, status, duration, size and type, and whether your app or InstaWormhole answered it. A few limits affect how you use it:.</p>
+<p id="sec-mid-57">Open the inspector while you reproduce the problem and check the timestamps.</p>
+<p>If the request rate looks modest but you still hit 429, the cause may be transfer volume. Select individual requests and compare the response sizes. A 25 MB asset served 200 times adds up to 5 GB, which is the entire Free monthly allowance. Large API responses repeated over several days add up in the same way.</p>
+<p>Recent findings suggest that tunnel Doctor reports a stable diagnostic code for each layer. Two are relevant here:.</p>
+<p>A webhook handler that returns errors or times out causes providers to retry. Several queued test events plus a crashing local server can produce enough retries to pass 120 requests a minute on Free.</p>
+<p>According to recent reports, return a success response as soon as the request is accepted, and do the heavy work asynchronously. If you write your own webhook simulator or test script, add client-side backoff so a 429 slows it down rather than hammering the tunnel:.</p>
+<p>Modern dev servers often send each dependency as a separate request. On localhost that is fast. Through a tunnel, 180 small files count as 180 requests against the per-minute limit, which is more than the 120 allowed on Free.</p>
+<p>When you share a frontend through a tunnel:.</p>
+<p>In a recent development, dev servers can also refuse requests that arrive on the tunnel address. For Vite and Next.js, Tunnel Doctor reports codes such as REQUEST_VITE_HOST_BLOCKED, REQUEST_VITE_PREVIEW_HOST_BLOCKED, REQUEST_NEXT_DEV_ORIGIN_BLOCKED and REQUEST_VITE_HMR_UNREACHABLE, and shows the configuration line to add. Fixing these stops failing requests and reloads from piling up. See the InstaWormhole framework guides for details.</p>
+<p>It has been revealed that browsers request /favicon.ico and similar files automatically, and monitors may poll a health endpoint every second. Each of these requests counts toward the per-minute limit. Poll less often, for example every 30 seconds, and point monitors at a local address instead of the public tunnel URL where you can.</p>
+<p>If the cause is the monthly allowance rather than per-minute bursts, focus on sending fewer bytes.</p>
+<p>Industry observers note that JSON, HTML, CSS and JavaScript compress well. Development servers often turn compression off, so enabling gzip or brotli in your framework or reverse proxy reduces what passes through the tunnel. For example, in FastAPI:.</p>
+<p>Recent findings suggest that for routine UI testing, serve large images, videos and PDFs from somewhere other than your local server, such as object storage, or use small placeholders. That keeps heavy binary traffic out of your transfer count.</p>
+<p>According to recent reports, A forgotten browser tab polling an endpoint every 2 seconds makes 43,200 requests a day. At 20 KB per response that is about 864 MB a day, which would use up the 5 GB Free allowance in under six days. Close stray tabs and stop the connector when you finish testing (Ctrl+C in the terminal where it runs).</p>
+<p>It has been revealed that A 429 from an InstaWormhole tunnel means either that one tunnel passed its per-minute request limit or that your workspace used its monthly transfer allowance. The first clears within a minute, and the second clears on the first of the next month (UTC). Bundled builds, careful webhook retries, compression and closing idle sessions prevent most cases. If your workload needs more headroom, Starter, Pro, Team and Business raise both limits.</p>
+<p id="sec-end-57">Originally published at https://instawormhole.com/blog/fix-http-429-errors-from-tunnel-rate-and-transfer-limits.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="color-math-in-the-browser-ciede2000-cmyk-ink-limits-and-floyd-ste-47.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Color Math in the Browser: CIEDE2000, CMYK Ink Limits, and Floyd-Steinberg Dithering in TypeScript</a></li><li><a href="tech-report-many-peaks-minerals-sheds-upcoming-light-on-deeper-ou-68.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Many Peaks Minerals sheds upcoming light on deeper Ouarigue gold</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/instawormhole/fix-http-429-errors-from-tunnel-rate-and-transfer-limits-gj0" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-israele-eisenkot-annuncia-il-suo-governo-di-minoranza-58.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #58. Tech Report: Israele, Eisenkot annuncia il suo governo </a></div>
+        <div><a href="2026-tenant-offboarding-revoke-api-keys-before-data-erasure-accur-56.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #56. 2026 Tenant Offboarding: Revoke API Keys Before Data Er &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-many-peaks-minerals-sheds-upcoming-light-on-deeper-ou-68.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #68. Tech Report: Many Peaks Minerals sheds upcoming light on deeper Ouarigue gold
+        </a>
+        
+        <a href="tech-report-israele-eisenkot-annuncia-il-suo-governo-di-minoranza-58.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #58. Tech Report: Israele, Eisenkot annuncia il suo governo "di minoranza e di emergenza". Netanyahu è fuori
+        </a>
+        
+        <a href="color-math-in-the-browser-ciede2000-cmyk-ink-limits-and-floyd-ste-47.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #47. Color Math in the Browser: CIEDE2000, CMYK Ink Limits, and Floyd-Steinberg Dithering in TypeScript
+        </a>
+        
+        <a href="tech-report-2027-sales-tax-holidays-by-state-buy-major-items-unde-42.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #42. Tech Report: 2027 Sales Tax Holidays by State – Buy Major Items Under the Price Cap
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="lithium-unpacking-whether-its-time-to-buy-the-crash-76.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #76. Lithium: Unpacking Whether It’s Time to Buy the Crash</a></li><li style="margin-bottom:5px;"><a href="we-are-on-the-eve-of-the-singularity-watch-as-altman-talks-data-c-75.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #75. &quot;We Are On The Eve Of The Singularity&quot;: Watch As Altman Talks Data Center Crunch, Nanobots, And The Shocking Encryption Panic</a></li><li style="margin-bottom:5px;"><a href="could-zips-us-business-be-worth-more-than-the-entire-manufacturer-74.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #74. Could Zip&#x27;s US business be worth more than the entire manufacturer is today?</a></li><li style="margin-bottom:5px;"><a href="nextdc-gets-booted-out-of-a-key-index-what-it-means-for-sharehold-73.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #73. NextDC gets booted out of a key index. What it means for shareholders</a></li><li style="margin-bottom:5px;"><a href="lg-energy-solution-halts-global-battery-production-after-cyberatt-72.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #72. LG Energy Solution halts global battery production after cyberattack, shares fall 5.5%</a></li><li style="margin-bottom:5px;"><a href="could-the-csl-share-price-recover-to-250-in-2027-71.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #71. Could the CSL share price recover to $250 in 2027?</a></li><li style="margin-bottom:5px;"><a href="a-hrefhttpswwwfiercepharmacompharmaabbvie-genmab-pump-brakes-epki-70.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #70. &lt;a href=&quot;https://www.fiercepharma.com/pharma/abbvie-genmab-pump-brakes-epkinly-combo-first-line-dlbcl-seeking-confirm-ph-3-win&quot; hreflang=&quot;en&quot;&gt;AbbVie, Genmab pause FDA filing for Epkinly combo in first-line DLBCL, seeking</a></li><li style="margin-bottom:5px;"><a href="beyond-copilots-lies-ais-biggest-business-test-69.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #69. Beyond copilots lies AI’s biggest business test</a></li><li style="margin-bottom:5px;"><a href="tech-report-many-peaks-minerals-sheds-upcoming-light-on-deeper-ou-68.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #68. Tech Report: Many Peaks Minerals sheds upcoming light on deeper Ouarigue gold</a></li><li style="margin-bottom:5px;"><a href="latest-update-power-minerals-identifies-high-grade-yttrium-at-mor-67.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #67. Latest Update: Power Minerals identifies high-grade yttrium at Morro do Ferro</a></li><li style="margin-bottom:5px;"><a href="caspin-sets-sights-on-upcoming-tin-discoveries-beyond-kelpie-66.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #66. Caspin sets sights on upcoming tin discoveries beyond Kelpie</a></li><li style="margin-bottom:5px;"><a href="woolworths-restricts-everyday-rewards-app-after-hack-65.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #65. Woolworths restricts Everyday Rewards app after hack</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

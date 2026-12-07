@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-07T02:45:55.213603",
+  "total_articles": 76,
+  "by_category": {
+    "General": 64,
+    "Gadgets": 3,
+    "EV & Auto": 2,
+    "AI & Tech": 4,
+    "Business & Policy": 3
+  },
+  "top_sources": {
+    "Moneycrashers": 13,
+    "Com": 10,
+    "Dev": 10,
+    "Screenrant": 8,
+    "Collider": 4,
+    "Yahoo": 3,
+    "Cbssports": 3,
+    "Polygon": 2,
+    "CNBC": 2,
+    "Hollywoodreporter": 2,
+    "Zerohedge": 1,
+    "Investinglive": 1,
+    "Fiercepharma": 1,
+    "Afr": 1,
+    "Pymnts": 1
+  }
+}
