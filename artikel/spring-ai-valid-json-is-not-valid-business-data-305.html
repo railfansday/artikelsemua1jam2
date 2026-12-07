@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring AI : Valid JSON Is Not Valid Business Data</title>
+    <meta name="description" content="The order ID matched the expected format. Every required field was present. The request still had to be rejected. Consider a support assistant receiving th">
+    <meta name="keywords" content="spring, valid, json, business, data">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/spring-ai-valid-json-is-not-valid-business-data-305.html">
+    <meta property="og:title" content="Spring AI : Valid JSON Is Not Valid Business Data">
+    <meta property="og:description" content="The order ID matched the expected format. Every required field was present. The request still had to be rejected. Consider a support assistant receiving th">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgycucty2b6illl7ixudj.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/spring-ai-valid-json-is-not-valid-business-data-305.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Spring AI : Valid JSON Is Not Valid Business Data", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgycucty2b6illl7ixudj.png"], "datePublished": "2026-12-07T18:20:47", "dateModified": "2026-12-07T18:27:06.090139", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/spring-ai-valid-json-is-not-valid-business-data-305.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam2/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Spring AI : Valid JSON Is Not Valid Business Data", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/spring-ai-valid-json-is-not-valid-business-data-305.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Spring AI : Valid JSON Is Not Valid Business Data?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that “The headphones from ORD-2001 arrived damaged. I want a refund.”."}}, {"@type": "Question", "name": "What are the key details about Spring AI : Valid JSON Is Not Valid Business Data?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing about valid JSON tells us whether Alice is allowed to access that order, whether a refund is permitted, or whether the model understood the request correctly."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-07T18:20:47">
+    <meta property="article:modified_time" content="2026-12-07T18:27:06.090139">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Spring AI : Valid JSON Is Not Valid Business Data">
+    <meta name="twitter:description" content="The order ID matched the expected format. Every required field was present. The request still had to be rejected. Consider a support assistant receiving th">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgycucty2b6illl7ixudj.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Spring AI : Valid JSON Is Not Valid Business Data</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 9 min read (1728 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Spring AI : Valid JSON Is Not Valid Business Data%20https://railfansday.github.io/artikelsemua1jam2/artikel/spring-ai-valid-json-is-not-valid-business-data-305.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Spring AI : Valid JSON Is Not Valid Business Data&url=https://railfansday.github.io/artikelsemua1jam2/artikel/spring-ai-valid-json-is-not-valid-business-data-305.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Consider a support assistant receiving this message:.</li><li style='margin-bottom:6px;'>Recent findings suggest that “The headphones from ORD-2001 arrived damaged.</li><li style='margin-bottom:6px;'>Nothing about valid JSON tells us whether Alice is allowed to access that order, whether a refund is permitted, or whether the model understood the request correctly.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-305"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-305"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-305"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Spring AI : Valid JSON Is Not Valid Business Data" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgycucty2b6illl7ixudj.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-305">The order ID matched the expected format.</p>
+<p>Every required field was present.</p>
+<p>The request still had to be rejected.</p>
+<p>Consider a support assistant receiving this message:.</p>
+<p>Recent findings suggest that “The headphones from ORD-2001 arrived damaged. I want a refund.”.</p>
+<p>But the authenticated customer is Alice.</p>
+<p>Nothing about valid JSON tells us whether Alice is allowed to access that order, whether a refund is permitted, or whether the model understood the request correctly.</p>
+<p>In the earlier posts in this Spring AI series:.</p>
+<p>Now we will connect natural-language input to ordinary Java application logic—without handing the model the final decision.</p>
+<p>Let the LLM interpret the message and propose an intent.</p>
+<p>Let Java validate the extracted data and decide what happens next.</p>
+<p>A conversational response might say:.</p>
+<p>“It sounds like you want a refund for your headphones.”.</p>
+<p>Application code needs something more predictable:.</p>
+<p>Spring AI supports this through structured output. Its ChatClient can generate format instructions from a Java type and deserialize the model’s response into that type.</p>
+<p>The familiar high-level form is:.</p>
+<p>However, several different questions remain:.</p>
+<p>Passing one boundary does not mean the others have passed.</p>
+<p>A Java record is a useful representation of model output. It is not a certificate of truth.</p>
+<p>Our endpoint will classify a support message into one of three proposed intents:.</p>
+<p>The model also extracts order IDs and produces a short summary.</p>
+<p>Java then chooses an allowlisted destination:.</p>
+<p>If the model returns malformed or contract-invalid output, we allow a limited number of correction attempts.</p>
+<p>If it still cannot produce an acceptable draft, the result is HUMAN_REVIEW.</p>
+<p>It returns a routing decision. A real application would connect those destinations to appropriate handlers.</p>
+<p>According to recent reports, for the local demonstration, the server uses a fixed Alice account. That keeps identity outside the model’s output without pretending we have implemented production authentication.</p>
+<p>This matches the framework baseline used in the Advisors post.</p>
+<p>Live requests require API access and may incur charges. The unit tests do not call a provider.</p>
+<p>This is a separate small project. If you add the pattern to an existing application, use a dedicated parsing client without writable tools or unrelated conversation memory.</p>
+<p>According to recent reports, the validation starter supplies the Bean Validation integration. We will use the injected jakarta.validation.Validator explicitly for model-produced objects.</p>
+<p>It has been revealed that the logging settings do not sanitize reverse-proxy logs, custom request logging, or unrelated instrumentation. The privacy controls from the Advisors discussion still matter.</p>
+<p>An enum instead of a free-form action.</p>
+<p>The model can propose one of three supported intent values.</p>
+<p>It cannot expand the contract by inventing an action such as APPROVE_REFUND_IMMEDIATELY.</p>
+<p>That does not make its classification correct. It makes the set of possible values explicit.</p>
+<p>A list instead of one mandatory order ID.</p>
+<p>A customer might mention no order, one order, or several orders.</p>
+<p>is a legitimate extraction when no identifier is present.</p>
+<p>It is not a reason to pressure the model into inventing one.</p>
+<p>In a recent development, the summary is display-oriented text. Its length is constrained, but its factual accuracy is not established by that constraint.</p>
+<p>We do not use it to authorize anything.</p>
+<p>Deserializing into this record does not automatically invoke Bean Validation.</p>
+<p>Jakarta Validation supports Java records and container-element constraints. Its Validator API returns constraint violations for an object when validation is requested.</p>
+<p>We could finish every request with .entity(TicketDraft.class).</p>
+<p>For this walkthrough, we will use its underlying BeanOutputConverter directly.</p>
+<p>BeanOutputConverter supplies schema-based format instructions and converts response text into the target Java type.</p>
+<p>We allow three model calls at most:.</p>
+<p>That is one initial attempt plus two corrections, not three retries after the first call.</p>
+<p>We do not use this loop to retry:.</p>
+<p>The try block surrounds conversion—not the entire operation.</p>
+<p>An unavailable provider is not evidence that the model needs a different JSON instruction.</p>
+<p>Industry observers note that for the sample, provider exceptions propagate to normal web error handling. A production application should classify authentication, throttling, timeout, and transient-service failures separately.</p>
+<p>A truncated answer is not necessarily a formatting mistake.</p>
+<p>A filtered response should not trigger a loop that repeatedly asks the model to overcome the refusal.</p>
+<p>Spring AI 2.1 provides normalized finish-reason categories for completed, truncated, filtered, and other outcomes.</p>
+<p>Our policy is deliberately conservative: only a normally completed response proceeds.</p>
+<p>This is not a claim that every possible JSON coercion has been disabled.</p>
+<p>Recent findings suggest that also notice the tools.jackson imports. This baseline uses Jackson 3. Enum-specific settings such as FAIL_ON_NUMBERS_FOR_ENUMS live in EnumFeature, not the older Jackson 2 location.</p>
+<p>We send controlled feedback about the failed contract.</p>
+<p>We do not append raw completions or parser exception messages to subsequent prompts.</p>
+<p>That keeps the correction context smaller and avoids unnecessarily recirculating generated or sensitive content.</p>
+<p>Every attempt starts from the original customer message plus the current feedback.</p>
+<p>We are asking the model to re-extract from the source—not to gradually rewrite its own previous answer.</p>
+<p>That output passes several checks:.</p>
+<p>But the model changed the identifier.</p>
+<p>It also catches omitted and duplicated identifiers.</p>
+<p>Because the model is useful for interpreting free-form language.</p>
+<p>It is not automatically the best tool for every subtask.</p>
+<p id="sec-mid-305">Sources indicate that for a rigid identifier format, deterministic extraction is often simpler. We include identifiers in the structured draft to demonstrate the source check, but a leaner implementation could extract them entirely in Java and ask the model only for the intent and summary.</p>
+<p>Do not spend model calls solving a deterministic parsing problem without a reason.</p>
+<p>This check is intentionally narrow. It does not prove that the intent or summary is correct.</p>
+<p>At this point, we have an acceptable draft.</p>
+<p>We still do not have permission to act.</p>
+<p>The summary is not used in authorization or routing.</p>
+<p>Also, the same response is used for an unknown order and an order that belongs to someone else.</p>
+<p>This is important enough to repeat.</p>
+<p>“The headphones arrived broken. I want a refund.”.</p>
+<p>then an empty orderIds list is correct.</p>
+<p>The application should ask the customer for the ID.</p>
+<p>It should not repeatedly tell the model to “fix” the response until an invented identifier appears.</p>
+<p>If Alice mentions Bob’s order, the ownership check rejects the route.</p>
+<p>We do not ask the model to find a different answer that passes authorization.</p>
+<p>It has been revealed that correction attempts repair a data contract. They do not negotiate business policy.</p>
+<p>There are two separate validation boundaries here:.</p>
+<p>Validating the first does not validate the second.</p>
+<p>With JDK 21, Maven, and an API key available:.</p>
+<p>For a validated REFUND_REQUEST extraction, an example response is:.</p>
+<p>For a validated refund extraction, Java returns:.</p>
+<p>The model can correctly extract the order ID and the request can still be rejected.</p>
+<p>For a validated refund extraction with an empty identifier list:.</p>
+<p>The controller’s request validation rejects this before extraction.</p>
+<p>The model may classify a message differently or require correction attempts.</p>
+<p>The examples show the controlled results for the stated validated drafts. They are not a promise that every live model run will produce the same classification or attempt count.</p>
+<p>That is why the next section does not depend on a live model.</p>
+<p>We should not need a model to happen to produce bad output during a test.</p>
+<p>Instead, supply a fake ChatModel with scripted responses.</p>
+<p>These tests do not load a Spring application context or call a provider, so they do not need an API key.</p>
+<p>They verify the application’s behavior for specified model responses.</p>
+<p>They do not measure how accurately a real model classifies customer messages.</p>
+<p>That requires a separate evaluation dataset containing representative messages, ambiguous requests, unsupported requests, and adversarial inputs.</p>
+<p>Spring AI 2.x already provides useful structured-output controls.</p>
+<p>We should understand them rather than rebuilding them without a reason.</p>
+<p>For supported integrations, this sends a schema through the provider’s structured-output mechanism instead of relying only on prompt instructions.</p>
+<p>Support and accepted schema features vary by provider and model.</p>
+<p>Native schema enforcement can improve structural reliability.</p>
+<p>It does not establish order ownership, verify the extracted meaning, or approve a refund.</p>
+<p>This activates StructuredOutputValidationAdvisor, which validates the output against the generated JSON Schema and can re-problem the request with validation feedback.</p>
+<p>Our correction policy includes more than JSON Schema:.</p>
+<p>It has been revealed that the generated schema should not be assumed to reproduce every Bean Validation rule. Inspect it, and keep the runtime validation you actually require.</p>
+<p>The snippets in this section are alternative API demonstrations—not extra layers to paste inside our three-attempt loop.</p>
+<p>Combining an outer correction loop, an automatic schema-correction Advisor, and transport retries can multiply calls.</p>
+<p>Choose which layer owns the budget.</p>
+<p>when the customer actually requested a refund.</p>
+<p>The format and constraints may all pass.</p>
+<p>That is a classification mistake, not a JSON error.</p>
+<p>Keep risky actions behind explicit authorization, policy checks, and appropriate user or human confirmation.</p>
+<p>Each correction is another model call.</p>
+<p>This sample caps application-level extraction calls at three and disables SDK retries for clarity.</p>
+<p>That is an attempt limit—not a complete end-to-end deadline or spending-control system.</p>
+<p>When adding the observability from the previous post, measure all attempts, not only the successful final call.</p>
+<p>The regex check verifies exact identifiers in the supported format.</p>
+<p>It does not understand phrases such as “my last order,” prove customer intent, or establish that a summary is faithful.</p>
+<p>Those are separate requirements.</p>
+<p>Returning HUMAN_REVIEW is easy.</p>
+<p>Building a useful review workflow means deciding:.</p>
+<p>According to recent reports, this sample returns the decision only. It does not pretend that a queue exists.</p>
+<p>If the input is already a validated form with an explicit request type and order ID, you may not need an LLM here at all.</p>
+<p>Use the model for ambiguity in language—not merely because the application already has an AI dependency.</p>
+<p>Structured output is where an AI response begins to look like ordinary application data.</p>
+<p>It is also where teams can become too trusting.</p>
+<p>A record can deserialize successfully and still contain the wrong identifier.</p>
+<p>Bean Validation can pass and the customer can still lack permission.</p>
+<p>A schema can be satisfied and the model can still misunderstand the request.</p>
+<p>The design needs all of those boundaries—not one check renamed as “validation.”.</p>
+<p>The LLM proposes an interpretation.</p>
+<p>Java validates the contract, checks the context, and owns the decision.</p>
+<p id="sec-end-305">And when the interpretation cannot be trusted, the correct result is not another unlimited retry.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="review-tap-air-portugal-a321lr-business-class-280.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Review: TAP Air Portugal A321LR Business Class</a></li><li><a href="elon-musks-dream-to-consolidate-his-business-empire-hit-a-wall-as-255.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Elon Musk’s dream to consolidate his business empire hit a wall as Tesla and SpaceX abandon $3.5 trillion merger talks</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/iamrohit0229/spring-ai-valid-json-is-not-valid-business-data-23kn" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="giving-my-ai-agent-a-face-building-a-real-time-desk-companion-on--306.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #306. Giving my AI agent a face: building a real-time desk co</a></div>
+        <div><a href="why-gantt-apps-sometimes-rewrite-your-jira-dates-and-a-checklist--304.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #304. Why Gantt apps sometimes rewrite your Jira dates (and a &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-interac-confirms-data-security-incident-that-used-a-349.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #349. Industry News: Interac confirms data security incident that used ‘AI-assisted methods’
+        </a>
+        
+        <a href="doordash-data-haul-tops-273m-email-addresses-308.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #308. DoorDash data haul tops 273M email addresses
+        </a>
+        
+        <a href="american-airlines-to-cut-10-routes-across-17-cities-in-spring-202-281.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #281. American Airlines to cut 10 routes across 17 cities in spring 2027
+        </a>
+        
+        <a href="review-tap-air-portugal-a321lr-business-class-280.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #280. Review: TAP Air Portugal A321LR Business Class
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-administrators-to-look-at-actions-of-poundland-directors-381.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #381. Breaking: Administrators to look at actions of Poundland directors as key deadline nears</a></li><li style="margin-bottom:5px;"><a href="doctors-call-on-government-to-listen-to-concerns-as-strike-action-380.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #380. Doctors call on government to ‘listen to concerns’ as strike action confirmed</a></li><li style="margin-bottom:5px;"><a href="the-new-york-times-to-buy-film-review-site-letterboxd-for-us330-m-379.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #379. The New York Times to buy film review site Letterboxd for US$330-million</a></li><li style="margin-bottom:5px;"><a href="cra-moves-to-reduce-common-tax-irritants-for-small-businesses-378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #378. CRA moves to reduce common tax irritants for small businesses</a></li><li style="margin-bottom:5px;"><a href="black-arab-people-3-times-more-likely-to-be-stopped-by-police-in--377.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #377. Black, Arab people 3 times more likely to be stopped by police in Quebec City, study finds</a></li><li style="margin-bottom:5px;"><a href="tech-report-mpox-outbreak-declared-in-toronto-as-number-of-confir-376.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #376. Tech Report: Mpox outbreak declared in Toronto as number of confirmed cases tops 100</a></li><li style="margin-bottom:5px;"><a href="breaking-sask-town-officials-encourage-compassion-after-child-fat-375.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #375. Breaking: Sask. town officials encourage compassion after child fatally shot by young relative</a></li><li style="margin-bottom:5px;"><a href="tech-report-mlb-pitchers-found-guilty-of-rigging-games-laundering-374.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #374. Tech Report: MLB pitchers found guilty of rigging games, laundering money in latest betting corruption case</a></li><li style="margin-bottom:5px;"><a href="what-established-professionals-should-understand-about-google-kno-373.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #373. What Established Professionals Should Understand About Google Knowledge Panels​</a></li><li style="margin-bottom:5px;"><a href="latest-update-habits-are-less-willing-travelers-than-money-372.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #372. Latest Update: Habits Are Less Willing Travelers Than Money</a></li><li style="margin-bottom:5px;"><a href="the-experience-paradox-the-cost-when-companies-want-experience-bu-371.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #371. The Experience Paradox: The Cost When Companies Want Experience But Not To Develop It</a></li><li style="margin-bottom:5px;"><a href="latest-update-balancing-retail-ai-spending-between-efficiency-and-370.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #370. Latest Update: Balancing Retail AI Spending Between Efficiency And Growth</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

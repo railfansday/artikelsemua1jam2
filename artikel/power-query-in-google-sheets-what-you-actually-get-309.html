@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Query in Google Sheets: What You Actually Get</title>
+    <meta name="description" content="Short answer: Google Sheets has no Power Query. The closest equivalent is QUERY wrapped around IMPORTRANGE: =QUERY(IMPORTRANGE(&quot;file-url&quot;,&quot;Feed!A1:F&quot;),&quot;sel">
+    <meta name="keywords" content="power, query, google, sheets, actually">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/power-query-in-google-sheets-what-you-actually-get-309.html">
+    <meta property="og:title" content="Power Query in Google Sheets: What You Actually Get">
+    <meta property="og:description" content="Short answer: Google Sheets has no Power Query. The closest equivalent is QUERY wrapped around IMPORTRANGE: =QUERY(IMPORTRANGE(&quot;file-url&quot;,&quot;Feed!A1:F&quot;),&quot;sel">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ftrk8g28se2y79m1fi8zx.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/power-query-in-google-sheets-what-you-actually-get-309.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Power Query in Google Sheets: What You Actually Get", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ftrk8g28se2y79m1fi8zx.png"], "datePublished": "2026-12-07T18:20:09", "dateModified": "2026-12-07T18:27:06.797109", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/power-query-in-google-sheets-what-you-actually-get-309.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam2/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Power Query in Google Sheets: What You Actually Get", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/power-query-in-google-sheets-what-you-actually-get-309.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Power Query in Google Sheets: What You Actually Get?", "acceptedAnswer": {"@type": "Answer", "text": "Short answer: Google Sheets has no Power Query. The closest equivalent is QUERY wrapped around IMPORTRANGE: =QUERY(IMPORTRANGE(\"file-url\",\"Feed!A1:F\"),\"select Col1, Col3 where Col5 > 0\",1). It filters, groups and appends tables. For multi-match joins, clean unpivoting or database connections, use Ex"}}, {"@type": "Question", "name": "What are the key details about Power Query in Google Sheets: What You Actually Get?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, no. Power Query is an Excel feature. Sheets has no editor for it, and neither Google nor Microsoft offers an official add-on. Sheets covers part of the same ground with QUERY, IMPORTRANGE, Connected Sheets and Apps Script. Whether that is enough depends on which Power Query "}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-07T18:20:09">
+    <meta property="article:modified_time" content="2026-12-07T18:27:06.797109">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Power Query in Google Sheets: What You Actually Get">
+    <meta name="twitter:description" content="Short answer: Google Sheets has no Power Query. The closest equivalent is QUERY wrapped around IMPORTRANGE: =QUERY(IMPORTRANGE(&quot;file-url&quot;,&quot;Feed!A1:F&quot;),&quot;sel">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ftrk8g28se2y79m1fi8zx.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Power Query in Google Sheets: What You Actually Get</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 7 min read (1371 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Power Query in Google Sheets: What You Actually Get%20https://railfansday.github.io/artikelsemua1jam2/artikel/power-query-in-google-sheets-what-you-actually-get-309.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Power Query in Google Sheets: What You Actually Get&url=https://railfansday.github.io/artikelsemua1jam2/artikel/power-query-in-google-sheets-what-you-actually-get-309.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Short answer: Google Sheets has no Power Query.</li><li style='margin-bottom:6px;'>Sheets has no editor for it, and neither Google nor Microsoft offers an official add-on.</li><li style='margin-bottom:6px;'>Each Power Query step has a Sheets counterpart, but you build it as a formula or script, not as a clicked step.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-309"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-309"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-309"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Power Query in Google Sheets: What You Actually Get" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ftrk8g28se2y79m1fi8zx.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-309">Short answer: Google Sheets has no Power Query. The closest equivalent is QUERY wrapped around IMPORTRANGE: =QUERY(IMPORTRANGE("file-url","Feed!A1:F"),"select Col1, Col3 where Col5 &gt; 0",1). It filters, groups and appends tables. For multi-match joins, clean unpivoting or database connections, use Excel's Power Query.</p>
+<p>In a recent development, no. Power Query is an Excel feature. Sheets has no editor for it, and neither Google nor Microsoft offers an official add-on. Sheets covers part of the same ground with QUERY, IMPORTRANGE, Connected Sheets and Apps Script. Whether that is enough depends on which Power Query job you are replacing.</p>
+<p>Each Power Query step has a Sheets counterpart, but you build it as a formula or script, not as a clicked step.</p>
+<p>Sources indicate that there is no Applied Steps pane, so you cannot click back through a transformation. All the logic lives in one formula.</p>
+<p>It has been revealed that wrap IMPORTRANGE inside QUERY and refer to the columns as Col1, Col2 and so on. This replaces Power Query's import, remove columns and filter rows steps.</p>
+<p>=QUERY(IMPORTRANGE("https://docs.google.com/spreadsheets/d/YOUR_FILE_ID","Feed!A1:F"),"select Col1, Col3, Col5 where Col5 &gt; 0 and Col1 is not null order by Col5 desc",1).</p>
+<p>Sources indicate that here Col1 is the SKU, Col3 the supplier price and Col5 the stock count. Change the sheet name, range and column numbers to match your feed. The final 1 tells QUERY the first row is a header. To group, as in Group By:.</p>
+<p>=QUERY(IMPORTRANGE("https://docs.google.com/spreadsheets/d/YOUR_FILE_ID","Feed!A1:F"),"select Col2, sum(Col5) where Col5 is not null group by Col2 label sum(Col5) 'Units in stock'",1).</p>
+<p>The first time you use a upcoming source file, the cell reveals #REF! until you click Allow access. That is a one-time approval per source file.</p>
+<p>It has been revealed that the trap: ColN is a position, not a header name. If someone inserts a column in the source file, Col5 silently points at a different field and nothing errors. Add a check cell such as =INDEX(IMPORTRANGE("https://docs.google.com/spreadsheets/d/YOUR_FILE_ID","Feed!A1:F1"),1,5)="Stock" so you see when the layout moves. With a range on the same file, you use column letters instead, and they count from the first column of the range you passed, not from the sheet. If the range starts at column B, its first column is still A.</p>
+<p>QUERY runs a SQL-like language (Google Visualization API Query Language) that supports select, where, group by, pivot, order by, limit, label and aggregates such as sum, count, avg, min and max. It cannot join tables. A Sheets file is capped at 10 million cells, but chains of QUERY, IMPORTRANGE and ARRAYFORMULA recalculate slowly long before that. As a rough rule of thumb, keep chained formulas under about 50,000 rows. Above that, use a pivot table, Connected Sheets or a database.</p>
+<p>QUERY gives each column a single data type, chosen by the majority of its values, and returns blank for the minority. A stock column that is mostly numbers but has a few cells reading "TBC" loses the "TBC" rows. A mostly-text column drops its numbers instead. This also happens when a few numbers are stored as text.</p>
+<p>Sources indicate that fix it at the source if you can. Otherwise build a cleaned helper column and point QUERY at it: =ARRAYFORMULA(IF(E2:E="","",IFERROR(VALUE(E2:E),0))). This turns text-numbers into real numbers and makes "TBC" an explicit 0, so you decide what happens to it. Power Query would show an error on that cell. QUERY hides it.</p>
+<p>Stack the ranges in an array literal separated by semicolons and wrap it in QUERY to drop empty rows. Power Query calls this Append Queries.</p>
+<p>=QUERY({Jan!A1:D;Feb!A2:D;Mar!A2:D},"select * where Col1 is not null",1).</p>
+<p>Take the header row from the first tab only. Every range needs the same number of columns, or Sheets returns a size-mismatch error. To append from another file, replace a range with IMPORTRANGE("file URL","Feb!A2:D"). To filter at the same time, extend the query string, for example where Col3='Footwear'. The result updates when any source tab changes, but you must edit the formula to add a latest month. Power Query's combine-files-from-a-folder feature has no Sheets equivalent.</p>
+<p id="sec-mid-309">Use VLOOKUP inside ARRAYFORMULA, with IFERROR to blank out misses. To pull lead time (column 3 of a Suppliers tab) next to a list of SKUs in column A:.</p>
+<p>=ARRAYFORMULA(IFERROR(VLOOKUP(TRIM(A2:A),Suppliers!$A:$C,3,FALSE),"")).</p>
+<p>This is a left join that returns one value per row. Power Query's Merge can expand a key matching several rows into several output rows. VLOOKUP returns only the first match and ignores the rest without warning. If your lookup table has duplicate keys, group it with QUERY first. TRIM cleans the lookup side only, so trailing spaces in the supplier's key column still cause false misses. If the key is not in the leftmost column, use INDEX/MATCH. Many-to-many joins are where this approach stops being practical.</p>
+<p>Sources indicate that split with SPLIT inside ARRAYFORMULA. For SKUs like TS-BLK-M in A2 downward: =ARRAYFORMULA(SPLIT(A2:A,"-")). This gives product code, colour and size in three columns. SPLIT converts anything that looks like a number, so a code such as 007 becomes 7.</p>
+<p>You can unpivot a small grid without a script. With SKUs in A2:A5, month headers in B1:D1 and prices in B2:D5:.</p>
+<p>=ARRAYFORMULA(SPLIT(FLATTEN(A2:A5&amp;"|"&amp;TEXT(B1:D1,"mmm yyyy")&amp;"|"&amp;B2:D5),"|")).</p>
+<p>It has been revealed that the result has three columns (SKU, month, price) and one row per grid cell. The TEXT call stops real-date headers turning into serial numbers. Blank grid cells come through as rows with an empty price, so wrap the formula in QUERY with where Col3 is not null. It breaks if a product name contains "|", and it is slow on wide price files. If you unpivot supplier files every week, Excel does it in one click.</p>
+<p>According to recent reports, not with a Refresh All button or a guaranteed interval. IMPORTRANGE updates automatically when the source changes, with some lag. IMPORTDATA and IMPORTHTML refresh periodically, and you cannot set the interval or force a refresh. If a pricing sheet needs fresh data at 7:00 every morning, use an Apps Script with a time-driven trigger that writes the data into a static tab, or a connector add-on such as Coupler.io. Scripts break when columns move, so keep the logic simple and log failures to a tab.</p>
+<p>Use Excel when the job needs unpivoting, merges with several matches, folder imports, database or REST connectors, a cleaning chain of ten or more steps, or volumes beyond what Sheets formulas handle comfortably. Stay in Sheets for filtering and aggregating one or two tables, pulling from other Sheets files, and sharing live data with teammates who work in the browser. Power Query is built into Excel 2016 and later under Data &gt; Get Data. Excel 2010 and 2013 need Microsoft's free add-in.</p>
+<p>According to recent reports, for a weekly supplier CSV, clean and reshape it in Power Query, then bring the result into Sheets if you need browser collaboration. Export it as CSV and load it with IMPORTDATA (the file must sit at a URL) or upload it. It stays static until you re-export.</p>
+<p>According to recent reports, excel can also read a Google Sheet through Data &gt; Get Data &gt; From Web, using https://docs.google.com/spreadsheets/d/YOUR_FILE_ID/export?format=csv&amp;gid=0. The sheet must be shared as "Anyone with the link can view", because private files need authentication this connector handles poorly. Change gid=0 to the tab's gid from its URL to pull a different tab.</p>
+<p>It has been revealed that no official one exists. Connectors such as Coefficient, Supermetrics and Coupler.io handle scheduled imports from specific sources, but none replicates Power Query's step-by-step editor or its M language.</p>
+<p>Industry observers note that for filtering, grouping and appending one or a few tables, yes. For multi-match joins, clean unpivoting or database connections, no. Those jobs need Excel or Apps Script.</p>
+<p>It has been revealed that yes, from Excel. Connect to the sheet's CSV export URL with Data &gt; Get Data &gt; From Web, provided the file is shared by link.</p>
+<p>Yes. The destination updates when the source sheet changes, with some lag. You cannot force an instant refresh, but you also do not need to run anything manually.</p>
+<p>Sources indicate that sheets opens the file but drops the Power Query connections. You see the last-loaded data as static values, and the queries themselves are gone.</p>
+<p id="sec-end-309">Originally published at DataRoutine.work, where the guide is kept up to date.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="what-established-professionals-should-understand-about-google-kno-373.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">What Established Professionals Should Understand About Google Knowledge Panels​</a></li><li><a href="us-supreme-court-rejects-intel-google-patent-challenge-346.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">U.S. Supreme Court rejects Intel, Google, patent challenge</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/biznel/power-query-in-google-sheets-what-you-actually-get-1ekk" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="galaxy-s27-leak-suggests-a-softer-price-bump-for-ultra-leaving-ba-310.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #310. Galaxy S27 leak suggests a softer price bump for Ultra,</a></div>
+        <div><a href="doordash-data-haul-tops-273m-email-addresses-308.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #308. DoorDash data haul tops 273M email addresses &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="what-established-professionals-should-understand-about-google-kno-373.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #373. What Established Professionals Should Understand About Google Knowledge Panels​
+        </a>
+        
+        <a href="china-group-brings-zero-power-grid-connection-project-online-354.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #354. China Group Brings ‘Zero-Power’ Grid Connection Project Online
+        </a>
+        
+        <a href="us-supreme-court-rejects-intel-google-patent-challenge-346.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #346. U.S. Supreme Court rejects Intel, Google, patent challenge
+        </a>
+        
+        <a href="how-to-get-the-fastest-car-truffade-thrax-in-gta-6-222.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #222. How To Get The Fastest Car (Truffade Thrax) In GTA 6
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-administrators-to-look-at-actions-of-poundland-directors-381.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #381. Breaking: Administrators to look at actions of Poundland directors as key deadline nears</a></li><li style="margin-bottom:5px;"><a href="doctors-call-on-government-to-listen-to-concerns-as-strike-action-380.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #380. Doctors call on government to ‘listen to concerns’ as strike action confirmed</a></li><li style="margin-bottom:5px;"><a href="the-new-york-times-to-buy-film-review-site-letterboxd-for-us330-m-379.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #379. The New York Times to buy film review site Letterboxd for US$330-million</a></li><li style="margin-bottom:5px;"><a href="cra-moves-to-reduce-common-tax-irritants-for-small-businesses-378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #378. CRA moves to reduce common tax irritants for small businesses</a></li><li style="margin-bottom:5px;"><a href="black-arab-people-3-times-more-likely-to-be-stopped-by-police-in--377.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #377. Black, Arab people 3 times more likely to be stopped by police in Quebec City, study finds</a></li><li style="margin-bottom:5px;"><a href="tech-report-mpox-outbreak-declared-in-toronto-as-number-of-confir-376.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #376. Tech Report: Mpox outbreak declared in Toronto as number of confirmed cases tops 100</a></li><li style="margin-bottom:5px;"><a href="breaking-sask-town-officials-encourage-compassion-after-child-fat-375.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #375. Breaking: Sask. town officials encourage compassion after child fatally shot by young relative</a></li><li style="margin-bottom:5px;"><a href="tech-report-mlb-pitchers-found-guilty-of-rigging-games-laundering-374.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #374. Tech Report: MLB pitchers found guilty of rigging games, laundering money in latest betting corruption case</a></li><li style="margin-bottom:5px;"><a href="what-established-professionals-should-understand-about-google-kno-373.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #373. What Established Professionals Should Understand About Google Knowledge Panels​</a></li><li style="margin-bottom:5px;"><a href="latest-update-habits-are-less-willing-travelers-than-money-372.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #372. Latest Update: Habits Are Less Willing Travelers Than Money</a></li><li style="margin-bottom:5px;"><a href="the-experience-paradox-the-cost-when-companies-want-experience-bu-371.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #371. The Experience Paradox: The Cost When Companies Want Experience But Not To Develop It</a></li><li style="margin-bottom:5px;"><a href="latest-update-balancing-retail-ai-spending-between-efficiency-and-370.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #370. Latest Update: Balancing Retail AI Spending Between Efficiency And Growth</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

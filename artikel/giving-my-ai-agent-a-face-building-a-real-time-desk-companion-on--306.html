@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giving my AI agent a face: building a real-time desk companion on a dead smart display</title>
+    <meta name="description" content="How a Meta Portal, a few hundred lines of vanilla JS, a zero-dependency Node bridge and a hand-rolled Android APK became a live HUD for my agent Hermes – a">
+    <meta name="keywords" content="giving, agent, face, building, real, time">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/giving-my-ai-agent-a-face-building-a-real-time-desk-companion-on--306.html">
+    <meta property="og:title" content="Giving my AI agent a face: building a real-time desk companion on a dead smart display">
+    <meta property="og:description" content="How a Meta Portal, a few hundred lines of vanilla JS, a zero-dependency Node bridge and a hand-rolled Android APK became a live HUD for my agent Hermes – a">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fstl1fm8530cbl7j3pfp1.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/giving-my-ai-agent-a-face-building-a-real-time-desk-companion-on--306.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Giving my AI agent a face: building a real-time desk companion on a dead smart display", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fstl1fm8530cbl7j3pfp1.png"], "datePublished": "2026-12-07T18:20:31", "dateModified": "2026-12-07T18:27:06.322311", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/giving-my-ai-agent-a-face-building-a-real-time-desk-companion-on--306.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam2/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Giving my AI agent a face: building a real-time desk companion on a dead smart display", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/giving-my-ai-agent-a-face-building-a-real-time-desk-companion-on--306.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Giving my AI agent a face: building a real-time desk companion on a dead smart d?", "acceptedAnswer": {"@type": "Answer", "text": "How a Meta Portal, a few hundred lines of vanilla JS, a zero-dependency Node bridge and a hand-rolled Android APK became a live HUD for my agent Hermes – and what I learned along the way."}}, {"@type": "Question", "name": "What are the key details about Giving my AI agent a face: building a real-time desk companion on a dead smart d?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that meta killed the Portal years ago. Mine was collecting dust on a shelf: Android 10, a 10-inch 1280×800 display, a camera, a speaker, and – crucially – a working adb connection. Meanwhile my agent Hermes runs on the Mac next to it, quietly churning through sessions, subage"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-07T18:20:31">
+    <meta property="article:modified_time" content="2026-12-07T18:27:06.322311">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Giving my AI agent a face: building a real-time desk companion on a dead smart display">
+    <meta name="twitter:description" content="How a Meta Portal, a few hundred lines of vanilla JS, a zero-dependency Node bridge and a hand-rolled Android APK became a live HUD for my agent Hermes – a">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fstl1fm8530cbl7j3pfp1.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Giving my AI agent a face: building a real-time desk companion on a dead smart display</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 4 min read (874 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Giving my AI agent a face: building a real-time desk companion on a dead smart display%20https://railfansday.github.io/artikelsemua1jam2/artikel/giving-my-ai-agent-a-face-building-a-real-time-desk-companion-on--306.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Giving my AI agent a face: building a real-time desk companion on a dead smart display&url=https://railfansday.github.io/artikelsemua1jam2/artikel/giving-my-ai-agent-a-face-building-a-real-time-desk-companion-on--306.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>How a Meta Portal, a few hundred lines of vanilla JS, a zero-dependency Node bridge and a hand-rolled Android APK became a live HUD for my agent Hermes – and what I learned along the way.</li><li style='margin-bottom:6px;'>Industry observers note that meta killed the Portal years ago.</li><li style='margin-bottom:6px;'>The final system is four moving parts:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-306"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-306"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-306"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Giving my AI agent a face: building a real-time desk companion on a dead smart display" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fstl1fm8530cbl7j3pfp1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-306">How a Meta Portal, a few hundred lines of vanilla JS, a zero-dependency Node bridge and a hand-rolled Android APK became a live HUD for my agent Hermes – and what I learned along the way.</p>
+<p>Industry observers note that meta killed the Portal years ago. Mine was collecting dust on a shelf: Android 10, a 10-inch 1280×800 display, a camera, a speaker, and – crucially – a working adb connection. Meanwhile my agent Hermes runs on the Mac next to it, quietly churning through sessions, subagents and tool calls. I wanted the agent to have a physical presence: something on the desk that shows what it is doing, how much work it has done over its lifetime, and that throws a party when a job finishes.</p>
+<p>This is the story of building that. The final system is four moving parts:.</p>
+<p>Everything is open source and runs locally. No cloud, no accounts, no subscriptions.</p>
+<p>The Portal is an unusual target and half of the design falls out of its quirks:.</p>
+<p>The last point shaped the data layer more than anything else.</p>
+<p>Industry observers note that the bridge is the only component that touches Hermes. The device only knows how to render JSON and speak HTTP, which means I can develop the HUD in a normal browser on the Mac and only touch the device at the end.</p>
+<p>Hermes keeps everything in ~/.hermes: state.db (sessions, messages, token usage, models), kanban.db (task queue), gateway_state.json (whether the daemon is running) and a gateway PID file.</p>
+<p>Node 22+ ships node:sqlite, so the bridge has zero npm dependencies:.</p>
+<p>Read-only matters: Hermes is running while the HUD reads, and the database is in WAL mode. A read-only connection plus a busy timeout means we never block the agent or corrupt its state.</p>
+<p>Aggregating 12,000+ sessions every 3 seconds would be wasteful, so the snapshot is split into hot and cold data:.</p>
+<p>That single rule is what drives the header chip, the character and the sound cues: an open session with recent activity means the agent is working right now; a running gateway with nothing active means it is online; otherwise it is offline.</p>
+<p>The device needs a continuous stream of updates, one direction only. That is exactly what Server-Sent Events are for, and SSE is just a long-lived HTTP response with text/event-stream – no WebSocket handshake, no library, automatic reconnection in the browser. The whole transport is a dozen lines:.</p>
+<p>Every message is a complete snapshot, not a diff. It costs a few kilobytes every 3 seconds, and in exchange the client is stateless: it can reconnect at any moment (device reboot, WiFi blip) and immediately render the correct screen. Deltas would be smaller and dramatically more fragile.</p>
+<p id="sec-mid-306">Live agent events are merged on top of the database snapshot:.</p>
+<p>Sources indicate that I could have used a static avatar, or a sprite sheet with hand-drawn frames. Instead I animate the actual portrait at the pixel level. The image is my own pixel-art face, stored as a transparent PNG, and every frame is composed from its pixels:.</p>
+<p>Recent findings suggest that the hair sway uses reverse mapping: for each target pixel inside the hair mask, sample the source pixel shifted horizontally by a travelling sine wave. Because we only copy when the source is also hair, the silhouette stays intact – the texture moves inside it:.</p>
+<p>The amplitude and speed depend on the mood: fast and wide while working, slow while idle, almost frozen when sad or asleep.</p>
+<p>Recent findings suggest that expressions are painted over the mouth region. For the sad face, the mouth area is filled with the sampled skin color, then a frown is drawn as a pixel arc, and a tear slides down beside it:.</p>
+<p>In a recent development, all of this happens on a 105×105 framebuffer that is blitted to the 420×420 canvas with imageSmoothingEnabled = false – chunky pixels, exactly as intended. The cost is tiny: ~6,500 pixels per frame, once per animation frame.</p>
+<p>Mapping: job start → horn + tabla, tool call → tabla tick, completion → dhol + rising shehnai + bell, failure → wah-wah, bridge disconnect → trring, reconnect → bell.</p>
+<p>The one web-platform gotcha: browsers block audio until a user gesture. The kiosk WebView disables that requirement (setMediaPlaybackRequiresUserGesture(false)), and in a regular browser the first tap unlocks the context.</p>
+<p>The HUD is a web app, but the deliverable is an app, not a browser tab. So I wrote a tiny Android activity that hosts a WebView:.</p>
+<p>Sources indicate that no Gradle: the APK is assembled with the raw SDK toolchain – aapt2 for resources, javac against android.jar, d8 for dexing, zipalign, and apksigner with a local key. (One gotcha: with -bootclasspath android.jar, Java 8 lambdas fail to compile because LambdaMetafactory is not in the Android runtime classes – use anonymous classes.).</p>
+<p>The device gets the app, the bridge gets an adb reverse port, and the portal gets a new purpose.</p>
+<p>In a recent development, the weakest link of any desk gadget is the human remembering to restart it. keepalive.sh is idempotent and runs from a launchd agent every 15 seconds:.</p>
+<p>Now the HUD survives reboots, USB reconnects and crashes without me touching anything.</p>
+<p id="sec-end-306">Code &amp; more: https://www.dailybuild.xyz/project/337-hermes-desk-companion.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-i-built-a-network-where-your-coding-agent-works-on--49.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: I built a network where your coding agent works on real projects — and every project has 90 days to make money</a></li><li><a href="emery-eyes-top-eight-boost-as-villa-face-champions-league-holders-120.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Emery eyes top-eight boost as Villa face Champions League holders PSG</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/harishkotra/giving-my-ai-agent-a-face-building-a-real-time-desk-companion-on-a-dead-smart-display-48fc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="github-needs-collective-moderation-primitives-307.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #307. GitHub needs collective moderation primitives</a></div>
+        <div><a href="spring-ai-valid-json-is-not-valid-business-data-305.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #305. Spring AI : Valid JSON Is Not Valid Business Data &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-i-built-a-network-where-your-coding-agent-works-on--49.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49. Latest Update: I built a network where your coding agent works on real projects — and every project has 90 days to make money
+        </a>
+        
+        <a href="how-salesforce-is-building-an-ai-first-back-office-start-small-me-366.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #366. How Salesforce Is Building an AI-First Back Office: Start Small, Measure, Scale
+        </a>
+        
+        <a href="breaking-security-experts-warn-criminals-might-be-selecting-homes-343.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #343. Breaking: Security experts warn criminals might be selecting homes to rob from real estate listings
+        </a>
+        
+        <a href="xiaomi-il-10-dicembre-arrivano-i-nuovi-occhiali-smart-che-traccia-324.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #324. Xiaomi, il 10 dicembre arrivano i nuovi occhiali smart che tracciano lo sguardo
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-administrators-to-look-at-actions-of-poundland-directors-381.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #381. Breaking: Administrators to look at actions of Poundland directors as key deadline nears</a></li><li style="margin-bottom:5px;"><a href="doctors-call-on-government-to-listen-to-concerns-as-strike-action-380.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #380. Doctors call on government to ‘listen to concerns’ as strike action confirmed</a></li><li style="margin-bottom:5px;"><a href="the-new-york-times-to-buy-film-review-site-letterboxd-for-us330-m-379.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #379. The New York Times to buy film review site Letterboxd for US$330-million</a></li><li style="margin-bottom:5px;"><a href="cra-moves-to-reduce-common-tax-irritants-for-small-businesses-378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #378. CRA moves to reduce common tax irritants for small businesses</a></li><li style="margin-bottom:5px;"><a href="black-arab-people-3-times-more-likely-to-be-stopped-by-police-in--377.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #377. Black, Arab people 3 times more likely to be stopped by police in Quebec City, study finds</a></li><li style="margin-bottom:5px;"><a href="tech-report-mpox-outbreak-declared-in-toronto-as-number-of-confir-376.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #376. Tech Report: Mpox outbreak declared in Toronto as number of confirmed cases tops 100</a></li><li style="margin-bottom:5px;"><a href="breaking-sask-town-officials-encourage-compassion-after-child-fat-375.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #375. Breaking: Sask. town officials encourage compassion after child fatally shot by young relative</a></li><li style="margin-bottom:5px;"><a href="tech-report-mlb-pitchers-found-guilty-of-rigging-games-laundering-374.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #374. Tech Report: MLB pitchers found guilty of rigging games, laundering money in latest betting corruption case</a></li><li style="margin-bottom:5px;"><a href="what-established-professionals-should-understand-about-google-kno-373.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #373. What Established Professionals Should Understand About Google Knowledge Panels​</a></li><li style="margin-bottom:5px;"><a href="latest-update-habits-are-less-willing-travelers-than-money-372.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #372. Latest Update: Habits Are Less Willing Travelers Than Money</a></li><li style="margin-bottom:5px;"><a href="the-experience-paradox-the-cost-when-companies-want-experience-bu-371.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #371. The Experience Paradox: The Cost When Companies Want Experience But Not To Develop It</a></li><li style="margin-bottom:5px;"><a href="latest-update-balancing-retail-ai-spending-between-efficiency-and-370.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #370. Latest Update: Balancing Retail AI Spending Between Efficiency And Growth</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
