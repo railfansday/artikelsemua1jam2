@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De código a producción: automatización de pruebas con GitLab CI/CD y Render usando QualityFlow Copiar título</title>
+    <meta name="description" content="Autora: Ana Cecilia Esteban Ramos Integrante del equipo de trabajo: Saúl José Alvarado Urbano Universidad: Universidad Privada de Tacna Curso: Calidad y Pr">
+    <meta name="keywords" content="pruebas, gitlab, render, usando, qualityflow, copiar">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/de-cdigo-a-produccin-automatizacin-de-pruebas-con-gitlab-cicd-y-r-710.html">
+    <meta property="og:title" content="De código a producción: automatización de pruebas con GitLab CI/CD y Render usando QualityFlow Copiar título">
+    <meta property="og:description" content="Autora: Ana Cecilia Esteban Ramos Integrante del equipo de trabajo: Saúl José Alvarado Urbano Universidad: Universidad Privada de Tacna Curso: Calidad y Pr">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fccdpffj01xu5wwt7nl4c.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/de-cdigo-a-produccin-automatizacin-de-pruebas-con-gitlab-cicd-y-r-710.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "De código a producción: automatización de pruebas con GitLab CI/CD y Render usando QualityFlow Copiar título", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fccdpffj01xu5wwt7nl4c.png"], "datePublished": "2026-12-08T23:05:26", "dateModified": "2026-12-08T23:07:27.247104", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/de-cdigo-a-produccin-automatizacin-de-pruebas-con-gitlab-cicd-y-r-710.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "De código a producción: automatización de pruebas con GitLab CI/CD y Render usando QualityFlow Copiar título", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/de-cdigo-a-produccin-automatizacin-de-pruebas-con-gitlab-cicd-y-r-710.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding De código a producción: automatización de pruebas con GitLab CI/CD y Render usan?", "acceptedAnswer": {"@type": "Answer", "text": "Autora: Ana Cecilia Esteban Ramos\nIntegrante del equipo de trabajo: Saúl José Alvarado Urbano\nUniversidad: Universidad Privada de Tacna\nCurso: Calidad y Pruebas de Software\nActividad: Trabajo grupal de la tercera unidad."}}, {"@type": "Question", "name": "What are the key details about De código a producción: automatización de pruebas con GitLab CI/CD y Render usan?", "acceptedAnswer": {"@type": "Answer", "text": "En QualityFlow demostramos que es posible ejecutar pruebas automáticas, detectar errores, generar reportes y desplegar una aplicación en la nube mediante un proceso de integración y despliegue continuo."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T23:05:26">
+    <meta property="article:modified_time" content="2026-12-08T23:07:27.247104">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="De código a producción: automatización de pruebas con GitLab CI/CD y Render usando QualityFlow Copiar título">
+    <meta name="twitter:description" content="Autora: Ana Cecilia Esteban Ramos Integrante del equipo de trabajo: Saúl José Alvarado Urbano Universidad: Universidad Privada de Tacna Curso: Calidad y Pr">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fccdpffj01xu5wwt7nl4c.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>De código a producción: automatización de pruebas con GitLab CI/CD y Render usando QualityFlow Copiar título</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 6 min read (1250 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=De código a producción: automatización de pruebas con GitLab CI/CD y Render usando QualityFlow Copiar título%20https://railfansday.github.io/artikelsemua1jam2/artikel/de-cdigo-a-produccin-automatizacin-de-pruebas-con-gitlab-cicd-y-r-710.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=De código a producción: automatización de pruebas con GitLab CI/CD y Render usando QualityFlow Copiar título&url=https://railfansday.github.io/artikelsemua1jam2/artikel/de-cdigo-a-produccin-automatizacin-de-pruebas-con-gitlab-cicd-y-r-710.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Autora: Ana Cecilia Esteban Ramos
+Integrante del equipo de trabajo: Saúl José Alvarado Urbano
+Universidad: Universidad Privada de Tacna
+Curso: Calidad y Pruebas de Software
+Actividad: Trabajo grupal de la tercera unidad.</li><li style='margin-bottom:6px;'>En QualityFlow demostramos que es posible ejecutar pruebas automáticas, detectar errores, generar reportes y desplegar una aplicación en la nube mediante un proceso de integración y despliegue continuo.</li><li style='margin-bottom:6px;'>En este artículo comparto nuestra experiencia desarrollando una plataforma de gestión de calidad de software y automatizando sus verificaciones con GitLab CI/CD, Vitest, Supertest, Playwright, PostgreSQL y Render.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-710"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-710"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-710"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="De código a producción: automatización de pruebas con GitLab CI/CD y Render usando QualityFlow Copiar título" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fccdpffj01xu5wwt7nl4c.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-710">Autora: Ana Cecilia Esteban Ramos
+Integrante del equipo de trabajo: Saúl José Alvarado Urbano
+Universidad: Universidad Privada de Tacna
+Curso: Calidad y Pruebas de Software
+Actividad: Trabajo grupal de la tercera unidad.</p>
+<p>🚀 ¿Qué sucede después de hacer un git push?</p>
+<p>En QualityFlow demostramos que es posible ejecutar pruebas automáticas, detectar errores, generar reportes y desplegar una aplicación en la nube mediante un proceso de integración y despliegue continuo.</p>
+<p>En este artículo comparto nuestra experiencia desarrollando una plataforma de gestión de calidad de software y automatizando sus verificaciones con GitLab CI/CD, Vitest, Supertest, Playwright, PostgreSQL y Render.</p>
+<p>🌐 Aplicación: https://qualityflow.onrender.com.</p>
+<p>🦊 Repositorio GitLab: https://gitlab.com/ae2023078688/qualityflow-automation-platform.</p>
+<p>✅ Pipeline final: https://gitlab.com/ae2023078688/qualityflow-automation-platform/-/pipelines/3141487462.</p>
+<p>En el desarrollo moderno de software, construir una aplicación funcional representa solo una parte del trabajo. También es necesario comprobar continuamente que sus funcionalidades se mantengan correctas, que los cambios no introduzcan nuevos defectos y que las versiones publicadas hayan superado las verificaciones correspondientes.</p>
+<p>Las pruebas manuales son importantes, pero depender exclusivamente de ellas puede aumentar el tiempo necesario para detectar errores y validar nuevas versiones.</p>
+<p>Por este motivo, la automatización de pruebas constituye una práctica fundamental dentro de los procesos de integración continua y DevOps.</p>
+<p>Como parte de nuestro trabajo grupal de la tercera unidad del curso Calidad y Pruebas de Software, desarrollamos QualityFlow, una plataforma web orientada a gestionar proyectos, incidencias, casos de prueba y métricas de calidad.</p>
+<p>El proyecto fue elaborado por Ana Cecilia Esteban Ramos, contando con la participación de Saúl José Alvarado Urbano como integrante del equipo de trabajo.</p>
+<p>Nuestro objetivo principal fue demostrar que una aplicación real puede someterse automáticamente a diferentes niveles de pruebas y publicarse en la nube después de aprobar sus verificaciones.</p>
+<p>Implementar un proceso de automatización de pruebas con GitLab CI/CD y despliegue continuo en Render, utilizando una aplicación full stack con una base de datos PostgreSQL.</p>
+<p>QualityFlow es una aplicación web diseñada para apoyar las actividades de equipos de desarrollo y aseguramiento de calidad.</p>
+<p>El sistema permite administrar proyectos, registrar errores, documentar casos de prueba, almacenar resultados y consultar indicadores actualizados.</p>
+<p>La plataforma incorpora los roles Administrador, QA y Desarrollador, permitiendo aplicar diferentes permisos según las responsabilidades de cada usuario.</p>
+<p>Una característica relevante es que los indicadores del dashboard utilizan información registrada en PostgreSQL, lo que permite visualizar resultados reales del sistema.</p>
+<p>Para desarrollar QualityFlow utilizamos una arquitectura full stack basada en TypeScript.</p>
+<p>La separación de responsabilidades permite verificar la lógica del negocio, las operaciones de la API y los flujos completos de usuario mediante diferentes niveles de pruebas.</p>
+<p>Uno de los componentes centrales de nuestro proyecto es la automatización.</p>
+<p>Configuramos GitLab CI/CD mediante el archivo .gitlab-ci.yml, encargado de definir las etapas que deben ejecutarse cuando se publican cambios en el repositorio.</p>
+<p>Gracias a esta configuración, cada ejecución permite comprobar automáticamente diferentes aspectos del proyecto.</p>
+<p>Diseñamos una estrategia de pruebas que combina tres niveles principales.</p>
+<p>Permiten validar reglas específicas del software, tales como:.</p>
+<p>Comprueban la interacción entre diferentes componentes, particularmente el backend y PostgreSQL.</p>
+<p>Se evaluaron operaciones como autenticación, creación de proyectos, persistencia, gestión de incidencias y conservación de cuentas.</p>
+<p>Las pruebas se ejecutan en bases aisladas de PostgreSQL, sin modificar los registros de producción.</p>
+<p>Implementamos Playwright para automatizar un escenario completo desde el navegador.</p>
+<p>Estas pruebas permiten verificar que la interfaz, la API y la base de datos se comuniquen correctamente.</p>
+<p>La pipeline final de QualityFlow terminó correctamente con los siguientes resultados:.</p>
+<p>Las reglas compartidas de negocio contenidas en apps/api/src/domain.ts alcanzaron:.</p>
+<p>Importante: esta cobertura corresponde al archivo domain.ts, no a todo el backend.</p>
+<p>La pipeline y sus evidencias se pueden consultar aquí:.</p>
+<p>Para comprobar el funcionamiento de los módulos desarrollamos un escenario académico basado en un sistema de matrícula universitaria.</p>
+<p>Sistema de Matrícula Universitaria — DEMO.</p>
+<p>Registramos una incidencia simulada en la que un estudiante podía matricular el mismo curso dos veces.</p>
+<p>Después creamos un caso de prueba para verificar que el sistema de matrícula rechazara operaciones duplicadas.</p>
+<p>Las ejecuciones fallidas fueron simulaciones académicas que registramos dentro del módulo de casos de prueba.</p>
+<p>No deben confundirse con los resultados de GitLab CI/CD, donde las 19 pruebas automatizadas finalizaron correctamente.</p>
+<p id="sec-mid-710">Esta demostración también permitió verificar que QualityFlow registra la actividad y actualiza los indicadores correspondientes.</p>
+<p>El siguiente desafío fue publicar la aplicación en un entorno cloud y automatizar las actualizaciones.</p>
+<p>Seleccionamos Render para alojar el backend, el frontend y PostgreSQL.</p>
+<p>La configuración está documentada en render.yaml.</p>
+<p>El parámetro autoDeployTrigger: checksPass permite configurar el despliegue automático condicionado a la aprobación de las comprobaciones de integración continua.</p>
+<p>Aplicación publicada: https://qualityflow.onrender.com.</p>
+<p>Verificación de salud: https://qualityflow.onrender.com/api/health.</p>
+<p>En la validación del 2 de diciembre de 2026, ambos endpoints respondieron HTTP 200 y PostgreSQL estaba conectado.</p>
+<p>No queríamos limitarnos a publicar el sistema manualmente.</p>
+<p>Por ello realizamos un cambio documental real, lo publicamos en GitLab y comprobamos que Render iniciara un nuevo despliegue después de aprobar la pipeline.</p>
+<p>Commit: 939299d78f1bef8df12cc7bcc418ad5779e29897.</p>
+<p>Esta verificación permitió comprobar que:.</p>
+<p>La actualización también conservó el proyecto académico, la incidencia, el caso de prueba y sus dos ejecuciones.</p>
+<p>Durante la implementación aparecieron dificultades que fueron solucionadas progresivamente.</p>
+<p>Estos problemas demostraron la importancia de utilizar pruebas automatizadas y verificar cada etapa antes de publicar una nueva versión.</p>
+<p>QualityFlow incorpora medidas orientadas a mejorar la seguridad y consistencia del sistema.</p>
+<p>Durante las verificaciones de producción también comprobamos que los datos existentes se conservaran después del despliegue.</p>
+<p>El uso de Render Free es apropiado para esta demostración académica, aunque PostgreSQL gratuito tiene un periodo limitado de disponibilidad y no incluye respaldos administrados.</p>
+<p>El desarrollo de QualityFlow permitió fortalecer nuestros conocimientos sobre la relación entre calidad del software y automatización.</p>
+<p>Industry observers note that 1. Las pruebas automatizadas reducen el trabajo repetitivo.</p>
+<p>Permiten verificar funcionalidades sin tener que repetir manualmente cada escenario durante las actualizaciones.</p>
+<p>Sources indicate that 2. Las pruebas unitarias, de integración y E2E se complementan.</p>
+<p>Cada nivel permite detectar diferentes categorías de problemas.</p>
+<p>In a recent development, 3. GitLab CI/CD facilita la integración continua.</p>
+<p>El historial de pipelines y los reportes proporcionan evidencias sobre la validación del código.</p>
+<p>Industry observers note that 4. Render permite implementar despliegue continuo.</p>
+<p>Al conectarlo con GitLab, conseguimos que una versión aprobada se publique automáticamente.</p>
+<p>Recent findings suggest that 5. Las métricas deben interpretarse correctamente.</p>
+<p>Es importante distinguir entre la cobertura de un archivo, las pruebas de integración y las ejecuciones manuales almacenadas en el sistema.</p>
+<p>According to recent reports, 6. La trazabilidad es fundamental.</p>
+<p>Los commits, los resultados de pruebas, los reportes y los registros de despliegue permiten comprobar el avance y la calidad del proyecto.</p>
+<p>QualityFlow permitió desarrollar una experiencia práctica que integró programación, pruebas automatizadas, persistencia y despliegue cloud.</p>
+<p>La implementación de GitLab CI/CD facilitó ejecutar validaciones sobre el proyecto y obtener resultados verificables antes de publicar una actualización.</p>
+<p>La pipeline final registró 19 pruebas aprobadas, ninguna fallida y ninguna omitida, mientras que Render permitió comprobar el despliegue automático después de aprobar las verificaciones.</p>
+<p>El proyecto también demostró la importancia de combinar pruebas automatizadas con actividades de validación manual, especialmente cuando se requiere evaluar el comportamiento de diferentes módulos desde la perspectiva del usuario.</p>
+<p>La calidad del software no depende únicamente de encontrar errores, sino de establecer procesos que permitan prevenirlos, detectarlos y verificar continuamente cada cambio.</p>
+<p>Artículo elaborado por:
+Ana Cecilia Esteban Ramos.</p>
+<p>Integrante del equipo de trabajo:
+Saúl José Alvarado Urbano.</p>
+<p>Universidad Privada de Tacna
+Escuela Profesional de Ingeniería de Sistemas
+Curso: Calidad y Pruebas de Software
+Tercera Unidad — Trabajo grupal.</p>
+<p id="sec-end-710">QualityFlow: automatización de pruebas, integración continua y despliegue cloud como experiencia académica de aseguramiento de calidad de software.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="xiaomi-tv-32-pollici-fire-tv-e-video-dalliphone-in-camera-con-119-489.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Xiaomi TV 32 pollici, Fire TV e video dall’iPhone in camera con 119€</a></li><li><a href="tech-report-un-miracolo-se-sono-vivo-so-cosa-vuol-dire-guardare-l-480.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: “È un miracolo se sono vivo, so cosa vuol dire guardare la morte negli occhi”: Brian Jagde sul palco della Scala con la sacca per colostomia, la storia dell&#x27;”Otello” sopravvissuto a due perforazioni intestin</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/ana_ceciliaestebanramos/de-codigo-a-produccion-automatizacion-de-pruebas-con-gitlab-cicd-y-render-usando-qualityflow-14pm" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="agentic-ai-vs-traditional-ai-where-the-difference-actually-highli-711.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #711. Agentic AI vs Traditional AI: Where the Difference Actu</a></div>
+        <div><a href="meike-announces-450-mix-35mm-f12-aps-c-lens-709.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #709. Meike Announces $450 Mix 35mm f/1.2 APS-C Lens &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="xiaomi-tv-32-pollici-fire-tv-e-video-dalliphone-in-camera-con-119-489.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #489. Xiaomi TV 32 pollici, Fire TV e video dall’iPhone in camera con 119€
+        </a>
+        
+        <a href="tech-report-un-miracolo-se-sono-vivo-so-cosa-vuol-dire-guardare-l-480.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #480. Tech Report: “È un miracolo se sono vivo, so cosa vuol dire guardare la morte negli occhi”: Brian Jagde sul palco della Scala con la sacca per colostomia, la storia dell'”Otello” sopravvissuto a due perforazioni intestin
+        </a>
+        
+        <a href="tech-report-belgio-condannata-evade-dal-carcere-scambiandosi-gli--470.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #470. Tech Report: Belgio, condannata evade dal carcere scambiandosi gli abiti con la figlia 15enne
+        </a>
+        
+        <a href="iphone-14-ricondizionato-come-nuovo-in-offerta-a-312-con-questo-c-325.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #325. iPhone 14: ricondizionato come nuovo, in offerta a 312€ con questo codice
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-raps-star-leonard-on-recovery-very-frustrating-762.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #762. Tech Report: Raps star Leonard on recovery: ‘very frustrating’</a></li><li style="margin-bottom:5px;"><a href="industry-news-two-more-soldiers-injured-in-fire-at-cfb-wainwright-761.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #761. Industry News: Two more soldiers injured in fire at CFB Wainwright released from hospital: military</a></li><li style="margin-bottom:5px;"><a href="latest-update-cat-loses-leg-after-devastating-shotgun-injury-in-r-760.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #760. Latest Update: Cat loses leg after ‘devastating’ shotgun injury in Regina: humane society</a></li><li style="margin-bottom:5px;"><a href="premiers-shake-hands-to-ease-bill-21-tensions-urge-ottawa-for-hea-759.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #759. Premiers shake hands to ease Bill 21 tensions, urge Ottawa for health funding</a></li><li style="margin-bottom:5px;"><a href="tech-report-montreal-area-mayor-explains-why-city-is-flying-an-is-758.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #758. Tech Report: Montreal-area mayor explains why city is flying an Israeli flag outside town hall</a></li><li style="margin-bottom:5px;"><a href="industry-news-op-ed-minings-biggest-risks-lie-above-the-ground-757.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #757. Industry News: Op-Ed: Mining’s biggest risks lie above the ground</a></li><li style="margin-bottom:5px;"><a href="organ-chip-models-human-fallopian-tube-for-preclinical-contracept-756.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #756. Organ Chip Models Human Fallopian Tube for Preclinical Contraceptive Testing</a></li><li style="margin-bottom:5px;"><a href="industry-news-illinois-04-milligram-hemp-rule-mrs-buckbees-closes-755.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #755. Industry News: Illinois&#x27; 0.4-Milligram Hemp Rule: Mrs. Buckbee&#x27;s Closes as Cultivation-to-Retail Barriers Come Into Focus</a></li><li style="margin-bottom:5px;"><a href="costalegre-emerges-as-the-definitive-luxury-destination-for-2027--754.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #754. COSTALEGRE EMERGES AS THE DEFINITIVE LUXURY DESTINATION FOR 2027, UNITING PRIVATE AVIATION ACCESS, ULTRA-LOW-DENSITY LIVING, AND REGENERATIVE IMMERSION</a></li><li style="margin-bottom:5px;"><a href="industry-news-franco-nevada-announces-275-billion-silver-stream-w-753.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #753. Industry News: Franco-Nevada Announces $2.75 Billion Silver Stream with Rio Tinto</a></li><li style="margin-bottom:5px;"><a href="my-plates-pure-numbers-auction-closing-december-9th-752.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #752. My Plates Pure Numbers Auction Closing December 9th</a></li><li style="margin-bottom:5px;"><a href="acc-heavy-duty-mourns-the-passing-of-co-founder-cathy-hou-751.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #751. ACC Heavy Duty Mourns the Passing of Co-Founder Cathy Hou</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

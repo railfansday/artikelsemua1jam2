@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for</title>
+    <meta name="description" content="GitHub's releases/latest points at exactly one release per repo. If your Mac app finds its updates through that URL, one stray release in the same repo is ">
+    <meta name="keywords" content="auto, updates, shipped, outside, store, build">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html">
+    <meta property="og:title" content="Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for">
+    <meta property="og:description" content="GitHub's releases/latest points at exactly one release per repo. If your Mac app finds its updates through that URL, one stray release in the same repo is ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FEarthLinkNetwork%2Fblog_public%2Fmain%2Fimages%2Fjot-003%2Fhero-devto-en.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FEarthLinkNetwork%2Fblog_public%2Fmain%2Fimages%2Fjot-003%2Fhero-devto-en.png"], "datePublished": "2026-12-08T23:01:01", "dateModified": "2026-12-08T23:07:29.513904", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "Gadgets", "item": "https://railfansday.github.io/artikelsemua1jam2/category-gadgets.html"}, {"@type": "ListItem", "position": 3, "name": "Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Auto-updates for a Mac app shipped outside the App Store: how to build them and ?", "acceptedAnswer": {"@type": "Answer", "text": "GitHub's releases/latest points at exactly one release per repo. If your Mac app finds its updates through that URL, one stray release in the same repo is enough to make every installed copy lose its revision feed."}}, {"@type": "Question", "name": "What are the key details about Auto-updates for a Mac app shipped outside the App Store: how to build them and ?", "acceptedAnswer": {"@type": "Answer", "text": "That is one of ten things to watch for when you add Sparkle 2 auto-updates to a Mac app you ship yourself, as a notarized DMG and a Homebrew cask. This post reveals how we built the revision path and lists those ten things. Every setting and every piece of output below comes from the app we ship (0."}}]}</script>
+    <meta property="article:section" content="Gadgets">
+    <meta property="article:published_time" content="2026-12-08T23:01:01">
+    <meta property="article:modified_time" content="2026-12-08T23:07:29.513904">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for">
+    <meta name="twitter:description" content="GitHub's releases/latest points at exactly one release per repo. If your Mac app finds its updates through that URL, one stray release in the same repo is ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FEarthLinkNetwork%2Fblog_public%2Fmain%2Fimages%2Fjot-003%2Fhero-devto-en.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-gadgets.html" class="cat-badge">Gadgets</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 8 min read (1562 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for%20https://railfansday.github.io/artikelsemua1jam2/artikel/auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for&url=https://railfansday.github.io/artikelsemua1jam2/artikel/auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>GitHub's releases/latest points at exactly one release per repo.</li><li style='margin-bottom:6px;'>That is one of ten things to watch for when you add Sparkle 2 auto-updates to a Mac app you ship yourself, as a notarized DMG and a Homebrew cask.</li><li style='margin-bottom:6px;'>Recent findings suggest that an installed copy of the app reads releases/latest/download/appcast.xml from the app's public release repo to look for a fresh version.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-716"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-716"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-716"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2FEarthLinkNetwork%2Fblog_public%2Fmain%2Fimages%2Fjot-003%2Fhero-devto-en.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-716">GitHub's releases/latest points at exactly one release per repo. If your Mac app finds its updates through that URL, one stray release in the same repo is enough to make every installed copy lose its revision feed.</p>
+<p>That is one of ten things to watch for when you add Sparkle 2 auto-updates to a Mac app you ship yourself, as a notarized DMG and a Homebrew cask. This post reveals how we built the revision path and lists those ten things. Every setting and every piece of output below comes from the app we ship (0.3.8), and every fix was a commit written by an AI (Claude Code).</p>
+<p>Recent findings suggest that an installed copy of the app reads releases/latest/download/appcast.xml from the app's public release repo to look for a fresh version. The feed carries an EdDSA signature, and the app accepts only a feed that verifies against the public key built into it (SUPublicEDKey, with SURequireSignedFeed on).</p>
+<p>In a recent development, the app is Swift with a Rust core and Sparkle 2. Pushing a tag starts two GitHub Actions jobs that produce the DMG and the feed:.</p>
+<p>A manual run (workflow_dispatch) runs only the build job and publishes nothing. That dry run comes back in item 3.</p>
+<p>Industry observers note that items 1 to 5 are release prep: build, signing and notarization. The DMG an upgrade delivers is built on the release Mac, signed and notarized exactly like one you download by hand. Items 6 to 10 are about the updates themselves.</p>
+<p>Before the release build gets its Developer ID signature, sign your local builds with a certificate as well. With local builds ad-hoc signed (no certificate), every rebuild makes the keychain ask for the login password again. securityd logged more than 40 prompts.</p>
+<p>It has been revealed that an ad-hoc signature is just a hash of one build. Rebuild, and the keychain sees a different app, so every item the previous build saved (the sign-in session, for example) needs confirmation again.</p>
+<p>Sources indicate that sign local builds with the Apple Development certificate and the designated requirement becomes "bundle id plus certificate", which survives rebuilds. On a throwaway keychain, a rebuilt certificate-signed binary read the earlier item (status 0), and a rebuilt ad-hoc one got -25308 (needs a prompt).</p>
+<p>Here is what the shipped app's signature looks like:.</p>
+<p>Sources indicate that once local builds sign with a certificate, signing fails on the CI Mac runner. The runner's login keychain is locked, so codesign with the certificate it finds fails. A script that runs under set -e and discards codesign's output stops the build without ever printing the reason.</p>
+<p>Recent findings suggest that the local-build script prints the output whenever codesign fails, and when the certificate cannot be used, says why and falls back to an ad-hoc signature. The release signature is a separate script that never falls back (item 4).</p>
+<p>Sources indicate that when an AI writes your shell scripts, 2&gt;/dev/null and &gt;/dev/null slip in quietly. For commands that depend on outside systems, like signing and notarization, decide up front that failures print everything.</p>
+<p>0.2.0 failed to sign inside the runner job and was not published. We added a hand-run diagnostic workflow that publishes nothing and reads no secrets, found the cause, and shipped 0.2.1.</p>
+<p>According to recent reports, the oldest macOS the app supports is 15. Setting MACOSX_DEPLOYMENT_TARGET so the Rust core targets 15 too made clean builds with no cached build output fail with E0463 (Rust's "can't find crate" error). Homebrew's rustc 1.96 cannot load the proc-macro dylibs that rustc itself built earlier in the same build when that variable is set.</p>
+<p>Local builds passed only because the target directory was reused. The first dry run on the release runner (the CI Mac) found it, because that build started with no cached build output. The fix is a small wrapper passed to cargo that drops the variable for proc macros and build scripts only. The static library itself still targets macOS 15, checked with otool.</p>
+<p>Industry observers note that homebrew's Rust ships a standard library built for the host macOS (26.0). Linked as is, the linker warns built for newer 'macOS' version: an app that says "macOS 15" carrying code built for 26.</p>
+<p>The App Store build uses a toolchain whose standard library targets macOS 15.0 or lower, and stops if the Rust library still contains newer code.</p>
+<p>Recent findings suggest that the Developer ID signature never uses codesign --deep. Following Sparkle's documented order, each piece is signed from the inside out:.</p>
+<p>According to recent reports, all with the hardened runtime (-o runtime) and a secure timestamp. Then codesign --verify --strict, plus a check of the authority (Developer ID Application) and the team. The DMG gets its own signature too.</p>
+<p>Industry observers note that replace  and  with your own app name and path. The quotes keep a name with spaces as one argument.</p>
+<p id="sec-mid-716">The script picks the identity only when the keychain holds exactly one Developer ID Application certificate for our team. Two or more, or an ad-hoc -, and it stops, so a development signature cannot leave the building.</p>
+<p>According to recent reports, the signed DMG goes to Apple with notarytool. Once accepted, the ticket is stapled to the DMG, and spctl checks both the DMG and the app inside.</p>
+<p>Checking the public DMG and the app installed from it:.</p>
+<p>In a recent development, the app itself carries no ticket; the DMG does. The installed app is still accepted, source=Notarized Developer ID.</p>
+<p>In a recent development, the notarization credentials live in a keychain profile on the runner, so no Apple password or API key passes through environment variables or logs. When notarization is rejected, the script prints notarytool log with Apple's reasons before stopping.</p>
+<p>A private development repo cannot serve downloads from its Releases. And releases/latest is one release per repo, so one public repo cannot be shared between apps: each app gets its own public release repo, which holds the DMG and the upgrade feed (appcast.xml).</p>
+<p>Installed apps find updates at releases/latest/download/appcast.xml. If anything else is published to that repo and becomes "latest", every installed copy loses its feed. The release stops if the current latest is not one of our own tags.</p>
+<p>It has been revealed that 105 seconds was not always enough for releases/latest/download/appcast.xml to serve the newly introduced file. The job now waits up to 275 seconds.</p>
+<p>Sparkle never installs a build at or below the installed one. So CI build numbers are 100 + run number, and local builds use 1 to 99, so the two never collide.</p>
+<p>Re-running a workflow run is refused, because a re-run keeps the run number and would repeat the build number. To try again, push a newly introduced tag. 0.2.0, too, was not re-run; it shipped as 0.2.1.</p>
+<p>We also never overwrite a published file (--clobber) and never delete a published release. Someone may have installed it. A fix ships as a newer version.</p>
+<p>Recent findings suggest that besides the DMG, the revision feed (appcast.xml) gets an EdDSA signature. Without one, anyone who swaps the feed can push a fake update. So the app accepts only a feed whose signature verifies with the one public key built into it (SUPublicEDKey). Before signing, the publish job checks three things:.</p>
+<p>If the third check fails, the job cannot confirm the published feed is genuine, so it stops without re-signing anything. That happens if the feed was altered, and also if the DMG carries the wrong public key. The app itself refuses an unsigned or altered feed (SURequireSignedFeed).</p>
+<p>After the checks, the release is created as a draft, the DMG and feed are downloaded back and compared byte for byte, and only then published.</p>
+<p>Guard the private key by limiting where it lives: whoever holds the private key that pairs with the app's public key can push an patch to every Mac with automatic updates on. It may exist in only three places: the secrets vault, the publish job's environment, and one offline copy. Never on a work Mac's keychain, in the repo, or in a log.</p>
+<p>Sources indicate that the release path is long, so the steps for a failure went into the runbook from the start. For each place a release can fail, the table lists what is already public and what to do. Written down in advance, there is exactly one thing to do, and nobody reasons out the cleanup on the spot.</p>
+<p>GitHub keeps only one pending publish job. Push three tags in a row and the second one's waiting publish is cancelled. That version is not shipped; release it again with a newly introduced tag.</p>
+<p>In a recent development, the cask lives in a public tap. The app updates itself, so the cask says auto_updates true. Homebrew's livecheck, which checks whether a latest version is out, reads the same appcast the app reads.</p>
+<p>Homebrew 7.0.12 deprecated comparing depends_on macos: with a string, so the cask claims :sequoia.</p>
+<p>It has been revealed that the order is fixed too: the tap's cask is committed and read back first, and if that fails nothing is published, so the tap never runs behind the feed. The App Store build never carries Sparkle, and a check stops the build if it does.</p>
+<p id="sec-end-716">The app shipped this way is Jotlio, a notes app for the Mac (jotlio.app).</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-meatless-dinners-cut-your-grocery-bill-build-them-o-697.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Meatless Dinners Cut Your Grocery Bill – Build Them on Beans, Not Meat Substitutes</a></li><li><a href="breaking-apple-watch-keeps-getting-smarter-with-six-popular-app-l-165.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Apple Watch keeps getting smarter with six popular app launches</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/uehara/auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-build-them-and-what-to-watch-for-19lo" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="we-health-check-38987-mcp-servers-44-dont-answer-and-two-thirds-o-717.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #717. We Health-Check 38,987 MCP Servers. 44% Don&#x27;t Answer, a</a></div>
+        <div><a href="why-calendly-dropped-latest-icloud-connections-and-how-we-built-a-715.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #715. Why Calendly Dropped Latest iCloud Connections — and Ho &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-meatless-dinners-cut-your-grocery-bill-build-them-o-697.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #697. Latest Update: Meatless Dinners Cut Your Grocery Bill – Build Them on Beans, Not Meat Substitutes
+        </a>
+        
+        <a href="breaking-apple-watch-keeps-getting-smarter-with-six-popular-app-l-165.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #165. Breaking: Apple Watch keeps getting smarter with six popular app launches
+        </a>
+        
+        <a href="tech-report-montreal-area-mayor-explains-why-city-is-flying-an-is-758.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #758. Tech Report: Montreal-area mayor explains why city is flying an Israeli flag outside town hall
+        </a>
+        
+        <a href="do-you-know-which-java-build-you-are-running-718.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #718. Do You Know Which Java Build You Are Running?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-raps-star-leonard-on-recovery-very-frustrating-762.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #762. Tech Report: Raps star Leonard on recovery: ‘very frustrating’</a></li><li style="margin-bottom:5px;"><a href="industry-news-two-more-soldiers-injured-in-fire-at-cfb-wainwright-761.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #761. Industry News: Two more soldiers injured in fire at CFB Wainwright released from hospital: military</a></li><li style="margin-bottom:5px;"><a href="latest-update-cat-loses-leg-after-devastating-shotgun-injury-in-r-760.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #760. Latest Update: Cat loses leg after ‘devastating’ shotgun injury in Regina: humane society</a></li><li style="margin-bottom:5px;"><a href="premiers-shake-hands-to-ease-bill-21-tensions-urge-ottawa-for-hea-759.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #759. Premiers shake hands to ease Bill 21 tensions, urge Ottawa for health funding</a></li><li style="margin-bottom:5px;"><a href="tech-report-montreal-area-mayor-explains-why-city-is-flying-an-is-758.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #758. Tech Report: Montreal-area mayor explains why city is flying an Israeli flag outside town hall</a></li><li style="margin-bottom:5px;"><a href="industry-news-op-ed-minings-biggest-risks-lie-above-the-ground-757.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #757. Industry News: Op-Ed: Mining’s biggest risks lie above the ground</a></li><li style="margin-bottom:5px;"><a href="organ-chip-models-human-fallopian-tube-for-preclinical-contracept-756.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #756. Organ Chip Models Human Fallopian Tube for Preclinical Contraceptive Testing</a></li><li style="margin-bottom:5px;"><a href="industry-news-illinois-04-milligram-hemp-rule-mrs-buckbees-closes-755.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #755. Industry News: Illinois&#x27; 0.4-Milligram Hemp Rule: Mrs. Buckbee&#x27;s Closes as Cultivation-to-Retail Barriers Come Into Focus</a></li><li style="margin-bottom:5px;"><a href="costalegre-emerges-as-the-definitive-luxury-destination-for-2027--754.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #754. COSTALEGRE EMERGES AS THE DEFINITIVE LUXURY DESTINATION FOR 2027, UNITING PRIVATE AVIATION ACCESS, ULTRA-LOW-DENSITY LIVING, AND REGENERATIVE IMMERSION</a></li><li style="margin-bottom:5px;"><a href="industry-news-franco-nevada-announces-275-billion-silver-stream-w-753.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #753. Industry News: Franco-Nevada Announces $2.75 Billion Silver Stream with Rio Tinto</a></li><li style="margin-bottom:5px;"><a href="my-plates-pure-numbers-auction-closing-december-9th-752.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #752. My Plates Pure Numbers Auction Closing December 9th</a></li><li style="margin-bottom:5px;"><a href="acc-heavy-duty-mourns-the-passing-of-co-founder-cathy-hou-751.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #751. ACC Heavy Duty Mourns the Passing of Co-Founder Cathy Hou</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

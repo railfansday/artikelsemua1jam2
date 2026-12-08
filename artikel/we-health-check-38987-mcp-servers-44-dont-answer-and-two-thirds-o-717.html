@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Aren't Dead</title>
+    <meta name="description" content="Bottom line: across the 38,987 MCP server endpoints we probe, 55.6% complete a credential-free MCP handshake, 29.9% are alive behind an auth wall, and only">
+    <meta name="keywords" content="health, check, servers, answer, thirds, those">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/we-health-check-38987-mcp-servers-44-dont-answer-and-two-thirds-o-717.html">
+    <meta property="og:title" content="We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Aren't Dead">
+    <meta property="og:description" content="Bottom line: across the 38,987 MCP server endpoints we probe, 55.6% complete a credential-free MCP handshake, 29.9% are alive behind an auth wall, and only">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5aqrwfqlny1plbpsgq40.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/we-health-check-38987-mcp-servers-44-dont-answer-and-two-thirds-o-717.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Aren't Dead", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5aqrwfqlny1plbpsgq40.png"], "datePublished": "2026-12-08T23:00:09", "dateModified": "2026-12-08T23:07:29.734825", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/we-health-check-38987-mcp-servers-44-dont-answer-and-two-thirds-o-717.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Aren't Dead", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/we-health-check-38987-mcp-servers-44-dont-answer-and-two-thirds-o-717.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Ar?", "acceptedAnswer": {"@type": "Answer", "text": "Bottom line: across the 38,987 MCP server endpoints we probe, 55.6% complete a credential-free MCP handshake, 29.9% are alive behind an auth wall, and only 14.2% are truly dark — and getting that split right took six false-positive traps we had to engineer around."}}, {"@type": "Question", "name": "What are the key details about We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Ar?", "acceptedAnswer": {"@type": "Answer", "text": "\"Is this MCP server online?\" sounds like a one-liner: curl the URL, check for a 200. We run Serverdex, a directory that health-checks every remote MCP server in the official registry, and we can tell you that the naive check is wrong in both directions. A 200 can be a docs page squatting on the endp"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T23:00:09">
+    <meta property="article:modified_time" content="2026-12-08T23:07:29.734825">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Aren't Dead">
+    <meta name="twitter:description" content="Bottom line: across the 38,987 MCP server endpoints we probe, 55.6% complete a credential-free MCP handshake, 29.9% are alive behind an auth wall, and only">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5aqrwfqlny1plbpsgq40.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Aren't Dead</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 6 min read (1226 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Aren't Dead%20https://railfansday.github.io/artikelsemua1jam2/artikel/we-health-check-38987-mcp-servers-44-dont-answer-and-two-thirds-o-717.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Aren't Dead&url=https://railfansday.github.io/artikelsemua1jam2/artikel/we-health-check-38987-mcp-servers-44-dont-answer-and-two-thirds-o-717.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Bottom line: across the 38,987 MCP server endpoints we probe, 55.6% complete a credential-free MCP handshake, 29.9% are alive behind an auth wall, and only 14.2% are truly dark — and getting that split right took six false-positive traps we had to engineer around.</li><li style='margin-bottom:6px;'>Source: Serverdex live index, read 8 Dec 2026, 22:42 UTC.</li><li style='margin-bottom:6px;'>"Is this MCP server online?" sounds like a one-liner: curl the URL, check for a 200.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-717"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-717"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-717"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="We Health-Check 38,987 MCP Servers. 44% Don't Answer, and Two-Thirds of Those Aren't Dead" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5aqrwfqlny1plbpsgq40.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-717">Bottom line: across the 38,987 MCP server endpoints we probe, 55.6% complete a credential-free MCP handshake, 29.9% are alive behind an auth wall, and only 14.2% are truly dark — and getting that split right took six false-positive traps we had to engineer around.</p>
+<p>Source: Serverdex live index, read 8 Dec 2026, 22:42 UTC.</p>
+<p>"Is this MCP server online?" sounds like a one-liner: curl the URL, check for a 200. We run Serverdex, a directory that health-checks every remote MCP server in the official registry, and we can tell you that the naive check is wrong in both directions. A 200 can be a docs page squatting on the endpoint. A 401 can be a perfectly healthy server. This is the build log of our probe fleet: what "answering" actually means, how we check tens of thousands of endpoints without lying to ourselves, and what the fleet data reveals.</p>
+<p>For us, a server is working only if it completes a credential-free MCP initialize handshake:.</p>
+<p>Recent findings suggest that an empty tool list still counts as working — the server speaks the protocol and completed the session. Anything short of that handshake goes into a more specific bucket, never a vague "down".</p>
+<p>That definition is the whole article, really. Every monitoring mistake we made early on traces back to accepting something weaker than a completed handshake.</p>
+<p>We probe the remote endpoints ingested from the official MCP registry: the streamable-HTTP URL when a server publishes one, otherwise its SSE endpoint. 38,987 endpoints have a probe result today; 27,245 of those are in the listed public fleet, and the rest are tracked beyond it. The headline numbers below use the full 38,987. (The Serverdex directory itself lists 51,489 servers — the probe universe is a different, overlapping set, because a huge share of MCP servers ship as install-only packages with no remote URL: there's nothing to ping until you run them yourself.).</p>
+<p>According to recent reports, cadence, stated honestly: an hourly cron cycles through the fleet in batches of 1,500, and every individual server gets re-checked about once a day. We do not check any single server hourly, and we won't pretend to. At read time, 3,000 servers had been re-checked within the previous 2 hours — the fleet is always moving.</p>
+<p>All figures read from the Serverdex live index on 8 Dec 2026, 22:42 UTC:.</p>
+<p>So yes, 44.4% of the fleet doesn't complete a credential-free handshake. But the payoff insight is in the split: two-thirds of that "silent" 44% are alive behind an auth wall — they answered, correctly, with a 401 or 403. Only 5,554 endpoints (14.2% of everything we probe) are truly dark or unproven: unreachable, answering with something that isn't MCP, or a legacy SSE endpoint whose handshake we couldn't complete. A dashboard that lumps "needs credentials" in with "dead" is overstating outages by roughly 3x.</p>
+<p>And the servers that do answer are overwhelmingly real: 99.2% of answering servers expose at least one tool, and 91.0% expose three or more. The working fleet isn't a pile of hello-world stubs.</p>
+<p>Each probe runs on a strict allowance: 15 seconds per request, a 1 MB response body cap, and at most 2 redirect hops. Every redirect hop is re-validated against a private-address blocklist before we follow it, so a 3xx can't bounce the prober into localhost or a cloud metadata endpoint. If you're building anything that follows redirects from URLs other people submitted, validate every hop, not just the first URL — that's the SSRF guard that lets us probe arbitrary registry entries safely.</p>
+<p>Sources indicate that transport fallback. We try streamable HTTP first. If the POST comes back 400/404/405 with no JSON-RPC body, we retry over legacy HTTP+SSE: GET the endpoint, wait for the endpoint event, POST the handshake there, and read the response off the stream — the legacy transport from protocol revision 2024-11-05. A server that only speaks the older transport is old, not dead.</p>
+<p>Industry observers note that version fallback. If the server explicitly rejects our protocol revision, we retry once with 2025-03-26. Same principle: an old-spec server isn't an outage.</p>
+<p id="sec-mid-717">Where those fallback signals appear, a server only leaves the "alive" buckets after both fail.</p>
+<p>This is where naive health checks go to die. Each of these produced wrong answers at scale until we handled it:.</p>
+<p>That last number deserves a pause: roughly 2,400 servers a month go from completing handshakes to not answering. Any hardcoded list of "good MCP servers" is measurably stale within weeks. Monitoring isn't a nice-to-have in this ecosystem; it's the only way a directory stays true.</p>
+<p>The unglamorous parts that keep the fleet honest and cheap:.</p>
+<p>One honesty rule we hold ourselves to: our per-server evidence starts on 17 Nov 2026, when tracking began. So we say "answered every check since 17 Nov", and we never publish an uptime percentage or a streak we didn't measure. If a reliability claim can't be backed by a stored check, it doesn't ship.</p>
+<p>How do I check if an MCP server is online? Don't trust a bare HTTP status. Send a real initialize and require a JSON-RPC result — or paste the URL into our live checker and let it run the full handshake for you.</p>
+<p>My server shows 401 in a monitor. Is it down? Almost certainly not. 29.9% of the fleet answers exactly like that: alive, auth-walled. A correct monitor classifies it as needing credentials, not as an outage.</p>
+<p>Can I monitor an MCP server continuously? Every server in our index is re-checked about once a day automatically, and its public page highlights the latest result. For a one-off check right now, the live tool runs the handshake on demand.</p>
+<p>You can run this exact handshake against any MCP endpoint, free, at serverdex.io/mcp-server-check — same probe, same classifications, live.</p>
+<p>If you run an MCP server, it almost certainly already has a page on Serverdex showing its live status from this fleet. Claim it: the free listing comes with one followed, branded link, and you control how your server is presented next to its health data. Want it reviewed and verified fast? The $9 Priority Review puts it at the front of the queue.</p>
+<p>Industry observers note that 38,987 servers checked, about once a day, with the receipts stored. That's what "is it online?" should mean.</p>
+<p>Andrei, the definition section is the whole article for me — 'working' meaning a completed credential-free handshake, not a 200, is the only definition that survives contact with a registry full of docs pages.</p>
+<p>Sources indicate that one number I want to check: the 'only 14.2% truly dark' line. That 14.2% is 11.0% not-MCP plus 2.7% unreachable plus 0.5% SSE-not-yet-checked — so 11 points of it are hosts that do answer, just with the wrong protocol. The actually silent slice is closer to 3.2%. Is 'truly dark' doing work there that 'not usable as an MCP server' should be doing instead?</p>
+<p id="sec-end-717">And a question on the other end of the spectrum: 99.2% of answering servers expose at least one tool, which leaves about 0.8% that complete the handshake with an empty tool list and still count as working. Do those stay 'working' indefinitely, or is there a second signal for 'speaks the protocol but useless to a client'? A zero-tool server passes your handshake and fails every real user.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="we-dont-consider-ourselves-to-be-the-masters-of-anything-gta-6s-r-223.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">&quot;We don&#x27;t consider ourselves to be the masters of anything&quot;: GTA 6&#x27;s Rob Nelson on building lived-in open worlds</a></li><li><a href="tech-report-how-does-ai-survive-if-you-and-i-arent-paying-for-it-603.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: How Does AI Survive if You and I Aren’t Paying for It?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/serverdex/we-health-check-38987-mcp-servers-44-dont-answer-and-two-thirds-of-those-arent-dead-3f8l" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="do-you-know-which-java-build-you-are-running-718.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #718. Do You Know Which Java Build You Are Running?</a></div>
+        <div><a href="auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #716. Auto-updates for a Mac app shipped outside the App Stor &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-two-more-soldiers-injured-in-fire-at-cfb-wainwright-761.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #761. Industry News: Two more soldiers injured in fire at CFB Wainwright released from hospital: military
+        </a>
+        
+        <a href="premiers-shake-hands-to-ease-bill-21-tensions-urge-ottawa-for-hea-759.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #759. Premiers shake hands to ease Bill 21 tensions, urge Ottawa for health funding
+        </a>
+        
+        <a href="the-talmud-portfolio-splits-money-in-thirds-its-real-estate-third-704.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #704. The Talmud Portfolio Splits Money in Thirds – Its Real Estate Third Swings Like Stocks
+        </a>
+        
+        <a href="latest-update-does-having-friends-help-dolphins-live-longer-a-40--676.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #676. Latest Update: Does having friends help dolphins live longer? A 40-year study in Shark Bay points to a surprising answer
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-raps-star-leonard-on-recovery-very-frustrating-762.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #762. Tech Report: Raps star Leonard on recovery: ‘very frustrating’</a></li><li style="margin-bottom:5px;"><a href="industry-news-two-more-soldiers-injured-in-fire-at-cfb-wainwright-761.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #761. Industry News: Two more soldiers injured in fire at CFB Wainwright released from hospital: military</a></li><li style="margin-bottom:5px;"><a href="latest-update-cat-loses-leg-after-devastating-shotgun-injury-in-r-760.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #760. Latest Update: Cat loses leg after ‘devastating’ shotgun injury in Regina: humane society</a></li><li style="margin-bottom:5px;"><a href="premiers-shake-hands-to-ease-bill-21-tensions-urge-ottawa-for-hea-759.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #759. Premiers shake hands to ease Bill 21 tensions, urge Ottawa for health funding</a></li><li style="margin-bottom:5px;"><a href="tech-report-montreal-area-mayor-explains-why-city-is-flying-an-is-758.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #758. Tech Report: Montreal-area mayor explains why city is flying an Israeli flag outside town hall</a></li><li style="margin-bottom:5px;"><a href="industry-news-op-ed-minings-biggest-risks-lie-above-the-ground-757.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #757. Industry News: Op-Ed: Mining’s biggest risks lie above the ground</a></li><li style="margin-bottom:5px;"><a href="organ-chip-models-human-fallopian-tube-for-preclinical-contracept-756.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #756. Organ Chip Models Human Fallopian Tube for Preclinical Contraceptive Testing</a></li><li style="margin-bottom:5px;"><a href="industry-news-illinois-04-milligram-hemp-rule-mrs-buckbees-closes-755.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #755. Industry News: Illinois&#x27; 0.4-Milligram Hemp Rule: Mrs. Buckbee&#x27;s Closes as Cultivation-to-Retail Barriers Come Into Focus</a></li><li style="margin-bottom:5px;"><a href="costalegre-emerges-as-the-definitive-luxury-destination-for-2027--754.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #754. COSTALEGRE EMERGES AS THE DEFINITIVE LUXURY DESTINATION FOR 2027, UNITING PRIVATE AVIATION ACCESS, ULTRA-LOW-DENSITY LIVING, AND REGENERATIVE IMMERSION</a></li><li style="margin-bottom:5px;"><a href="industry-news-franco-nevada-announces-275-billion-silver-stream-w-753.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #753. Industry News: Franco-Nevada Announces $2.75 Billion Silver Stream with Rio Tinto</a></li><li style="margin-bottom:5px;"><a href="my-plates-pure-numbers-auction-closing-december-9th-752.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #752. My Plates Pure Numbers Auction Closing December 9th</a></li><li style="margin-bottom:5px;"><a href="acc-heavy-duty-mourns-the-passing-of-co-founder-cathy-hou-751.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #751. ACC Heavy Duty Mourns the Passing of Co-Founder Cathy Hou</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
