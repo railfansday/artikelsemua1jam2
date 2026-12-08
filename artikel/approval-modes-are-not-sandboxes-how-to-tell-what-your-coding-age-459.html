@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval modes are not sandboxes: how to tell what your coding agent enforces</title>
+    <meta name="description" content="&quot;My agent asks before it runs a command&quot; is the sentence people offer when you ask whether their coding agent is safe. It describes a real control, but it ">
+    <meta name="keywords" content="approval, modes, sandboxes, tell, coding, agent">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/approval-modes-are-not-sandboxes-how-to-tell-what-your-coding-age-459.html">
+    <meta property="og:title" content="Approval modes are not sandboxes: how to tell what your coding agent enforces">
+    <meta property="og:description" content="&quot;My agent asks before it runs a command&quot; is the sentence people offer when you ask whether their coding agent is safe. It describes a real control, but it ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6m4w504pj6cdbjuyib5n.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/approval-modes-are-not-sandboxes-how-to-tell-what-your-coding-age-459.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Approval modes are not sandboxes: how to tell what your coding agent enforces", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6m4w504pj6cdbjuyib5n.png"], "datePublished": "2026-12-08T09:41:15", "dateModified": "2026-12-08T09:47:17.990706", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/approval-modes-are-not-sandboxes-how-to-tell-what-your-coding-age-459.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Approval modes are not sandboxes: how to tell what your coding agent enforces", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/approval-modes-are-not-sandboxes-how-to-tell-what-your-coding-age-459.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Approval modes are not sandboxes: how to tell what your coding agent enforces?", "acceptedAnswer": {"@type": "Answer", "text": "\"My agent asks before it runs a command\" is the sentence people offer when you ask whether their coding agent is safe. It describes a real control, but it is not the control most people think it is. Approval and isolation answer different questions, and several popular tools ship one without the oth"}}, {"@type": "Question", "name": "What are the key details about Approval modes are not sandboxes: how to tell what your coding agent enforces?", "acceptedAnswer": {"@type": "Answer", "text": "Approval decides whether a command runs. A human, or a model standing in for one, looks at the command and says yes or no. What happens after yes is a separate question, and that is where the sandbox would come in, if there is one."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-08T09:41:15">
+    <meta property="article:modified_time" content="2026-12-08T09:47:17.990706">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Approval modes are not sandboxes: how to tell what your coding agent enforces">
+    <meta name="twitter:description" content="&quot;My agent asks before it runs a command&quot; is the sentence people offer when you ask whether their coding agent is safe. It describes a real control, but it ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6m4w504pj6cdbjuyib5n.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Approval modes are not sandboxes: how to tell what your coding agent enforces</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 1 min read (276 words, 📖 Standard, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Approval modes are not sandboxes: how to tell what your coding agent enforces%20https://railfansday.github.io/artikelsemua1jam2/artikel/approval-modes-are-not-sandboxes-how-to-tell-what-your-coding-age-459.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Approval modes are not sandboxes: how to tell what your coding agent enforces&url=https://railfansday.github.io/artikelsemua1jam2/artikel/approval-modes-are-not-sandboxes-how-to-tell-what-your-coding-age-459.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>"My agent asks before it runs a command" is the sentence people offer when you ask whether their coding agent is safe.</li><li style='margin-bottom:6px;'>Approval decides whether a command runs.</li><li style='margin-bottom:6px;'>The approval layer itself varies more than the marketing suggests:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-459"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-459"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-459"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Approval modes are not sandboxes: how to tell what your coding agent enforces" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6m4w504pj6cdbjuyib5n.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-459">"My agent asks before it runs a command" is the sentence people offer when you ask whether their coding agent is safe. It describes a real control, but it is not the control most people think it is. Approval and isolation answer different questions, and several popular tools ship one without the other.</p>
+<p>Approval decides whether a command runs. A human, or a model standing in for one, looks at the command and says yes or no. What happens after yes is a separate question, and that is where the sandbox would come in, if there is one.</p>
+<p>The approval layer itself varies more than the marketing suggests:.</p>
+<p>Sources indicate that A sandbox bounds what a command can touch once it runs. It is enforced below the agent, by the OS or a VM, so it holds even when the model is wrong or the approval prompt is waved through.</p>
+<p id="sec-mid-459">For any agent you are about to point at a repo you care about:.</p>
+<p>Industry observers note that approval without a sandbox means a person decides, and then the command has the full reach of your user account. A sandbox without approval means the agent acts freely, but inside a boundary you chose. Neither is wrong. Confusing one for the other is.</p>
+<p>I keep a dated comparison of nine coding agents, with the sandbox default, the network default and the detail that catches people, and the vendor doc behind every row:.</p>
+<p id="sec-end-459">According to recent reports, this is information about documented behavior, not security advice, and no setting here guarantees safety. Vendor docs change, so each row carries the date it was read.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-i-built-a-network-where-your-coding-agent-works-on--49.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: I built a network where your coding agent works on real projects — and every project has 90 days to make money</a></li><li><a href="tech-report-my-agent-got-31-more-expensive-after-one-change-most--460.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: My agent got 31% more expensive after one change. Most of it was noise.</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/prokittools/approval-modes-are-not-sandboxes-how-to-tell-what-your-coding-agent-enforces-33g7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-my-agent-got-31-more-expensive-after-one-change-most--460.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #460. Tech Report: My agent got 31% more expensive after one </a></div>
+        <div><a href="deepfake-de-voz-nas-eleies-2026-como-identificar-e-se-proteger-458.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #458. Deepfake de voz nas eleições 2026: como identificar e s &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-i-built-a-network-where-your-coding-agent-works-on--49.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49. Latest Update: I built a network where your coding agent works on real projects — and every project has 90 days to make money
+        </a>
+        
+        <a href="tech-report-my-agent-got-31-more-expensive-after-one-change-most--460.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #460. Tech Report: My agent got 31% more expensive after one change. Most of it was noise.
+        </a>
+        
+        <a href="giving-my-ai-agent-a-face-building-a-real-time-desk-companion-on--306.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #306. Giving my AI agent a face: building a real-time desk companion on a dead smart display
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-upper-crust-owner-ssp-reveals-boss-to-stand-down-af-536.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #536. Industry News: Upper Crust owner SSP reveals boss to stand down after five years</a></li><li style="margin-bottom:5px;"><a href="industry-news-first-nations-youth-to-protest-bill-c-39-as-assembl-535.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #535. Industry News: First Nations youth to protest Bill C-39 as Assembly of First Nations chiefs gather in Ottawa</a></li><li style="margin-bottom:5px;"><a href="alberta-where-pickup-trucks-dominate-set-a-record-for-ev-sales-in-534.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #534. Alberta, where pickup trucks dominate, set a record for EV sales in September</a></li><li style="margin-bottom:5px;"><a href="tech-report-canadas-governor-general-notes-gaza-war-crimes-allega-533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #533. Tech Report: Canada&#x27;s Governor General notes Gaza war crimes allegations &#x27;very credible, very plausible&#x27;</a></li><li style="margin-bottom:5px;"><a href="as-possible-bank-of-canada-hikes-loom-mortgage-brokers-warn-again-532.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #532. As possible Bank of Canada hikes loom, mortgage brokers warn against chasing the lowest rate</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-five-items-that-will-make-your-christmas-dinner-531.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #531. Latest Update: The five items that will make your Christmas dinner more expensive this year</a></li><li style="margin-bottom:5px;"><a href="discounted-cash-flow-formula-model-and-intrinsic-value-530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #530. Discounted Cash Flow: Formula, Model and Intrinsic Value</a></li><li style="margin-bottom:5px;"><a href="focalpoint-introduces-s-gnss-auto-gen-2-available-now-on-stmicroe-529.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #529. FocalPoint introduces S-GNSS® Auto Gen 2, available now on STMicroelectronics&#x27; TeseoVI GNSS ICs and modules</a></li><li style="margin-bottom:5px;"><a href="fresh-york-london-and-singapore-lead-2026-cities-of-finance-bench-528.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #528. Fresh York, London, and Singapore lead 2026 Cities of Finance Benchmark as scores rise across 58 of 61 cities</a></li><li style="margin-bottom:5px;"><a href="blueberry-markets-marks-ten-years-with-new-executive-appointments-527.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #527. Blueberry Markets Marks Ten Years with New Executive Appointments</a></li><li style="margin-bottom:5px;"><a href="midea-nomme-premire-entreprise-mondiale-de-climatiseurs-rsidentie-526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #526. Midea nommée première entreprise mondiale de climatiseurs résidentiels Inverter pour la quatrième année consécutive</a></li><li style="margin-bottom:5px;"><a href="industry-news-eurusd-forecast-euro-recovery-faces-german-output-s-525.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #525. Industry News: EUR/USD Forecast: Euro Recovery Faces German Output Slump and Fed Rate Test</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

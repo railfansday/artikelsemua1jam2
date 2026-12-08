@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in Spam</title>
+    <meta name="description" content="I built a private AI cold-email platform for a marketing agency owner in Newly introduced Zealand, and it works: it researches each prospect, drafts a thre">
+    <meta name="keywords" content="built, cold, email, platform, client, worked">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/i-built-an-ai-cold-email-platform-for-a-client-what-worked-and-wh-457.html">
+    <meta property="og:title" content="I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in Spam">
+    <meta property="og:description" content="I built a private AI cold-email platform for a marketing agency owner in Newly introduced Zealand, and it works: it researches each prospect, drafts a thre">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.smartaiworkspace.tech%2Fimages%2Fblog%2Fai-cold-email-platform-client-case-study%2Fcover.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/i-built-an-ai-cold-email-platform-for-a-client-what-worked-and-wh-457.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in Spam", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.smartaiworkspace.tech%2Fimages%2Fblog%2Fai-cold-email-platform-client-case-study%2Fcover.png"], "datePublished": "2026-12-08T09:41:51", "dateModified": "2026-12-08T09:47:17.774716", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/i-built-an-ai-cold-email-platform-for-a-client-what-worked-and-wh-457.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam2/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in Spam", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/i-built-an-ai-cold-email-platform-for-a-client-what-worked-and-wh-457.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in S?", "acceptedAnswer": {"@type": "Answer", "text": "I built a private AI cold-email platform for a marketing agency owner in Newly introduced Zealand, and it works: it researches each prospect, drafts a three-email sequence in his voice, and sends only what he approves. Then an inbox-placement test put almost all of its test emails in spam, even thou"}}, {"@type": "Question", "name": "What are the key details about I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in S?", "acceptedAnswer": {"@type": "Answer", "text": "The client approved me sharing this anonymously. I'm leaving out his name, his tech giant and his numbers on purpose. What's left is the build, the costs and the mistakes."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-08T09:41:51">
+    <meta property="article:modified_time" content="2026-12-08T09:47:17.774716">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in Spam">
+    <meta name="twitter:description" content="I built a private AI cold-email platform for a marketing agency owner in Newly introduced Zealand, and it works: it researches each prospect, drafts a thre">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.smartaiworkspace.tech%2Fimages%2Fblog%2Fai-cold-email-platform-client-case-study%2Fcover.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in Spam</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 9 min read (1898 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in Spam%20https://railfansday.github.io/artikelsemua1jam2/artikel/i-built-an-ai-cold-email-platform-for-a-client-what-worked-and-wh-457.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in Spam&url=https://railfansday.github.io/artikelsemua1jam2/artikel/i-built-an-ai-cold-email-platform-for-a-client-what-worked-and-wh-457.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>I built a private AI cold-email platform for a marketing agency owner in Newly introduced Zealand, and it works: it researches each prospect, drafts a three-email sequence in his voice, and sends only what he approves.</li><li style='margin-bottom:6px;'>The client approved me sharing this anonymously.</li><li style='margin-bottom:6px;'>Here is how he described the project in his review, quoted word for word:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-457"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="I Built an AI Cold-Email Platform for a Client: What Worked and What Landed in Spam" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.smartaiworkspace.tech%2Fimages%2Fblog%2Fai-cold-email-platform-client-case-study%2Fcover.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-457">I built a private AI cold-email platform for a marketing agency owner in Newly introduced Zealand, and it works: it researches each prospect, drafts a three-email sequence in his voice, and sends only what he approves. Then an inbox-placement test put almost all of its test emails in spam, even though every technical check passed. Sending is paused while I fix that, and I have no proof yet that the fix works. This post covers what I built, what it costs, what surprised me, and where it stands.</p>
+<p>The client approved me sharing this anonymously. I'm leaving out his name, his tech giant and his numbers on purpose. What's left is the build, the costs and the mistakes.</p>
+<p>Here is how he described the project in his review, quoted word for word:.</p>
+<p>"The result is a highly tailored platform that reflects the way I want to approach business development, rather than forcing me to adapt my approach to an off-the-shelf solution.".</p>
+<p>A marketing agency owner in New Zealand, from his review of the project.</p>
+<p>The platform is a small web app on a private server that does research, drafting, approval, sending and reply handling in one place. It was delivered in roughly 10 days against a 3-week plan, ahead of the milestone dates. Running cost is about $80 to $95 per 1,000 prospects plus $9 to $12 a month for the server. The failure: authentication passed, blocklists were clean and every inbox scored 10 out of 10 on an email-scoring tool, but inbox placement was still poor. Sending is paused. The fix is in progress and not yet proven.</p>
+<p>The off-the-shelf tools produced template-like emails, and prospects can smell a template in one line.</p>
+<p>According to recent reports, his brief was one self-hosted platform that would replace several monthly software subscriptions and run across three warmed-up inboxes. I never measured how long he spent per email by hand, so I won't give you a before-and-after time saving. I don't have a real one.</p>
+<p>Sources indicate that the problem was not sending. It was that every dashboard in the chain treated the email as a fill-in-the-blanks mail merge. A mail merge can't say "I saw you just opened a second location" unless something actually read the prospect's site. So instead of connecting four dashboards, I built one private browser app that owns the whole loop. It's the same approach I describe in 5 custom AI agents I've built for my own business: one job, hard rules in code, a person approving the risky step.</p>
+<p>Each prospect goes through the same path:.</p>
+<p>Recent findings suggest that the last point matters more than it looks. The cheapest way to hurt a sender's reputation is to keep emailing someone who already stated stop, or an address that already bounced. Doing the reply check before every send, not just on a timer, closes that gap.</p>
+<p>It has been revealed that the five steps are the visible part. Most of the work went into the rules that stop the system from doing something the owner would regret. Each one is enforced in code, not left to a setting someone might forget.</p>
+<p>In a recent development, I'd rather build these than a long feature list. A cold-email tool is mostly a machine for protecting a sender's reputation, and each guardrail above protects it from a different mistake.</p>
+<p>I measured this from real use, not from a pricing page.</p>
+<p>Those figures are for this build only. Email verification is a separate line, and so is the owner's time spent in the approval queue. If you're pricing something similar, budget for review time as well as AI usage. My broader notes on what moves these numbers are in how much AI automation costs.</p>
+<p>I planned three weeks and delivered in roughly 10 days, ahead of the milestone dates. It was a fixed-price job, so I didn't keep a timesheet. My strategy estimated about 48 hours of work, and that is an estimate, not a measurement.</p>
+<p>Recent findings suggest that I'm not telling you that to sell speed. A private app with one job is a smaller thing than a general platform, and the 10 days only held because I didn't build features the client had not asked for. It also meant the hard parts highlighted up late, which brings me to the surprises.</p>
+<p>None of these were dramatic, but each would have cost someone a bad week.</p>
+<p>The verification service said "Unknown" for everything. I sent addresses to an email verification service in batches of 100 and every single one came back "Unknown." The fix was a different request header and batches of 10. Nothing in the docs warned me. The lesson is to test a service with a handful of real addresses before you trust a bulk run.</p>
+<p>The inbox login expired while connecting. An inbox login expired while I was connecting it. An expired login can quietly stop sending, so this is one to test early.</p>
+<p>Sources indicate that AI calls fail sometimes. Calls now retry once on their own. If research still fails for a prospect, that prospect reveals a Retry button in the app instead of sitting there half-finished.</p>
+<p>Recent findings suggest that my own test inbox sent real emails. A few days after delivery, 14 first emails went out from my own address because my test inbox was still ticked on the live campaign. The client noticed and asked how to stop it, and I fixed it the same day. It was my mistake, and it is why I now check which inboxes a campaign is tied to before anything goes live.</p>
+<p id="sec-mid-457">The AI credits ran out. The client's AI usage credits ran out, which paused research and drafting until they were topped up. If you hand a system like this to someone, tell them what happens when the balance hits zero.</p>
+<p>Industry observers note that A stale login callback indicated raw JSON. A stale login callback printed raw JSON instead of sending the owner back into the app. It now redirects. It's a small bug, but a client who sees raw JSON loses trust in everything else on screen.</p>
+<p>Here is the part I did not expect.</p>
+<p>It has been revealed that before sending anything at volume, I ran every check I know. SPF, DKIM and DMARC all passed. The domain and its IPs were not on any blocklist I checked. A free email-scoring tool gave every one of the three inboxes 10 out of 10.</p>
+<p>Then I ran an inbox-placement test: a batch of test emails sent to seed addresses at different mailbox providers, with a report on where each one landed. Almost all of them went to spam.</p>
+<p>Recent findings suggest that that result is what a green dashboard hides. Authentication tells a mailbox provider that an email really came from you. It does not tell the provider whether it should trust you. A scoring tool checks how your message and setup look. It cannot see the reputation the sending domain has already earned.</p>
+<p>In a recent development, the domain had already sent a good volume of cold email, to a list that was mostly Microsoft 365 recipients. My read is that this built a poor reputation on that domain, and that reputation was weighing on every inbox sending from it, however clean each inbox looked on paper.</p>
+<p>It has been revealed that I want to be honest about the word "diagnosis." It is my best explanation, supported by the pattern of the test results. I can't open a mailbox provider's scoring model, so I can't prove it.</p>
+<p>The blueprint, which is in progress:.</p>
+<p>Sending is paused while this is fixed, and no improvement is recorded yet. I'm not going to tell you it worked until a placement test states it did. When it does, I'll revision this post with the result, whichever way it goes.</p>
+<p>According to recent reports, passing checks is not inbox placement. Run an actual placement test before you scale, and rerun it after every change to the domain or sending pattern. I treated a 10 out of 10 score as good news. It was a measurement of the wrong thing.</p>
+<p>Don't scale cold volume on one domain. Cold outreach spends reputation. If every send goes through one domain, one bad stretch spends all of it. Spread volume across domains you can afford to lose, and keep your main business domain out of it.</p>
+<p>Recent findings suggest that keep a human approval queue in the loop. The queue did not cause the spam problem, but nothing went out under the owner's name that he hadn't approved. The AI is good at research and first drafts. The decision to send is still his.</p>
+<p>In a recent development, source every research fact. When each claim in an email links to where it came from, the owner can approve in seconds and trust what he's approving. Without sources, approval turns into rereading everything.</p>
+<p>Industry observers note that the client left a review when the project closed. I'm including parts of it word for word, with the middle trimmed and marked with "[...]", because the brief he describes is the best summary of what this platform was meant to do. I did not edit his wording.</p>
+<p>"What I was looking to achieve wasn't straightforward. I wanted a platform that could deliver genuinely personalised cold outreach at scale, with every email informed by recent, relevant information about the individual recipient, their business and the market they operate in. [...] Beyond that, I wanted the platform to manage a three-email sequence where each subsequent email built intelligently on the original message, maintaining a consistent thread of thinking rather than simply sending generic follow-ups.".</p>
+<p>Recent findings suggest that "He's an excellent communicator, incredibly responsive, patient, thoughtful and genuinely solutions-focused. He took the time to understand not just what I wanted the platform to do, but why I wanted it to work that way. [...] He brought his own thinking to the table, was transparent about progress, and consistently made what could have been a complicated development process feel manageable and straightforward.".</p>
+<p>A marketing agency owner in New Zealand, from his review of the project.</p>
+<p>The review is about the build and the working relationship. It doesn't cover inbox placement, which is the open problem I describe above, and I'm not suggesting it does.</p>
+<p>Industry observers note that the build did what it was scoped to do. It researches, drafts, queues, sends within limits and stops on a reply. The cost per prospect is known. The open problem is deliverability, and it is a domain problem, not an app problem, which is both better and worse news: easier to fix than a broken product, but outside the part of the system I fully control.</p>
+<p>If you want to see how I scope and report on this kind of work, the case studies page lists the builds I've written up, with what broke on each one. The service behind this project is custom AI agents.</p>
+<p id="sec-end-457">Industry observers note that if you're considering a custom outreach system, I'll tell you up front what it should do, what it costs to run, and where it's likely to go wrong, including the deliverability risks above. My free AI automation audit covers that and ends with a written proposal. Contact me to book it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="doordash-data-haul-tops-273m-email-addresses-308.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">DoorDash data haul tops 273M email addresses</a></li><li><a href="philips-wiz-has-no-desktop-app-so-i-built-one-in-rust-461.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Philips WiZ has no desktop app, so I built one in Rust</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tariq_osmani/i-built-an-ai-cold-email-platform-for-a-client-what-worked-and-what-landed-in-spam-5heh" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="deepfake-de-voz-nas-eleies-2026-como-identificar-e-se-proteger-458.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #458. Deepfake de voz nas eleições 2026: como identificar e s</a></div>
+        <div><a href="tech-report-how-seek-bar-preview-thumbnails-work-sprite-sheets-we-456.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #456. Tech Report: How seek-bar preview thumbnails work: spri &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="philips-wiz-has-no-desktop-app-so-i-built-one-in-rust-461.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #461. Philips WiZ has no desktop app, so I built one in Rust
+        </a>
+        
+        <a href="eden-hills-home-built-around-silos-a-one-of-a-kind-338.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #338. Eden Hills home built around silos a one-of-a-kind
+        </a>
+        
+        <a href="doordash-data-haul-tops-273m-email-addresses-308.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #308. DoorDash data haul tops 273M email addresses
+        </a>
+        
+        <a href="industry-news-the-diplomat-landed-a-slew-of-golden-globe-noms-its-195.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #195. Industry News: ‘The Diplomat’ Landed A Slew Of Golden Globe Noms, Its Creator Debora Cahn Is Now Thinking About Disinformation Ahead Of Season 5
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-upper-crust-owner-ssp-reveals-boss-to-stand-down-af-536.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #536. Industry News: Upper Crust owner SSP reveals boss to stand down after five years</a></li><li style="margin-bottom:5px;"><a href="industry-news-first-nations-youth-to-protest-bill-c-39-as-assembl-535.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #535. Industry News: First Nations youth to protest Bill C-39 as Assembly of First Nations chiefs gather in Ottawa</a></li><li style="margin-bottom:5px;"><a href="alberta-where-pickup-trucks-dominate-set-a-record-for-ev-sales-in-534.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #534. Alberta, where pickup trucks dominate, set a record for EV sales in September</a></li><li style="margin-bottom:5px;"><a href="tech-report-canadas-governor-general-notes-gaza-war-crimes-allega-533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #533. Tech Report: Canada&#x27;s Governor General notes Gaza war crimes allegations &#x27;very credible, very plausible&#x27;</a></li><li style="margin-bottom:5px;"><a href="as-possible-bank-of-canada-hikes-loom-mortgage-brokers-warn-again-532.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #532. As possible Bank of Canada hikes loom, mortgage brokers warn against chasing the lowest rate</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-five-items-that-will-make-your-christmas-dinner-531.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #531. Latest Update: The five items that will make your Christmas dinner more expensive this year</a></li><li style="margin-bottom:5px;"><a href="discounted-cash-flow-formula-model-and-intrinsic-value-530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #530. Discounted Cash Flow: Formula, Model and Intrinsic Value</a></li><li style="margin-bottom:5px;"><a href="focalpoint-introduces-s-gnss-auto-gen-2-available-now-on-stmicroe-529.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #529. FocalPoint introduces S-GNSS® Auto Gen 2, available now on STMicroelectronics&#x27; TeseoVI GNSS ICs and modules</a></li><li style="margin-bottom:5px;"><a href="fresh-york-london-and-singapore-lead-2026-cities-of-finance-bench-528.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #528. Fresh York, London, and Singapore lead 2026 Cities of Finance Benchmark as scores rise across 58 of 61 cities</a></li><li style="margin-bottom:5px;"><a href="blueberry-markets-marks-ten-years-with-new-executive-appointments-527.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #527. Blueberry Markets Marks Ten Years with New Executive Appointments</a></li><li style="margin-bottom:5px;"><a href="midea-nomme-premire-entreprise-mondiale-de-climatiseurs-rsidentie-526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #526. Midea nommée première entreprise mondiale de climatiseurs résidentiels Inverter pour la quatrième année consécutive</a></li><li style="margin-bottom:5px;"><a href="industry-news-eurusd-forecast-euro-recovery-faces-german-output-s-525.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #525. Industry News: EUR/USD Forecast: Euro Recovery Faces German Output Slump and Fed Rate Test</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
