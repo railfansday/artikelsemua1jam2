@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond the Login Button: Integrating Google OAuth with React and Supabase</title>
+    <meta name="description" content="It has been revealed that my interest in Google OAuth with React and Supabase grew out of an HNG task requiring Google sign-in for Lumé House, my React 19,">
+    <meta name="keywords" content="beyond, login, button, integrating, google, oauth">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/beyond-the-login-button-integrating-google-oauth-with-react-and-s-855.html">
+    <meta property="og:title" content="Beyond the Login Button: Integrating Google OAuth with React and Supabase">
+    <meta property="og:description" content="It has been revealed that my interest in Google OAuth with React and Supabase grew out of an HNG task requiring Google sign-in for Lumé House, my React 19,">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F61v7bsmfcaeu4z7rns26.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/beyond-the-login-button-integrating-google-oauth-with-react-and-s-855.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Beyond the Login Button: Integrating Google OAuth with React and Supabase", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F61v7bsmfcaeu4z7rns26.png"], "datePublished": "2026-12-09T09:34:07", "dateModified": "2026-12-09T09:37:09.414834", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/beyond-the-login-button-integrating-google-oauth-with-react-and-s-855.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam2/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Beyond the Login Button: Integrating Google OAuth with React and Supabase", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/beyond-the-login-button-integrating-google-oauth-with-react-and-s-855.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Beyond the Login Button: Integrating Google OAuth with React and Supabase?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that my interest in Google OAuth with React and Supabase grew out of an HNG task requiring Google sign-in for Lumé House, my React 19, Vite, TypeScript, and @supabase/supabase-js v2 storefront. As a frontend engineer and Quality Assurance (QA) analyst, I wanted to understand mor"}}, {"@type": "Question", "name": "What are the key details about Beyond the Login Button: Integrating Google OAuth with React and Supabase?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, past that click, the real work lives in the handoffs: separating redirects, cleaning up React subscriptions, enforcing permissions in PostgreSQL, and stating honestly what tests prove. This guide pairs synthetic setup with customer patterns from a pinned revision of Lumé"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-09T09:34:07">
+    <meta property="article:modified_time" content="2026-12-09T09:37:09.414834">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Beyond the Login Button: Integrating Google OAuth with React and Supabase">
+    <meta name="twitter:description" content="It has been revealed that my interest in Google OAuth with React and Supabase grew out of an HNG task requiring Google sign-in for Lumé House, my React 19,">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F61v7bsmfcaeu4z7rns26.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Beyond the Login Button: Integrating Google OAuth with React and Supabase</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 6 min read (1277 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Beyond the Login Button: Integrating Google OAuth with React and Supabase%20https://railfansday.github.io/artikelsemua1jam2/artikel/beyond-the-login-button-integrating-google-oauth-with-react-and-s-855.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Beyond the Login Button: Integrating Google OAuth with React and Supabase&url=https://railfansday.github.io/artikelsemua1jam2/artikel/beyond-the-login-button-integrating-google-oauth-with-react-and-s-855.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that my interest in Google OAuth with React and Supabase grew out of an HNG task requiring Google sign-in for Lumé House, my React 19, Vite, TypeScript, and @supabase/supabase-js v2 storefront.</li><li style='margin-bottom:6px;'>According to recent reports, past that click, the real work lives in the handoffs: separating redirects, cleaning up React subscriptions, enforcing permissions in PostgreSQL, and stating honestly what tests prove.</li><li style='margin-bottom:6px;'>Debugging authentication gets easier once you separate protocols, actors, and tokens.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-855"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-855"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-855"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Beyond the Login Button: Integrating Google OAuth with React and Supabase" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F61v7bsmfcaeu4z7rns26.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-855">It has been revealed that my interest in Google OAuth with React and Supabase grew out of an HNG task requiring Google sign-in for Lumé House, my React 19, Vite, TypeScript, and @supabase/supabase-js v2 storefront. As a frontend engineer and Quality Assurance (QA) analyst, I wanted to understand more than how to render a login button. I wanted to understand what happens between clicking it and gaining authenticated access.</p>
+<p>According to recent reports, past that click, the real work lives in the handoffs: separating redirects, cleaning up React subscriptions, enforcing permissions in PostgreSQL, and stating honestly what tests prove. This guide pairs synthetic setup with customer patterns from a pinned revision of Lumé House Web.</p>
+<p>Debugging authentication gets easier once you separate protocols, actors, and tokens.</p>
+<p>Sources indicate that OAuth 2.0 (RFC 6749) delegates authorization so an app obtains limited access without passwords. OpenID Connect (OIDC) (OpenID Connect Core 1.0) adds authentication via an identity token (ID token) with issuer (iss) and audience (aud) claims.</p>
+<p>Four pieces share the work in a React single-page application (SPA):.</p>
+<p>Separate provider tokens from Supabase sessions:.</p>
+<p>Lumé House passes only provider: "google" and redirectTo; React never requests extra Google scopes, calls Google APIs, or inspects Google ID tokens or nonces.</p>
+<p>According to recent reports, it is easy to confuse Google's redirect to Supabase with Supabase's redirect back to React. They serve separate roles with separate codes, and keeping them distinct simplifies debugging.</p>
+<p>In Lumé House (inspected against @supabase/supabase-js and @supabase/auth-js 2.117.2), the flow spans ten stages:.</p>
+<p>Separating Google's callback, Supabase's app redirect, SDK PKCE exchange, and React routing clarifies each handoff.</p>
+<p>According to recent reports, hosted configuration also shapes trust. Generic Supabase naming during Lumé House sign-in was recorded as a customer-experience problem; resolving it historically involved Google Auth branding, domain verification, and hosted auth configuration, showing how authentication complications may originate from provider and deployment configuration rather than frontend code (without implying a frontend redeployment).</p>
+<p>Complete external prerequisites with synthetic values:.</p>
+<p>Lumé House's singleton client imports readSupabaseConfig from an unshown ./config module enforcing sb_publishable_ format and an HTTPS origin (http://localhost/127.0.0.1 in local dev only).</p>
+<p>Example 1 (sanitized source excerpt): Browser Supabase client initialization. Purpose: Configure PKCE and session options once. Dependencies: Unshown ./config (readSupabaseConfig). Does not establish: Live storage, refresh timing, or universal S256.</p>
+<p>It has been revealed that next, validate redirectTo and call supabase.auth.signInWithOAuth. Unset VITE_AUTH_REDIRECT_URL defaults to /auth/callback on the current origin and rejects cross-origin values. Because the helper permits http: on the active origin, enforce HTTPS in production hosting and allowlists.</p>
+<p>Recent findings suggest that example 2 (sanitized source excerpt): Same-origin redirect check and Google sign-in start. Purpose: Validate same-origin returns and translate startup errors for the React caller below. Does not establish: Production HTTPS enforcement, external allowlists, or custom scopes.</p>
+<p>Connect these helpers using a guarded pattern (distinct from Lumé House's pinned Checkout screen, which releases its local signInGuard in finally, and Account, which calls auth.signIn() without this guard):.</p>
+<p>{error}.</p>
+<p>A resolved startGoogleSignIn() promise proves neither navigation nor completed login; authentication finishes only after redirect return and session creation.</p>
+<p id="sec-mid-855">According to recent reports, with detectSessionInUrl: true and flowType: "pkce", the Supabase browser SDK handles eligible PKCE detection and code exchange during initialization (requiring same-browser storage continuity, a matching verifier, and an unused code). Do not duplicate it with exchangeCodeForSession() here. Explicit exchangeCodeForSession() calls belong where app code owns exchange, such as server-side callbacks or detectSessionInUrl: false setups (Supabase's PKCE flow guide).</p>
+<p>It has been revealed that in @supabase/auth-js 2.117.2, exchanging the PKCE code for a session saves the session and emits an initial SIGNED_IN event before removing only code and sb_flow_id via window.history.replaceState. Other query parameters, pathname, and hash remain, and exchange errors return before cleanup. This is targeted cleanup, not full URL sanitization or referrer/log removal.</p>
+<p>Once loading settles, AuthCallback routes Buy Now intent to /checkout/buy-now (or shows a retry link if signed out) and delegates ordinary visits to . Inside , signed-in customers redirect via , while signed-out visits stay on /auth/callback with a safe alert ("Sign-in was not completed. Please try again.") without claiming Google cancellation detection.</p>
+<p>Sources indicate that example 4 (customer-focused sanitized source excerpt with omissions): SPA customer callback route. Purpose: Loading-aware customer intent navigation and retry fallback. Dependencies &amp; omissions: Uses unshown useAuth (./AuthContext), checkout-intent helpers (./customerAuthIntent, ../checkout/directIntent), and sibling  (which renders the user-keyed account page); non-customer useEffect routing is omitted. Does not establish: Token exchange or provider error parsing.</p>
+<p>In a recent development, two post-login boundaries stay separate. Lumé House wraps supabase.auth.signOut() in a per-context in-flight controller so duplicate clicks share one request and surface retryable errors (cross-tab sync and expiry remain separate). Profile rows insert lazily on save (retrying a scoped update on PostgreSQL 23505, with no auth.people trigger in reviewed migrations), distinct from Supabase Auth's identity linking, which Lumé House does not implement.</p>
+<p>Source-supported customer UI branches stay distinct from unverified provider failure checks.</p>
+<p>It has been revealed that checking if (!session) in React shapes UX, but getSession() reads untrusted browser storage. Authentication proves who signed in; authorization enforces what they may read or write.</p>
+<p>Lumé House's pinned migrations and backend handlers enforce customer authorization in three layers:.</p>
+<p>It has been revealed that example 5 (educational adaptation): Customer profile grants and owner RLS policies. Purpose: Enforce public.profiles ownership via grants, USING (SELECT/UPDATE existing-row eligibility), and WITH CHECK (INSERT/UPDATE proposed-row validation). Scope &amp; omissions: Customer profiles only; omits the pinned migration's service_role grant plus unrelated commerce tables, RPCs, and Edge Functions. Not the complete security model, and source cannot certify live policies.</p>
+<p>Browser checks shape UI; PostgreSQL grants, RLS, RPCs, and server JWT checks enforce access.</p>
+<p>Industry observers note that one successful login click proves little about authentication quality. Honest QA separates what a check exercised from what depends on live providers or infrastructure.</p>
+<p>Mocked unit tests verify deterministic client helpers quickly without network calls.</p>
+<p>According to recent reports, example 6 (reformatted sanitized source excerpt): Mocked unit test for redirect validation and OAuth options. Purpose: Assert default callback construction, cross-origin rejection, and signInWithOAuth options with synthetic .invalid domains and a mocked client. Does not establish: Live Google consent, allowlist matching, PKCE code-for-session exchange, or session persistence; not freshly executed for this guide.</p>
+<p>Classify each scenario by evidence layer: source-verified test code, historical archived execution, historical exploratory observation, proposed unexecuted check, or unverified live behavior.</p>
+<p>Separating source-verified code, archived runs, unexecuted scenarios, exploratory notes, and unverified live checks keeps QA honest.</p>
+<p>Industry observers note that integrating Google OAuth into Lumé House reinforced something I have learned through both frontend engineering and quality assurance: a successful login is only one part of a reliable authentication experience. What happens before, during, and after that login deserves just as much attention.</p>
+<p>According to recent reports, first, authentication concerns may originate from provider and deployment configuration rather than frontend code. Clean hooks still depend on Google OAuth registration, Supabase settings, HTTPS redirect rules, and consent branding.</p>
+<p>Industry observers note that second, successful sign-in alone does not establish that authentication has been adequately tested. I personally signed into the deployed Lumé House storefront with my own Google account and accessed my customer account, and in separate exploratory checks I observed authenticated account access, My Orders, session persistence, sign-out, and re-sign-in. Those observations gave practical feedback, yet remain distinct from formal regression across cancellation, redirect mismatches, expired sessions, and cross-user database authorization.</p>
+<p id="sec-end-855">It has been revealed that separate provider callbacks from app returns, know when the SDK runs PKCE exchange, enforce access in PostgreSQL and trusted server code, and report every test strictly by what it proved. That is how BUILD • VALIDATE • SHIP holds up past the login button.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="first-retailers-open-doors-at-googles-landscraper-kings-cross-hq-894.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">First retailers open doors at Google’s ‘landscraper’ King’s Cross HQ</a></li><li><a href="nano-banana-3-di-google-cosa-si-pu-fare-con-gli-stili-personalizz-888.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Nano Banana 3 di Google: cosa si può fare con gli stili personalizzati</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/najbuilds/beyond-the-login-button-integrating-google-oauth-with-react-and-supabase-170g" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="talon-gets-its-claws-into-royal-navys-carrier-drone-trials-856.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #856. Talon gets its claws into Royal Navy&#x27;s carrier drone tr</a></div>
+        <div><a href="unity-localization-i-spent-three-days-copying-strings-out-of-pref-854.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #854. Unity localization: I spent three days copying strings  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="first-retailers-open-doors-at-googles-landscraper-kings-cross-hq-894.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #894. First retailers open doors at Google’s ‘landscraper’ King’s Cross HQ
+        </a>
+        
+        <a href="nano-banana-3-di-google-cosa-si-pu-fare-con-gli-stili-personalizz-888.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #888. Nano Banana 3 di Google: cosa si può fare con gli stili personalizzati
+        </a>
+        
+        <a href="latest-update-google-pixel-6-e-pixel-6-pro-non-ricevono-pi-patch--884.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #884. Latest Update: Google Pixel 6 e Pixel 6 Pro non ricevono più patch di sicurezza
+        </a>
+        
+        <a href="latest-update-bitcoin-nears-2026-high-in-google-trends-this-time--819.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #819. Latest Update: Bitcoin Nears 2026 High in Google Trends, This Time on a Drop to $41,000
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-royal-mail-to-hire-20000-young-people-and-pay-for-d-923.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #923. Industry News: Royal Mail to hire 20,000 young people and pay for driving lessons</a></li><li style="margin-bottom:5px;"><a href="breaking-canadian-cities-are-facing-a-fluoride-shortage-what-does-922.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #922. Breaking: Canadian cities are facing a fluoride shortage. What does that mean for our teeth?</a></li><li style="margin-bottom:5px;"><a href="competition-bureau-probes-canadas-largest-banks-over-investment-f-921.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #921. Competition Bureau probes Canada’s largest banks over investment fund sales practices</a></li><li style="margin-bottom:5px;"><a href="ontario-nuclear-plant-barrier-had-hole-for-16-years-that-helped-c-920.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #920. Ontario nuclear plant barrier had hole for 16 years that helped cause massive fish kill, regulator says</a></li><li style="margin-bottom:5px;"><a href="hundreds-of-parliamentary-speeches-likely-written-with-ai-analysi-919.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #919. Hundreds of parliamentary speeches likely written with AI, analysis finds</a></li><li style="margin-bottom:5px;"><a href="tech-report-afn-to-honour-former-prime-minister-justin-trudeau-on-918.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #918. Tech Report: AFN to honour former prime minister Justin Trudeau on Thursday</a></li><li style="margin-bottom:5px;"><a href="porter-airlines-told-of-fake-pilots-fraud-scheme-4-years-before-a-917.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #917. Porter Airlines told of fake pilot&#x27;s fraud scheme 4 years before arrest, emails show</a></li><li style="margin-bottom:5px;"><a href="worried-about-your-data-here-are-some-things-you-can-do-916.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #916. Worried about your data? Here are some things you can do</a></li><li style="margin-bottom:5px;"><a href="tradingcom-introduces-a-redefined-financial-experience-915.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #915. Trading.com Introduces a Redefined Financial Experience</a></li><li style="margin-bottom:5px;"><a href="ive-waited-years-for-a-games-workshop-dip-and-i-think-this-is-it-914.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #914. I’ve waited years for a Games Workshop dip, and I think this is it</a></li><li style="margin-bottom:5px;"><a href="latest-update-bitcoin-price-prediction-ahead-of-todays-fomc-meeti-913.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #913. Latest Update: Bitcoin Price Prediction Ahead of Today’s FOMC Meeting: Bulls or Bears?</a></li><li style="margin-bottom:5px;"><a href="another-capitulation-gamestop-sold-all-its-btc-at-a-major-loss-912.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #912. Another Capitulation: GameStop Sold All Its BTC at a Major Loss</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

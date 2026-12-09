@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Zones and DST: IANA Names, Gaps and Overlaps</title>
+    <meta name="description" content="According to recent reports, series: Dates & Time Zones lecture 2/6 (beginner). For developers who store an offset and call it a zone, or who have never ha">
+    <meta name="keywords" content="time, zones, iana, names, gaps, overlaps">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/time-zones-and-dst-iana-names-gaps-and-overlaps-859.html">
+    <meta property="og:title" content="Time Zones and DST: IANA Names, Gaps and Overlaps">
+    <meta property="og:description" content="According to recent reports, series: Dates & Time Zones lecture 2/6 (beginner). For developers who store an offset and call it a zone, or who have never ha">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwlytj7cygfzthzkssa4r.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/time-zones-and-dst-iana-names-gaps-and-overlaps-859.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Time Zones and DST: IANA Names, Gaps and Overlaps", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwlytj7cygfzthzkssa4r.png"], "datePublished": "2026-12-09T09:32:42", "dateModified": "2026-12-09T09:37:10.034985", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/time-zones-and-dst-iana-names-gaps-and-overlaps-859.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Time Zones and DST: IANA Names, Gaps and Overlaps", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/time-zones-and-dst-iana-names-gaps-and-overlaps-859.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Time Zones and DST: IANA Names, Gaps and Overlaps?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, series: Dates & Time Zones lecture 2/6 (beginner). For developers who store an offset and call it a zone, or who have never had to think about daylight saving time (DST). After this lecture you can pick a correct zone name, predict what your language does with a clock ti"}}, {"@type": "Question", "name": "What are the key details about Time Zones and DST: IANA Names, Gaps and Overlaps?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, if your customers are in the US, the UK or Europe, twice a year a local time either does not exist or happens twice. A reminder set for 02:30 fires at 03:30; a report \"for 01:00–02:00\" counts two hours of data; a meeting stored as -05:00 drifts by an hour in summer. This pos"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-09T09:32:42">
+    <meta property="article:modified_time" content="2026-12-09T09:37:10.034985">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Time Zones and DST: IANA Names, Gaps and Overlaps">
+    <meta name="twitter:description" content="According to recent reports, series: Dates & Time Zones lecture 2/6 (beginner). For developers who store an offset and call it a zone, or who have never ha">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwlytj7cygfzthzkssa4r.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Time Zones and DST: IANA Names, Gaps and Overlaps</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 9 min read (1717 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Time Zones and DST: IANA Names, Gaps and Overlaps%20https://railfansday.github.io/artikelsemua1jam2/artikel/time-zones-and-dst-iana-names-gaps-and-overlaps-859.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Time Zones and DST: IANA Names, Gaps and Overlaps&url=https://railfansday.github.io/artikelsemua1jam2/artikel/time-zones-and-dst-iana-names-gaps-and-overlaps-859.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, series: Dates & Time Zones lecture 2/6 (beginner).</li><li style='margin-bottom:6px;'>In a recent development, if your customers are in the US, the UK or Europe, twice a year a local time either does not exist or happens twice.</li><li style='margin-bottom:6px;'>Lecture 1 separated the instant from the wall-clock time.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-859"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-859"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-859"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Time Zones and DST: IANA Names, Gaps and Overlaps" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwlytj7cygfzthzkssa4r.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-859">According to recent reports, series: Dates &amp; Time Zones lecture 2/6 (beginner). For developers who store an offset and call it a zone, or who have never had to think about daylight saving time (DST). After this lecture you can pick a correct zone name, predict what your language does with a clock time that is skipped or repeated, read DST transitions with zdump, and check which tz database version your runtime uses.</p>
+<p>In a recent development, if your customers are in the US, the UK or Europe, twice a year a local time either does not exist or happens twice. A reminder set for 02:30 fires at 03:30; a report "for 01:00–02:00" counts two hours of data; a meeting stored as -05:00 drifts by an hour in summer. This post shows, with real output, what eight runtimes do in those moments, and why the answer for the same instant can even differ between two programs on one laptop. Everything ran on an Apple Silicon Mac (M1 Pro) with the system tz database 2026d: Python 3.9.6 zoneinfo, PHP 8.5.6, Java 26, .NET 10, Swift 6.4, Dart 3.11, JavaScriptCore jsc and sqlite 3.51, always with an explicit TZ=.</p>
+<p>Lecture 1 separated the instant from the wall-clock time. A time zone is what connects them: a named history of offsets. The names come from the IANA tz database (also called tzdata or the Olson database), a public dataset updated several times a year. Names look like Area/Location: America/New_York, Europe/London, Asia/Kolkata. Python 3.9 listed 598 of them on this machine.</p>
+<p>What you see on clocks and in UIs are abbreviations like EST, BST or IST. They are for display only. We asked zoneinfo which zones print each abbreviation on 2026-01-15 or 2026-07-15:.</p>
+<p>"CST" is US Central, Cuba and China. "IST" is Ireland, Israel and India. Tools disagree about what to do with them:.</p>
+<p>Refusing is the friendly behaviour. PHP silently picks one meaning, and for "IST" it is not the one an Indian user meant. Two more traps from the same runs: Python's strptime with %Z accepted "UTC" but returned a naive datetime, and ZoneInfo("EST") exists but is a fixed -05:00 with no DST, so July 1 printed -05:00 EST while America/New_York printed -04:00 EDT.</p>
+<p>It has been revealed that rule: store and accept IANA names. Show abbreviations only as output.</p>
+<p>Sources indicate that zdump ships with macOS and Linux and prints when a zone's offset changes. -c limits the years:.</p>
+<p>According to recent reports, read each pair of lines as "one second before, the moment of". On March 8 the local clock jumps from 01:59:59 to 03:00:00: the hour 02:00–02:59 does not exist (a gap). On November 1 it falls from 01:59:59 EDT back to 01:00:00 EST: the hour 01:00–01:59 happens twice (an overlap). London does the same on different dates:.</p>
+<p>Sources indicate that so for three weeks in March (and one week around the end of October) Fresh York and London are four hours apart instead of five. Every "the London team's standup moved" message comes from these lines. (Without grep, zdump -v also prints lines like (gmtime failed) for the extreme ends of the time range; they are harmless.).</p>
+<p>According to recent reports, what does your code do with 2026-03-08 02:30 in America/New_York? Python first:.</p>
+<p>No exception. Python happily built a time that never appeared on any clock in Fresh York, and only the round trip through UTC revealed it (02:30 came back as 03:30). fold is the attribute Python added in 3.6 to choose between the two readings of an ambiguous time; in a gap, fold=0 uses the offset from before the jump and fold=1 the one after.</p>
+<p>We asked every other runtime here the same question:.</p>
+<p>Java also lets you ask directly: getValidOffsets returned [] for 02:30 and getTransition printed Transition[Gap at 2026-03-08T02:00-05:00 to -04:00].</p>
+<p>Recent findings suggest that most libraries "push forward" by the length of the gap, which is usually what a user expects for a reminder. Only .NET makes you decide, and only Python lets the impossible value through silently.</p>
+<p>In the overlap, every runtime has to pick one of two real instants. Most picked the earlier one (still on daylight time). .NET picked standard time. Python makes you say which with fold.</p>
+<p>PHP was the surprise. With the same code, it picked a different side depending on the zone:.</p>
+<p id="sec-mid-859">Industry observers note that american zones got the daylight (earlier) offset; European zones got the standard (later) one. Java gave +02:00 for the same Madrid time, and jsc under TZ=Europe/Madrid gave 00:30Z (also +02:00). If one service in PHP and another in Java both convert "02:30 on 25 October in Madrid", they will store instants one hour apart. Never let an ambiguous local time reach storage without choosing the side explicitly.</p>
+<p>Industry observers note that A user in New York books a weekly call at 10:00 in January. The app stores 2026-01-15T10:00:00-05:00 and adds 7 days at a time. Here is 26 weeks later:.</p>
+<p>In a recent development, with the fixed offset the call indicates at 11:00 for the Latest York user all summer. With the zone name it stays at 10:00. Mexico City is the only row where both agree, because that zone has had no DST since 2022 (the last line from zdump was Sun Oct 30 01:00:00 2022 CST). That agreement is luck, not design. Fix: store America/New_York next to the wall time for anything that repeats or lies in the future.</p>
+<p>Because Python does not complain, write the check once:.</p>
+<p>Recent findings suggest that note the Santiago line: Chile changes at midnight, so on 2026-09-06 00:00 does not exist and the day starts at 01:00. Java's LocalDate.of(2026,9,6).atStartOfDay(ZoneId.of("America/Santiago")) returned 2026-09-06T01:00-03:00[America/Santiago]. Code that assumes "every day starts at 00:00" breaks there.</p>
+<p>Governments change DST rules, sometimes with a few weeks' notice, and the tz database follows with a new release (2026a, 2026b, …). Each runtime may carry its own copy. On this Mac:.</p>
+<p>Recent findings suggest that we dumped every transition from 2024 to 2029 from Python (system data), PHP and Java and compared them. Of the zones with transitions in that window, 10 of 205 differed between Java and the system and 11 of 201 between PHP and the system, including America/Vancouver, America/Edmonton, Africa/Casablanca and Europe/Chisinau. Then we converted one fixed instant, 2026-11-15T12:00:00Z, to America/Vancouver everywhere:.</p>
+<p>Same machine, same instant, one hour apart. The 2026d data has no fall-back for Vancouver on 2026-11-01 (zdump reveals the abbreviation changing from PDT to MST with the offset staying at -07:00), while PHP's and Java's older copies still fall back to -08:00. Even the abbreviations disagree: PDT from jsc, MST from date. We describe only what the data says here; check official announcements for the policy itself.</p>
+<p>What to do: know where each runtime gets tzdata. Update the OS package, PHP (the bundled timezonedb or the PECL extension), the JDK (or Oracle's TZUpdater tool) and any tzdata Python package as part of normal maintenance. And if two services must agree on local times, have one of them do the conversion.</p>
+<p>Some teams avoid real zones "for speed" and store fixed offsets. We converted 200,000 random aware UTC datetimes (seed 7) with astimezone() in Python 3.9.6, Apple Silicon Mac (M1 Pro), median of 5 runs:.</p>
+<p>It has been revealed that A real zone cost 4 to 15% more than a fixed offset (a second run gave 248 to 263 ns), a few tens of nanoseconds. The expensive thing is loading a zone file: ZoneInfo.no_cache took about 55 µs, 840 times the 65 ns of the normal cached ZoneInfo("…") call. So: use real zones, and construct ZoneInfo normally (it caches) instead of with no_cache.</p>
+<p>A job on a Mac in Japan downloads three Mexican lottery CSV files twice a day and uploads them to a server for our other site. We had scheduled it in launchd at 05:30 and 20:30 Japan time, chosen to be half an hour before the server rebuilds its pages at 06:00 and 21:00. On 1 December 2026 we counted what the runs had done:.</p>
+<p>In a recent development, every upload came from the morning run. The evening run fetched about 650 KB six times and found nothing latest each time. The reason is in the HTTP headers of the source files. On both days we checked, Last-Modified was 12:00:04 or 12:00:05 GMT, 28 and 30 November. So the files change once a day at about 12:00 UTC. That is:.</p>
+<p>Recent findings suggest that we had picked our times by looking at our own server's schedule. We never converted the source's schedule into our time zone.</p>
+<p>Next we checked whether this would hold all year. zdump -v America/Mexico_City indicates the last transition on 30 October 2022, CDT isdst=1 to CST isdst=0, and nothing after it. Mexico abolished daylight saving time for most of the country in 2022. Japan has none either. So today the gap between our clocks and theirs is fixed at 15 hours. That has a consequence we cannot settle from outside. We can't tell whether the agency schedules its export at 06:00 Mexico City time or at 12:00 UTC, because with no DST the two are the same moment. If Mexico ever brings DST back, one of those readings will move by an hour and the other will not. A job that depends on someone else's schedule should log the Last-Modified it saw, so a shift shows up in the log.</p>
+<p>On 1 December we moved the evening run to 21:10 JST (12:10 UTC), ten minutes after the files change. The first run at the fresh time, that same evening, found a new Chispazo draw and uploaded it; the old 20:30 run had found nothing in six tries. On its own that changes nothing a reader can see: the server still rebuilds at 21:00 JST, ten minutes before the new upload, so the data still reaches the pages at 06:00 the next morning. The schedule has to be fixed end to end. The source changes at 12:00 UTC, we fetch at 12:10, and the server needs to rebuild after that. Each step should be written down in UTC, because that is the only clock all three share.</p>
+<p id="sec-end-859">Originally published at tlaboratory.net. Every output in this post was copied from a real terminal run.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-marsh-names-former-humana-chief-bruce-broussard-as-bo-495.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Marsh names former Humana chief Bruce Broussard as board chair in 2027 governance shift</a></li><li><a href="latest-update-bitcoin-nears-2026-high-in-google-trends-this-time--819.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Bitcoin Nears 2026 High in Google Trends, This Time on a Drop to $41,000</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tlaboratory/time-zones-and-dst-iana-names-gaps-and-overlaps-24i4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="i-built-an-interactive-christmas-tv-experience-using-ai-and-web-t-860.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #860. I Built an Interactive Christmas TV Experience Using AI</a></div>
+        <div><a href="industry-news-no-more-application-data-silos-everpure-outlines-th-858.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #858. Industry News: No more application data silos: Everpure &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-bitcoin-nears-2026-high-in-google-trends-this-time--819.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #819. Latest Update: Bitcoin Nears 2026 High in Google Trends, This Time on a Drop to $41,000
+        </a>
+        
+        <a href="a-stitch-in-time-a-sartorial-inquiry-712.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #712. A Stitch in Time: A Sartorial Inquiry
+        </a>
+        
+        <a href="tech-report-billie-eilish-is-all-grown-up-in-10th-time-capsule-vi-631.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #631. Tech Report: Billie Eilish Is All Grown Up in 10th Time Capsule Video
+        </a>
+        
+        <a href="industry-news-on-this-day-space-dec-8-1990-nasas-galileo-probe-to-543.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #543. Industry News: On this day space! Dec. 8, 1990: NASA's Galileo probe to Jupiter flies by Earth (for the 1st time!) before heading on to the outer solar system
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-royal-mail-to-hire-20000-young-people-and-pay-for-d-923.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #923. Industry News: Royal Mail to hire 20,000 young people and pay for driving lessons</a></li><li style="margin-bottom:5px;"><a href="breaking-canadian-cities-are-facing-a-fluoride-shortage-what-does-922.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #922. Breaking: Canadian cities are facing a fluoride shortage. What does that mean for our teeth?</a></li><li style="margin-bottom:5px;"><a href="competition-bureau-probes-canadas-largest-banks-over-investment-f-921.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #921. Competition Bureau probes Canada’s largest banks over investment fund sales practices</a></li><li style="margin-bottom:5px;"><a href="ontario-nuclear-plant-barrier-had-hole-for-16-years-that-helped-c-920.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #920. Ontario nuclear plant barrier had hole for 16 years that helped cause massive fish kill, regulator says</a></li><li style="margin-bottom:5px;"><a href="hundreds-of-parliamentary-speeches-likely-written-with-ai-analysi-919.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #919. Hundreds of parliamentary speeches likely written with AI, analysis finds</a></li><li style="margin-bottom:5px;"><a href="tech-report-afn-to-honour-former-prime-minister-justin-trudeau-on-918.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #918. Tech Report: AFN to honour former prime minister Justin Trudeau on Thursday</a></li><li style="margin-bottom:5px;"><a href="porter-airlines-told-of-fake-pilots-fraud-scheme-4-years-before-a-917.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #917. Porter Airlines told of fake pilot&#x27;s fraud scheme 4 years before arrest, emails show</a></li><li style="margin-bottom:5px;"><a href="worried-about-your-data-here-are-some-things-you-can-do-916.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #916. Worried about your data? Here are some things you can do</a></li><li style="margin-bottom:5px;"><a href="tradingcom-introduces-a-redefined-financial-experience-915.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #915. Trading.com Introduces a Redefined Financial Experience</a></li><li style="margin-bottom:5px;"><a href="ive-waited-years-for-a-games-workshop-dip-and-i-think-this-is-it-914.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #914. I’ve waited years for a Games Workshop dip, and I think this is it</a></li><li style="margin-bottom:5px;"><a href="latest-update-bitcoin-price-prediction-ahead-of-todays-fomc-meeti-913.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #913. Latest Update: Bitcoin Price Prediction Ahead of Today’s FOMC Meeting: Bulls or Bears?</a></li><li style="margin-bottom:5px;"><a href="another-capitulation-gamestop-sold-all-its-btc-at-a-major-loss-912.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #912. Another Capitulation: GameStop Sold All Its BTC at a Major Loss</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

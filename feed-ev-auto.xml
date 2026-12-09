@@ -4,8 +4,20 @@
     <title>Portal Berita - EV & Auto</title>
     <link>https://railfansday.github.io/artikelsemua1jam2/</link>
     <description>Curated news feed for EV & Auto.</description>
-    <lastBuildDate>Tue, 08 Dec 2026 23:10:03 -0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:39:32 -0000</lastBuildDate>
     
+            <item>
+                <title>Industry News: Batterie EV a 57 €/kWh: la sfida del progetto SUCCESSOR</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/industry-news-batterie-ev-a-57-kwh-la-sfida-del-progetto-successo-883.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/industry-news-batterie-ev-a-57-kwh-la-sfida-del-progetto-successo-883.html</guid>
+                <description>Una densità energetica di 220 Wh/kg e 550 Wh/l, con una durata superiore a 4.000 cicli di carica: sono i traguardi delle celle LMFP studiate da SUCCESSOR. L’AIT Austrian Institute of Technology ha presentato i dettagli del progetto internazionale, che riunisce 14 partner per svil...</description>
+            </item>
+            <item>
+                <title>Reading Japanese car listings in the browser: era dates, chassis codes and a 25-year rule</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/reading-japanese-car-listings-in-the-browser-era-dates-chassis-co-862.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/reading-japanese-car-listings-in-the-browser-era-dates-chassis-co-862.html</guid>
+                <description>We export kei trucks and Japanese cars from Japan to buyers in the US. Many of those buyers browse Japanese used-car sites themselves, and they all hit the same three walls:. Industry observers note that so we built JDM Import Decoder, a small Manifest V3 extension that annotates...</description>
+            </item>
             <item>
                 <title>Industry News: What Sets Your Car Insurance Rate – and the 4 Factors You Can Change</title>
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/industry-news-what-sets-your-car-insurance-rate-and-the-4-factors-705.html</link>
@@ -83,18 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/tesla-abandons-prepares-to-merge-with-spacex-347.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/tesla-abandons-prepares-to-merge-with-spacex-347.html</guid>
                 <description>Tesla is abandoning plans for a merger with SpaceX because the two companies could not agree on the deal terms, including a valuation, according to a securities filing Monday. The two companies led by Elon Musk had been working on a initiative for what would have been the biggest...</description>
-            </item>
-            <item>
-                <title>Canadian car dealerships asking for guardrails on Chinese EV imports</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/canadian-car-dealerships-asking-for-guardrails-on-chinese-ev-impo-335.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/canadian-car-dealerships-asking-for-guardrails-on-chinese-ev-impo-335.html</guid>
-                <description>OTTAWA - Months ahead of Chinese auto brands starting sales in Canada, the association representing Canadian auto dealers is calling on the government to establish guardrails so that Chinese brands have to play by the same rules as North American auto makers. In a press conferenc...</description>
-            </item>
-            <item>
-                <title>Tech Report: Market turmoil hits tech again as Nasdaq slides 1.7% and Tesla tumbles 10%</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-market-turmoil-hits-tech-again-as-nasdaq-slides-17-an-333.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-market-turmoil-hits-tech-again-as-nasdaq-slides-17-an-333.html</guid>
-                <description>NEW YORK — Stocks fell on Wall Street Monday as Nvidia, Tesla and big technology stocks weighed down the market. It has been revealed that the S&amp;P 500 index fell 1.2 per cent. The Dow Jones Industrial Average fell 351 points, or 0.7 per cent, as of 12:42 p.m. Eastern time. The te...</description>
             </item>
 </channel>
 </rss>
