@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest</title>
+    <meta name="description" content="The short version. This is a TradingView VWAP + Fibo strategy backtest. The script is &quot;VWAP + Fibo Dev Extensions Strategy&quot; by Mysteriown (about 5,100 boos">
+    <meta name="keywords" content="tradingview, vwap, fibo, strategy, best, settings">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-tradingview-vwap-fibo-strategy-best-settings-backte-966.html">
+    <meta property="og:title" content="Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest">
+    <meta property="og:description" content="The short version. This is a TradingView VWAP + Fibo strategy backtest. The script is &quot;VWAP + Fibo Dev Extensions Strategy&quot; by Mysteriown (about 5,100 boos">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Ftruongxxxx%2Fmoonthetrain-assets%40main%2Fimages%2Fb2720ba15bb5-vwf_equity.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-tradingview-vwap-fibo-strategy-best-settings-backte-966.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Ftruongxxxx%2Fmoonthetrain-assets%40main%2Fimages%2Fb2720ba15bb5-vwf_equity.png"], "datePublished": "2026-12-10T02:17:51", "dateModified": "2026-12-10T02:25:18.324215", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-tradingview-vwap-fibo-strategy-best-settings-backte-966.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-tradingview-vwap-fibo-strategy-best-settings-backte-966.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest?", "acceptedAnswer": {"@type": "Answer", "text": "The short version. This is a TradingView VWAP + Fibo strategy backtest. The script is \"VWAP + Fibo Dev Extensions Strategy\" by Mysteriown (about 5,100 boosts). The author wrote \"I tested some strategies to see if the indicator can be profitable; and I got it!\" I ported it to Python, matched it again"}}, {"@type": "Question", "name": "What are the key details about Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest?", "acceptedAnswer": {"@type": "Answer", "text": "My verdict: I wouldn't trade it. The entry does carry a little information, but the exits and the dollar-based filter cost more than it brings in."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T02:17:51">
+    <meta property="article:modified_time" content="2026-12-10T02:25:18.324215">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest">
+    <meta name="twitter:description" content="The short version. This is a TradingView VWAP + Fibo strategy backtest. The script is &quot;VWAP + Fibo Dev Extensions Strategy&quot; by Mysteriown (about 5,100 boos">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Ftruongxxxx%2Fmoonthetrain-assets%40main%2Fimages%2Fb2720ba15bb5-vwf_equity.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 9 min read (1727 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest%20https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-tradingview-vwap-fibo-strategy-best-settings-backte-966.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest&url=https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-tradingview-vwap-fibo-strategy-best-settings-backte-966.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This is a TradingView VWAP + Fibo strategy backtest.</li><li style='margin-bottom:6px;'>The entry does carry a little information, but the exits and the dollar-based filter cost more than it brings in.</li><li style='margin-bottom:6px;'>It's a Pine v4 strategy published on 16 October 2020.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-966"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-966"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-966"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: TradingView VWAP + Fibo Strategy: Best Settings, Backtest" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Ftruongxxxx%2Fmoonthetrain-assets%40main%2Fimages%2Fb2720ba15bb5-vwf_equity.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-966">The short version. This is a TradingView VWAP + Fibo strategy backtest. The script is "VWAP + Fibo Dev Extensions Strategy" by Mysteriown (about 5,100 boosts). The author wrote "I tested some strategies to see if the indicator can be profitable; and I got it!" I ported it to Python, matched it against the author's own screenshot, and ran it on Binance BTC and ETH data from 2017, eight more coins, Exness ticks for eight CFD markets, and gold and forex back to 2004.</p>
+<p>My verdict: I wouldn't trade it. The entry does carry a little information, but the exits and the dollar-based filter cost more than it brings in.</p>
+<p>It's a Pine v4 strategy published on 16 October 2020. The script page now returns "Publication not found" and the author's account indicates as UnknownUnicorn4889556, so the link goes to an archived copy. The code itself is still served by TradingView, and that's what I tested. The sample chart is BINANCE:BTCUSDTPERP on 1H, and the description indicates "H1 timeframe, weekly VWAP.".</p>
+<p>This is the week in the author's thumbnail. My port takes the same six entries and exits at the same places: the short on 19 September, the long on 21 September, and the two longs on the 23rd and 24th that close together (TradingView labels it "−2"). I read the times off the image, so they match within an hour or two.</p>
+<p>According to recent reports, it was before it was published. Since then it's slightly below break-even, and the dollar total looks much worse.</p>
+<p>Binance, BTC, default settings, both directions, 0.08% fee per side:.</p>
+<p>By year on perp 1H: 2020 2.87, 2021 1.13, 2022 1.84, 2023 1.01, 2024 0.52, 2025 1.09, 2026 0.54. It works in years when BTC swings back and forth inside the week and gives it back in years when it runs (2024, 2026). After publication longs had a profit factor of 1.19 and shorts 0.78, which is mostly BTC going up.</p>
+<p>Sources indicate that the USD column is worse than the percentages because 1 BTC at 100,000 is ten times the trade 1 BTC at 10,000 was. That's what TradingView demonstrates today: on a 5,000-bar chart (May to November 2026), 167 trades, 49% winners, profit factor 0.39, −89,173 USD. The author, looking at January to October 2020, saw 74 trades, 77% winners, profit factor 3.15.</p>
+<p>In a recent development, it means the weekly standard deviation has to be above 150 units of price, and for BTC that unit is dollars. The description shows the value on a chart of BTC near 10,500, where 150 is about 1.4% of the price. It doesn't scale.</p>
+<p>Sources indicate that the filter switched itself off. In 2020 it blocked 41% of hourly bars. From 2021 on it blocked between 2% and 17%. The strategy you get today is close to having no filter at all.</p>
+<p>150 is where the build period peaked. On January to October 2020, profit factor rises from 1.36 with no filter to 3.14 at 150 and 5.04 at 175. From 250 up it looks better still, but on 21 trades or fewer. After publication every value from 0 to 400 lands between 0.91 and 0.97. No dollar threshold works on the data that came later.</p>
+<p>Industry observers note that converting the threshold to a share of price helps a little. After publication on perp 1H: 1% gives 1.03 (990 trades), 1.3% gives 1.06 (783), 2% gives 1.17 (435), 2.5% gives 1.24 (288). But on spot the same steps gave 1.01, 1.02, 1.07 and 1.00, and with the scaled threshold 2024 still lost (profit factor 0.48 on perp, 0.41 on spot). It's a better rule than "150 dollars," not a fix.</p>
+<p>Sources indicate that because the stop isn't a price. It's the 2.618 band, and that band moves away when the market trends.</p>
+<p>In the last week of February 2024, BTC went from about 51,000 to 63,000. The strategy saw price in the red zone and sold short, five times. As the rally went on, the weekly standard deviation grew from 212 to 3,389 dollars, and the "stop" band rose with it. Price got as far as 2.38 standard deviations above VWAP and never reached 2.618, so the stop never triggered.</p>
+<p>In a recent development, what closed those shorts was the newly introduced week. At 00:00 on Monday the VWAP restarts, the standard deviation is zero, and all four bands sit on top of the price. That makes both exit conditions true at once, so every open trade closes at the next bar. In this case that was 63,544, for an average loss of 12.3% on five entries.</p>
+<p>According to recent reports, the Monday reset isn't rare. It closes about one trade in five.</p>
+<p id="sec-mid-966">The take profit wins 87% of the time, which is why the win rate is 60% and a short chart looks pleasant. The stop and the Monday reset take back more than that.</p>
+<p>Recent findings suggest that with the defaults it doesn't trade forex at all. Exness Raw Spread, January 2020 to October 2026, both directions, after spread and commission, profit factor. "Default" is dev = 150. "Scaled" sets the threshold at the median deviation of each market, so it keeps about half the bars, the way 150 did on BTC in 2020:.</p>
+<p>Gold loses on every timeframe. US500 makes money on the long side (1.30) and not on the short side (1.01), which is the index going up. ETH is the one market that's positive in every scaled column, and it's also the one where 150 dollars is a big number (3% to 7% of the price), so the default only took 47 trades.</p>
+<p>It has been revealed that gold over a longer history reveals what kind of strategy this is. On Dukascopy data with the scaled threshold, gold 1H made a profit factor of 0.99 in 2004–2011, 1.43 in 2012–2019, and 0.84 in 2020–2026. Gold went sideways for most of 2012–2019 and trended in the other two periods. A strategy that fades moves away from VWAP does well when price keeps coming back, and badly when it doesn't.</p>
+<p>On eight altcoins (Binance spot, 1H, scaled threshold, 0.08% fee), six lost: ADA 0.84, AVAX 0.81, BNB 0.95, DOGE 0.99, SOL 0.89, XRP 0.89. LINK made 1.21 and LTC 1.17. With dev = 150 none of them traded, because none has a price where 150 dollars is a normal weekly deviation.</p>
+<p>Recent findings suggest that A little. I replaced each real entry with a random bar inside the same band, kept the exits and the trade count, and did it 500 times. On BTC perp 1H after publication the real entries scored 0.95 against 0.87 for the random ones (p = 0.07). With the scaled threshold they beat random on BTC (p = 0.02 to 0.04), ETH (p &lt; 0.002), and on gold, EURUSD and USDJPY from 2004 to 2019. So the first touch of the band is a better moment than just being in it. The exits and the trend years eat that edge.</p>
+<p>I couldn't find any that hold up. I tried seven pairs of band levels (1.0/1.618 up to 2.618/3.618) with a daily, weekly and monthly VWAP: 21 combinations on BTC. With dev = 150 on the perpetual, the default ranked first of 21 before publication and first again after it, and still none of the 21 had a profit factor above 1 after publication. The daily VWAP was the worst (0.55 to 0.78).</p>
+<p>It has been revealed that moving the start of the VWAP week by up to 72 hours either way didn't help. The default Monday 00:00 UTC was the best of eleven starts on the perpetual (1.02; the rest 0.80 to 0.99), so the default result is already the lucky end of the range.</p>
+<p>It has been revealed that two changes did help: a threshold as a share of price instead of dollars (see above), and pyramiding set to 1. With one entry at a time the profit factor after publication goes from 0.95 to 1.01 and the worst drawdown falls by more than half. Neither makes it worth trading.</p>
+<p>Sources indicate that no. Everything is calculated on closed bars of the chart's own timeframe, there's no security() call, and orders fill at the next bar's open. The VWAP does depend on your timeframe, since it's built from the chart's bars, so 15m and 1H draw slightly different bands. And the bands jump at every Monday 00:00 UTC, which is the reset I described above, not repainting.</p>
+<p>Every one of them sat through most of a week without touching its stop. In August 2024 the reset happened to close the longs at 56,142, before that Monday's crash took BTC to 48,888. In March 2024 it closed the shorts at 63,545, and BTC hit 69,350 the next day. It's a time exit, not risk control.</p>
+<p>I'd use it as a picture, not a strategy. The weekly VWAP with standard deviation bands is a decent way to see how stretched price is within the week. If you want to trade a fade from those bands, you'd need a stop at a fixed price, a threshold in percent rather than dollars, one entry at a time, and some way to stay out of trending weeks. That's a different strategy, and I haven't tested it.</p>
+<p>I wouldn't run the published version on BTC, and on gold or forex it won't do anything at all.</p>
+<p>The TradingView VWAP + Fibo strategy made a profit factor of 3.14 on BTC in the ten months it was built on, and 0.95 in the six years after. Its 150 filter is a dollar amount that stopped meaning anything once BTC rose, its stop runs away in trending weeks, and on gold and forex it never trades with the defaults. The entry pattern is a little better than random. Not enough.</p>
+<p>This is part of a series where I port the most-boosted open-source TradingView strategies and test them on real data. For another script whose defaults show you the period it was built on, see the Full Crypto Pack backtest. For a TradingView setting that makes any backtest look good, see the UT Bot review.</p>
+<p id="sec-end-966">It has been revealed that I'm not affiliated with TradingView or the script's author. Past results, including backtests, don't guarantee future results.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-cortico-x-llc-associate-principal-business-strategy-845.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: CORTICO-X LLC: Associate Principal, Business Strategy</a></li><li><a href="liverpool-have-got-rio-ngumoha-strategy-spot-on-after-another-dea-131.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Liverpool have got Rio Ngumoha strategy spot-on after another deal just agreed</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/moonthetrain/tradingview-vwap-fibo-strategy-best-settings-backtest-35h2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="doanh-nghip-c-cn-thay-erpcrm-dng-ai-khng-967.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #967. Doanh nghiệp có cần thay ERP/CRM để dùng AI không?</a></div>
+        <div><a href="industry-news-10-standout-photos-highlighted-as-sony-world-photog-965.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #965. Industry News: 10 Standout Photos Highlighted as Sony W &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="15-best-cities-to-live-in-growing-jobs-and-homes-under-5-years-pa-962.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #962. 15 Best Cities to Live In – Growing Jobs and Homes Under 5 Years’ Pay
+        </a>
+        
+        <a href="13-best-beachfront-airbnbs-around-the-world-2026-948.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #948. 13 Best Beachfront Airbnbs Around the World (2026)
+        </a>
+        
+        <a href="we-officially-ranked-the-10-best-action-thrillers-of-all-time-937.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #937. We Officially Ranked the 10 Best Action Thrillers of All Time
+        </a>
+        
+        <a href="tech-report-cortico-x-llc-associate-principal-business-strategy-845.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #845. Tech Report: CORTICO-X LLC: Associate Principal, Business Strategy
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="okanagan-real-estate-market-cools-as-bank-of-canada-raises-key-in-1003.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1003. Okanagan real estate market cools as Bank of Canada raises key interest rate</a></li><li style="margin-bottom:5px;"><a href="breaking-germanys-siemens-pays-665-million-for-manitoba-hydros-so-1002.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1002. Breaking: Germany’s Siemens pays $665-million for Manitoba Hydro’s software business</a></li><li style="margin-bottom:5px;"><a href="calgary-council-cuts-affordable-housing-program-boosts-recreation-1001.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1001. Calgary council cuts affordable housing program, boosts recreation funding in budget debate</a></li><li style="margin-bottom:5px;"><a href="no-one-could-verify-whether-checks-done-before-a-4-year-old-died--1000.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1000. &#x27;No one could verify&#x27; whether checks done before a 4-year-old died, Manitoba child welfare director says</a></li><li style="margin-bottom:5px;"><a href="bielat-santore-company-releases-episode-9-of-the-owners-edge-podc-999.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #999. Bielat Santore &amp; Company Releases Episode 9 of The Owner&#x27;s Edge Podcast Series: &quot;The Hospitality Industry at a Crossroads&quot;</a></li><li style="margin-bottom:5px;"><a href="pacific-mind-health-provides-advice-on-supporting-caregivers-befo-998.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #998. Pacific Mind Health Provides Advice on Supporting Caregivers Before, During and After the Holidays</a></li><li style="margin-bottom:5px;"><a href="tech-report-are-rsss-zs-trmk-shls-obtaining-fair-deals-for-their--997.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #997. Tech Report: Are RSSS, ZS, TRMK, SHLS Obtaining Fair Deals for their Shareholders?</a></li><li style="margin-bottom:5px;"><a href="amspas-2026-medical-spa-state-of-the-industry-report-delivers-exp-996.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #996. AmSpa&#x27;s 2026 Medical Spa State of the Industry Report Delivers Expanded Benchmarks for Med Spa Owners and Injectors</a></li><li style="margin-bottom:5px;"><a href="breaking-vectus-secures-372000-placement-to-drive-vb0004-clinical-995.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #995. Breaking: Vectus Secures $372,000 Placement to Drive VB0004 Clinical Trial Work</a></li><li style="margin-bottom:5px;"><a href="tech-report-anthropic-prices-an-ai-built-elliptic-curve-attack-in-994.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #994. Tech Report: Anthropic prices an AI-built elliptic curve attack in the billions, no quantum needed</a></li><li style="margin-bottom:5px;"><a href="snb-preview-a-hold-at-0-expected-but-4-things-could-make-it-a-haw-993.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #993. SNB preview: a hold at 0% expected, but 4 things could make it a hawkish one</a></li><li style="margin-bottom:5px;"><a href="ai-driven-attacks-have-hit-unemployment-systems-in-at-least-17-us-992.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #992. AI-driven attacks have hit unemployment systems in at least 17 US states</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
