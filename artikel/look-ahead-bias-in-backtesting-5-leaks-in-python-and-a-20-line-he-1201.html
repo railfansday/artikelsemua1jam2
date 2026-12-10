@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper</title>
+    <meta name="description" content="Industry observers note that disclosure: I write for the While25 team, and While25 appears below in the tool comparison and in the docs links. This is not ">
+    <meta name="keywords" content="look, ahead, bias, backtesting, leaks, python">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/look-ahead-bias-in-backtesting-5-leaks-in-python-and-a-20-line-he-1201.html">
+    <meta property="og:title" content="Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper">
+    <meta property="og:description" content="Industry observers note that disclosure: I write for the While25 team, and While25 appears below in the tool comparison and in the docs links. This is not ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzl7oeru9hyjtcfylt7iz.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/look-ahead-bias-in-backtesting-5-leaks-in-python-and-a-20-line-he-1201.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzl7oeru9hyjtcfylt7iz.png"], "datePublished": "2026-12-10T21:50:46", "dateModified": "2026-12-10T21:59:55.563045", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/look-ahead-bias-in-backtesting-5-leaks-in-python-and-a-20-line-he-1201.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/look-ahead-bias-in-backtesting-5-leaks-in-python-and-a-20-line-he-1201.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that disclosure: I write for the While25 team, and While25 appears below in the tool comparison and in the docs links. This is not investment advice, and a backtest does not predict future returns. An AI assistant helped draft this post, and a person on the team reviewed it b"}}, {"@type": "Question", "name": "What are the key details about Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that A backtest has look-ahead bias when its logic uses a number it could not have known at the moment it decided. The result looks better than anything the strategy can repeat live, and the bug raises no error. You get a smooth equity curve and a wrong conclusion."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T21:50:46">
+    <meta property="article:modified_time" content="2026-12-10T21:59:55.563045">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper">
+    <meta name="twitter:description" content="Industry observers note that disclosure: I write for the While25 team, and While25 appears below in the tool comparison and in the docs links. This is not ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzl7oeru9hyjtcfylt7iz.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 8 min read (1563 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper%20https://railfansday.github.io/artikelsemua1jam2/artikel/look-ahead-bias-in-backtesting-5-leaks-in-python-and-a-20-line-he-1201.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper&url=https://railfansday.github.io/artikelsemua1jam2/artikel/look-ahead-bias-in-backtesting-5-leaks-in-python-and-a-20-line-he-1201.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that disclosure: I write for the While25 team, and While25 appears below in the tool comparison and in the docs links.</li><li style='margin-bottom:6px;'>Sources indicate that A backtest has look-ahead bias when its logic uses a number it could not have known at the moment it decided.</li><li style='margin-bottom:6px;'>Each one runs in pandas on synthetic prices, and each has a fix you can paste into your own code.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1201"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1201"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1201"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Look-Ahead Bias in Backtesting: 5 Leaks in Python and a 20-Line Helper" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzl7oeru9hyjtcfylt7iz.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1201">Industry observers note that disclosure: I write for the While25 team, and While25 appears below in the tool comparison and in the docs links. This is not investment advice, and a backtest does not predict future returns. An AI assistant helped draft this post, and a person on the team reviewed it before it went out.</p>
+<p>Sources indicate that A backtest has look-ahead bias when its logic uses a number it could not have known at the moment it decided. The result looks better than anything the strategy can repeat live, and the bug raises no error. You get a smooth equity curve and a wrong conclusion.</p>
+<p>This post covers five common leaks. Each one runs in pandas on synthetic prices, and each has a fix you can paste into your own code.</p>
+<p>Sources indicate that every price series below is a random walk with zero average return, so no strategy has an edge by construction. A correct backtest should find nothing. When one finds something, the leak produced it. All numbers come from the code in this post, run on Python 3.13, pandas 3.1.2 and NumPy 2.5.5 with fixed seeds, so you should see the same output. Paste the blocks in order into one script or notebook.</p>
+<p>According to recent reports, you can read a bar only after it has closed. A bar's timestamp marks its start, so the bar becomes readable at its start plus its interval. A daily bar stamped Monday 00:00 is readable after Monday's close and never at 10:30 on Monday. A decision at time t may read a bar only if that bar had ended by t.</p>
+<p>The While25 backtesting docs state the same rule and list the leaks this post walks through, on their "Without peeking ahead" page. The helper below is a pandas version of the docs' closed_by idea.</p>
+<p>In a recent development, closed_by returns the bars that had ended by a given time. known_at does the same for a whole index of decision times at once, using merge_asof to find the latest closed higher-timeframe bar for each one. next_open_returns turns a signal decided at a bar's close into the return from the next bar's open to the one after. past_zscore scales a series with statistics from earlier rows only.</p>
+<p>According to recent reports, A short check against answers worked out by hand. A daily filter read at 09:45 on Tuesday must show Monday's value, and Tuesday's value must appear only on Wednesday:.</p>
+<p>According to recent reports, sharpe annualizes the mean over the standard deviation of daily returns. daily_prices builds a random walk with zero drift and a small random gap between each close and the next open. I fixed the seeds.</p>
+<p>Industry observers note that A signal built from today's close cannot trade at today's open. In pandas the bug is a missing .shift(1). In a loop it is an order filled on the bar that produced the signal.</p>
+<p>Recent findings suggest that the leaky version below pays the signal with today's open-to-close move, even though the signal needed today's close. The fixed version enters at tomorrow's open.</p>
+<p>A Sharpe near 3 on random prices means the backtest used information it did not have. In the fix, signal.shift(1) delays the decision by one bar, and open.pct_change().shift(-1) is the move from the next open to the one after. Even this version is generous, because it ignores spread, slippage and fees.</p>
+<p>Say you test a daily trend filter on 15-minute entries. If you merge the daily table onto the intraday index by date, every 15-minute bar sees that day's final close. At 09:45 the filter already knows how the day ends.</p>
+<p>The fixed version uses known_at to read the last daily bar that had closed when each 15-minute bar ended. The t-stat is the mean return per bar divided by its standard error. A value near 8 is far too large to be chance, and a value near zero means no signal.</p>
+<p>Pine Script has the same trap in the lookahead parameter of request.security, covered in the tool comparison below.</p>
+<p>According to recent reports, any number learned from data has to come from bars before the one you are deciding on. Three common slips:.</p>
+<p>Industry observers note that the block below runs the first two on 200 random paths and reports the median Sharpe. The fixed versions use a trailing window and past_zscore.</p>
+<p>The centered window gives 2.67 against 0.04, an obvious leak. The full-span z-score gives 0.27 against 0.06. A Sharpe of 0.27 looks like a plausible weak strategy, so this leak can survive a code review.</p>
+<p id="sec-mid-1201">Try 20 moving-average lengths on a random walk and the best one demonstrates a positive Sharpe, even though no length has an edge. If you report the span you tuned on, you have fitted the test.</p>
+<p>It has been revealed that walk-forward testing fixes this. Pick the best length on a training window of 756 days, trade the next 252 days with it, then move both windows forward. Only the test windows count.</p>
+<p>Industry observers note that the best of 20 lengths has a median Sharpe of 0.23 on data with no edge, and walk-forward gives 0.02. The gap grows with the number of parameters you try, so report how many variants you tested.</p>
+<p>Two quieter leaks share a cause: what happened later shaped the data.</p>
+<p>According to recent reports, today's S&amp;P 500 members are the companies that stayed in the index. A backtest of "the S&amp;P 500" over earlier years that uses today's list leaves out the companies that fell out. The block below simulates 500 random-walk stocks and keeps those that never fell below 30% of their starting price, a rough stand-in for "still in the index today.".</p>
+<p>The surviving list ends at a mean of 1.46 times its starting price. The full starting list ends at 1.03 times. The prices are random, so choosing the list afterwards created the whole difference. Use a point-in-time membership list, or test on a fixed list you chose for a reason and say so in the write-up.</p>
+<p>Split-adjusted history rewrites old prices to today's share count. Pick one adjustment convention and use it for signals and fills. The While25 docs give the same advice.</p>
+<p>It has been revealed that the chart shows the three Sharpe comparisons. Leak 2 reports a t-stat and leak 5 a price multiple, so they sit outside this axis.</p>
+<p>According to recent reports, no tool removes every leak, because leaks 3 to 5 depend on how you use the data. The table summarizes what each tool's documentation says about fill timing and higher-timeframe data. I also ran a small test in backtrader and in vectorbt, described below the table.</p>
+<p>Sources for the table: backtrader order execution, backtrader multi-timeframe data, backtrader cheat-on-open, vectorbt Portfolio API, QuantConnect time slices, Pine Script other timeframes and data and Pine Script execution model.</p>
+<p>In a recent development, I ran both tests on six synthetic bars. In backtrader, a signal on a bar that closed at 103.0 filled at 103.4, the next bar's open. In vectorbt, the same signal filled at 103.0 by default, the signal bar's own close. Shifting the signal one bar and passing the open as the price gave 103.4. Both results match the docs. In vectorbt the default lets Leak 1 through, so the shift is your job, and the fix is one line.</p>
+<p>In a recent development, the While25 docs name each leak, show the pattern that avoids it, and point to worked versions in examples/backtests/. The platform cannot prevent a leak inside your own logic. The page says so, and the same limit applies to every tool in the table. The Backtests docs describe how trades are checked against the history you name.</p>
+<p>It has been revealed that it is the use of information in a simulated decision that was not available at that moment in real time. Examples: a bar that had not closed, a statistic computed over the full history, and an index list chosen with hindsight.</p>
+<p>Sources indicate that start with the five checks above. Running the strategy on random prices is the fastest test, because any edge it finds there is a leak by construction.</p>
+<p>It has been revealed that it lowers the risk of timing leaks, because the engine hands your code one bar or time slice at a time. It leaves tuning on the test span, hindsight universes and fitted models to you.</p>
+<p>It has been revealed that it is a floor. Real fills add spread, slippage and fees, and an order may not fill at all, so add a cost model of your own.</p>
+<p>It has been revealed that no. It is a reason to audit the code. Leak 1 above produced a Sharpe near 3 from random prices, so a result that good deserves the five checks first.</p>
+<p>Recent findings suggest that it reveals the mechanism and works well for the random-price check. It does not replace testing on real data with realistic costs.</p>
+<p id="sec-end-1201">In a recent development, copy known.py, run your own strategy on random prices, and fix whichever leak reveals up first. If you want the rules in one place, the While25 "Without peeking ahead" docs list each leak with its fix, and the Backtests docs show how a result is checked. Backtests, including the ones here, describe past data only.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="johnson-johnson-receives-fda-approval-for-talvey-talquetamab-tgvs-1228.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Johnson &amp; Johnson receives FDA approval for TALVEY (talquetamab-tgvs) plus DARZALEX FASPRO (daratumumab and hyaluronidase-fihj), the first and only GPRC5D-targeted regimen, as early as second-line relapsed or refractory</a></li><li><a href="breaking-the-boeing-767-has-flown-for-44-years-still-rolls-off-th-1153.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: The Boeing 767 Has Flown For 44 Years &amp; Still Rolls Off The Line As A Tanker</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/prakashjha_quant/look-ahead-bias-in-backtesting-5-leaks-in-python-and-a-20-line-helper-daj" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="fini-e-minniti-s-ceravamo-tanto-illusi-nel-1989-ma-la-storia-non--1202.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1202. Fini e Minniti: “Sì, c’eravamo tanto illusi nel 1989, m</a></div>
+        <div><a href="cross-check-a-pocket-relay-prove-it-yourself-1200.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1200. Cross-check a Pocket relay: prove it yourself &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="johnson-johnson-receives-fda-approval-for-talvey-talquetamab-tgvs-1228.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1228. Johnson & Johnson receives FDA approval for TALVEY (talquetamab-tgvs) plus DARZALEX FASPRO (daratumumab and hyaluronidase-fihj), the first and only GPRC5D-targeted regimen, as early as second-line relapsed or refractory
+        </a>
+        
+        <a href="breaking-the-boeing-767-has-flown-for-44-years-still-rolls-off-th-1153.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1153. Breaking: The Boeing 767 Has Flown For 44 Years & Still Rolls Off The Line As A Tanker
+        </a>
+        
+        <a href="breaking-oscar-predictions-critics-cant-agree-on-best-picture-but-1019.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1019. Breaking: Oscar Predictions: Critics Can’t Agree on Best Picture, but ‘The Odyssey’ Is Building the Season’s Broadest Coalition Ahead of Shortlist Voting Deadline
+        </a>
+        
+        <a href="keira-knightley-reunites-with-pirates-of-the-caribbean-star-in-of-941.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #941. Keira Knightley Reunites With Pirates Of The Caribbean Star In Official First Look At Newly introduced Movie
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="more-thrills-and-spills-for-canada-as-ski-cross-season-begins-1248.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1248. More thrills and spills for Canada as ski cross season begins</a></li><li style="margin-bottom:5px;"><a href="warsh-lacks-courage-to-press-us-fed-colleagues-to-cut-interest-ra-1247.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1247. Warsh lacks courage to press U.S. Fed colleagues to cut interest rates, Trump indicates</a></li><li style="margin-bottom:5px;"><a href="canadian-man-who-impersonated-pilot-to-fly-for-free-sentenced-to--1246.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1246. Canadian man who impersonated pilot to fly for free sentenced to 6 months</a></li><li style="margin-bottom:5px;"><a href="nova-scotia-seaweed-bioplastics-entrepreneur-lands-on-forbes-30-u-1245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1245. Nova Scotia seaweed bioplastics entrepreneur lands on Forbes 30 Under 30</a></li><li style="margin-bottom:5px;"><a href="latest-update-nvidias-jensen-huang-apologizes-for-security-mistak-1244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1244. Latest Update: Nvidia&#x27;s Jensen Huang apologizes for security &#x27;mistakes&#x27; in classified U.S. hearing</a></li><li style="margin-bottom:5px;"><a href="canada-is-still-waiting-for-that-rush-of-cheap-chinese-evs-1243.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1243. Canada is still waiting for that rush of cheap Chinese EVs</a></li><li style="margin-bottom:5px;"><a href="more-men-seeking-mental-health-supports-seen-as-encouraging-exper-1242.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1242. More men seeking mental health supports seen as ‘encouraging’, expert notes</a></li><li style="margin-bottom:5px;"><a href="fbi-hack-compromised-personal-info-of-at-least-100000-people-lawm-1241.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1241. FBI hack compromised personal info of at least 100,000 people: lawmaker</a></li><li style="margin-bottom:5px;"><a href="nvidia-stock-erases-gains-sparked-by-jensen-huangs-surprise-retur-1240.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1240. Nvidia stock erases gains sparked by Jensen Huang’s surprise return</a></li><li style="margin-bottom:5px;"><a href="latest-update-power-genie-agents-with-snomed-ct-and-other-industr-1239.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1239. Latest Update: Power Genie Agents with SNOMED CT and other industry ontologies</a></li><li style="margin-bottom:5px;"><a href="latest-update-tracking-implementation-of-the-2025-reconciliation--1238.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1238. Latest Update: Tracking Implementation of the 2025 Reconciliation Law: Medicaid Work Requirements</a></li><li style="margin-bottom:5px;"><a href="perrigo-announces-updates-to-executive-leadership-team-1237.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1237. Perrigo Announces Updates to Executive Leadership Team</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
