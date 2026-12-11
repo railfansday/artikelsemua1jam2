@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed Ledgers</title>
+    <meta name="description" content="In April, a researcher pointed a quantum computer at a slice of the cryptography that guards Bitcoin. And it worked. He cracked the key and walked off with">
+    <meta name="keywords" content="tech, hashing, signatures, timestamps, incentives, distributed">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-hashing-signatures-timestamps-incentives-the-dna-of-d-1403.html">
+    <meta property="og:title" content="Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed Ledgers">
+    <meta property="og:description" content="In April, a researcher pointed a quantum computer at a slice of the cryptography that guards Bitcoin. And it worked. He cracked the key and walked off with">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmupbchbcpgkgo0cm60gm.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-hashing-signatures-timestamps-incentives-the-dna-of-d-1403.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed Ledgers", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmupbchbcpgkgo0cm60gm.png"], "datePublished": "2026-12-11T13:30:00", "dateModified": "2026-12-11T13:40:11.615901", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-hashing-signatures-timestamps-incentives-the-dna-of-d-1403.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed Ledgers", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-hashing-signatures-timestamps-incentives-the-dna-of-d-1403.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed?", "acceptedAnswer": {"@type": "Answer", "text": "In April, a researcher pointed a quantum computer at a slice of the cryptography that guards Bitcoin. And it worked. He cracked the key and walked off with a one-bitcoin bounty."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed?", "acceptedAnswer": {"@type": "Answer", "text": "The headlines did what headlines do. “Quantum is coming for your crypto.” Screenshots. Panic. The usual."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T13:30:00">
+    <meta property="article:modified_time" content="2026-12-11T13:40:11.615901">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed Ledgers">
+    <meta name="twitter:description" content="In April, a researcher pointed a quantum computer at a slice of the cryptography that guards Bitcoin. And it worked. He cracked the key and walked off with">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmupbchbcpgkgo0cm60gm.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed Ledgers</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 11 min read (2147 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed Ledgers%20https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-hashing-signatures-timestamps-incentives-the-dna-of-d-1403.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed Ledgers&url=https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-hashing-signatures-timestamps-incentives-the-dna-of-d-1403.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In April, a researcher pointed a quantum computer at a slice of the cryptography that guards Bitcoin.</li><li style='margin-bottom:6px;'>The headlines did what headlines do.</li><li style='margin-bottom:6px;'>It has been revealed that heres what almost nobody stopped to explain: the key he broke was 15 bits long.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1403"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1403"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1403"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Hashing, Signatures, Timestamps, Incentives: The DNA of Distributed Ledgers" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmupbchbcpgkgo0cm60gm.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1403">In April, a researcher pointed a quantum computer at a slice of the cryptography that guards Bitcoin. And it worked. He cracked the key and walked off with a one-bitcoin bounty.</p>
+<p>The headlines did what headlines do. “Quantum is coming for your crypto.” Screenshots. Panic. The usual.</p>
+<p>It has been revealed that heres what almost nobody stopped to explain: the key he broke was 15 bits long. Bitcoin uses 256. The distance between those two numbers is the whole story and you cant feel why unless you know what a blockchain actually is underneath the buzzword.</p>
+<p>It has been revealed that so lets take the thing apart. No code. No math degree. Just the four machines hiding inside every blockchain, and one tool youll keep for the rest of your life.</p>
+<p>Most people carry the same mental picture of blockchain. A black box. Something a hoodie-wearing genius built in a basement, too clever to ever really hold in your head.</p>
+<p>That picture is wrong. And its quietly costing you.</p>
+<p>Because heres what the box hides: Satoshi Nakamoto didnt invent blockchain the way Edison invented the bulb. Not one piece of the core technology was fresh in 2008. The hashing was decades old. The cryptography was older still. Peer-to-peer networks were already humming on millions of machines.</p>
+<p>Recent findings suggest that what Satoshi did was arrange them. He took four existing machines and snapped them together in an order nobody had tried and the combination did something none of the parts could do alone. It let strangers who dont trust each other share one honest ledger, with no boss in the middle.</p>
+<p>Sources indicate that that arrangement is the invention. Once you can see the four machines on their own, the magic doesnt vanish. It just gets legible. And legible is exactly where opportunity lives. If you want the slow-motion version of how the pieces move together, I walked through it Inside the Chain: What Stops Someone Faking a Transaction.</p>
+<p>A hash function is a fingerprint machine. You feed it anything - a word, a contract, an entire library and it spits back a short string of fixed length. Same input, same fingerprint, every single time. Bitcoin uses one called SHA-256, built inside the NSA and published back in 2001. The worlds best cryptographers have been hammering on it for two decades and it still holds.</p>
+<p>First, its one-way. Easy to go from input to fingerprint. Effectively impossible to run backwards, you cant stare at the fingerprint and rebuild what went in.</p>
+<p>Second, and this is the part that matters, its absurdly twitchy. Change one comma in a thousand-page document and the fingerprint doesnt nudge a little. It changes completely. Nothing about the newly introduced one looks like the old one.</p>
+<p>Recent findings suggest that that twitchiness is what makes a blockchain tamper-evident. Every block carries the fingerprint of the block before it. So the blocks lock into a chain alter anything in an old block and its fingerprint breaks, which breaks the next block, which breaks the next, all the way down the line. You cant quietly edit page 400. Youd have to rewrite every page after it, out in the open, faster than the entire network is writing fresh ones. This is also why a chain Immutable Records: What Makes History Impossible to Edit.</p>
+<p>Recent findings suggest that the fingerprint is the lock on history. - **how does it know nothing was changed?**.</p>
+<p>Sources indicate that fingerprints prove the data is intact. They dont prove who authorized it. Thats the second machine.</p>
+<p>Public-key cryptography sounds intimidating. The idea under it is almost childishly elegant, and it dates to 1976 older than most people reading this.</p>
+<p>It has been revealed that you get two keys, married by math. A public key you can paste on a billboard. A private key you guard with your life. The trick: anything locked by one can only be opened by the other.</p>
+<p>So when you "sign" a transaction, your wallet uses your private key to produce a signature. Anyone on earth can take your public key and check the signature matches proving you authorized it without ever seeing your private key. You prove ownership without handing over the secret.</p>
+<p>Industry observers note that this is the entire meaning of “owning” something on a blockchain. Theres no account, no password reset, no bank to phone. There is only one question: do you hold the private key. If you do, the coins move. If you dont, they dont, and nobody can override that.</p>
+<p>Recent findings suggest that hold onto this machine. Its the one quantum computers are actually coming for. Well get there.</p>
+<p>Industry observers note that no bank. No password. Just the key. **how does it know who authorized this?**.</p>
+<p>The first two machines could run on a single computer. But that single computer would also be a single point of control and a single point of failure. Which is the exact thing blockchain was built to kill.</p>
+<p>So machine three is the network. Instead of one server holding the official ledger, thousands of computers each keep a full copy. These are the nodes. No headquarters. No master copy. Every node holds the whole thing.</p>
+<p>This is what makes a blockchain genuinely hard to switch off. Theres nothing to raid. No plug to pull. Shut down a node in one country and the ledger keeps running on ten thousand others. Knock out half the network and the other half doesnt even blink.</p>
+<p>Sources indicate that peer-to-peer isnt new either. Its the same family tree as the file-sharing networks from the early 2000s. Satoshi just pointed it at money instead of music.</p>
+<p>Nothing to seize, nothing to switch off. **where does the data actually live?**.</p>
+<p>Now the hard one. The machine that took thirty years to crack.</p>
+<p id="sec-mid-1403">If thousands of strangers each hold their own copy of the ledger, and theres no boss, who decides which version is true? When two transactions clash, whose wins? How do you stop someone from simply lying claiming they still have coins they spent five minutes ago?</p>
+<p>Industry observers note that this is the wall every earlier attempt at digital cash smashed into. And its the real thing Satoshi solved. Its called consensus: a way for a leaderless crowd to agree on one shared history. It was the actual breakthrough - I made Thousands of Strangers, One Truth: Consensus Explained.</p>
+<p>Industry observers note that the original answer was Proof of Work. To add a block, a computer has to burn real electricity solving a pointless puzzle. Hard to solve, trivial to check. Why bother? Because solving it earns latest coins. And because rewriting history would mean out-burning the entire honest network at the same time economically insane. You dont trust the miners. You trust that cheating costs more than its worth.</p>
+<p>In a recent development, the newer answer is Proof of Stake, which Ethereum runs on today. Instead of burning power, validators lock up their own money as collateral. Try to cheat and the network destroys your stake. Same logic, different weapon: behave, because misbehaving is expensive.</p>
+<p>Recent findings suggest that either way the breakthrough is identical. You get agreement among people who dont trust each other, with no referee, enforced by incentives instead of authority. Thats the part that was genuinely new. Everything else was off the shelf.</p>
+<p>According to recent reports, agreement without a referee. **how do strangers agree on one version?**.</p>
+<p>In a recent development, so there are the four machines. The fingerprint, the signature, the crowd, the vote. Stack them in that order and you get a ledger that no one owns, no one can secretly edit, and no one can switch off.</p>
+<p>Now heres the part you keep forever.</p>
+<p>Every blockchain ever built and every breathless claim youll ever read about one is just these four machines, wired up a little differently. Which means you can decode any of them with four questions. Run anything through this and it stops being mysterious.</p>
+<p>It has been revealed that cant answer one cleanly? Thats where the risk is hiding.</p>
+<p>That last line is the useful one for your money. When a project cant cleanly answer one of these, thats the soft spot. A chain thats blazing fast because only five computers run it has a weak machine three. A “blockchain” with an off switch has no machine four at all. Its also the fastest way to tell a real public chain from a private database wearing the word, I broke that difference down Open Networks or Permissioned Ones: Which Deserves Trust?. Now you know where to look.</p>
+<p>Lets prove the decoder works. Back to the headline we opened with.</p>
+<p>“Quantum computers will break blockchain.” Run it through the four questions and watch it come apart.</p>
+<p>Quantum computers are good at one very specific kind of math, the kind that powers a tool called Shors algorithm, which can reverse the math behind digital signatures. So which machine does that threaten? Machine two. The signature. Only machine two.</p>
+<p>Recent findings suggest that look at the other three. Machine one, hashing, barely flinches - the best known quantum trick only cuts a hash functions strength in half, and you restore it by using a bigger hash. Machine three, the network, has nothing to do with this kind of cryptography at all. Machine four, consensus - Bitcoin mining is just hashing on repeat, so it inherits machine ones toughness. Three of the four machines shrug.</p>
+<p>In March, Googles quantum researchers revealed the signature math could be cracked with roughly twenty times fewer quantum resources than everyone assumed back in 2019 - fewer than 500,000 physical qubits. Real, and sobering. But notice what it actually threatens: wallet ownership, not the chain itself. The ledger stays whole. The network stays up. Mining keeps grinding. The exposed surface is specifically the coins whose public keys are already sitting in the open somewhere around 6.9 million bitcoin, including Satoshis own untouched stash.</p>
+<p>And the fix is already moving. Bitcoin merged a quantum-resistant address format in February. Ethereum stood up a dedicated post-quantum team in January. Ripple gave itself a 2028 deadline. The cryptographers have had replacement signature schemes ready since the US standards body finalized them in 2024. Its a hard upgrade coordination, not invention but its an upgrade to machine two, not a teardown of the stack.</p>
+<p>Recent findings suggest that see what the decoder just did? It turned an existential headline into a precise, located, fixable problem. “Quantum breaks blockchain” became “quantum threatens the signature layer for exposed keys, and the patch is already in flight.” Thats the whole difference between reacting to noise and reading the system.</p>
+<p>Heres the part the headlines never connect.</p>
+<p>Sources indicate that the worlds money is quietly migrating onto these exact four machines. Stablecoins settling across borders. Tokenized treasuries and funds. Central banks piloting digital versions of their currencies. AI agents that hold wallets and transact on their own. Every one of them rides the same stack you just learned fingerprint, signature, crowd, vote. Thats the bigger thesis behind the new financial plumbing, Under the Price Charts: The Plumbing Rewiring Global Payments.</p>
+<p>For almost all of history, money was fractured by design. Borders, currencies, clearing houses, banks that shut on weekends, settlement that takes three days because thats how long the paperwork crawls. Roughly 180 currencies, each its own walled garden, each taking a cut to move value over the wall. We added up what that fragmentation really costs the planet in Why Does Every Nation Still Print Its Own Cash?.</p>
+<p>These four machines erase the walls. Value can move and settle on shared rails same fingerprint, same signature math, same network logic whether its New York, Lagos, or Jakarta. Thats the structural pull underneath this whole space, the one this newsletter keeps tracing: not one government forcing a single currency on anyone, but the worlds value slowly converging onto common infrastructure, because the infrastructure is simply better. One Earth. One financial substrate.</p>
+<p>In a recent development, you dont have to believe that lands tomorrow. You only have to notice the direction. And now, when the next blockchain headline drops quantum, a hack, some new chain promising to change everything you wont be the person watching the meme stock while the real story is being built in the plumbing.</p>
+<p>Youll open the box, name the four machines, and know exactly what youre looking at.</p>
+<p>That alone puts you ahead of most of the market.</p>
+<p>If you want to keep seeing finance this way - the machines under the headlines, before they get obvious - Why Does Every Nation Still Print Its Own Cash?.</p>
+<p>Naked Market is free, and its built for precisely this.</p>
+<p id="sec-end-1403">Fresh here? Start with the pinned welcome - Why Does Every Nation Still Print Its Own Cash?.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-what-dna-evidence-could-reveal-in-australias-wildlife-1156.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: What DNA evidence could reveal in Australia’s wildlife trafficking cases</a></li><li><a href="pochettino-should-ignore-man-utd-dna-and-go-full-firefighter-for--551.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Pochettino should ignore Man Utd DNA and go full firefighter for now</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/suraj_nandan/hashing-signatures-timestamps-incentives-the-dna-of-distributed-ledgers-1hm2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="nextjs-patch-day-on-15-december-ship-the-security-release-in-one--1404.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1404. Next.js Patch Day on 15 December: Ship the Security Rel</a></div>
+        <div><a href="we-parsed-185-million-adstxt-lines-heres-what-publishers-files-ac-1402.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1402. We parsed 1.85 million ads.txt lines. Here&#x27;s what publi &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-what-dna-evidence-could-reveal-in-australias-wildlife-1156.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1156. Tech Report: What DNA evidence could reveal in Australia’s wildlife trafficking cases
+        </a>
+        
+        <a href="tech-report-faruqi-faruqi-llp-urges-build-a-bear-workshop-inc-nys-1487.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1487. Tech Report: Faruqi & Faruqi, LLP Urges Build-A-Bear Workshop, Inc. (NYSE: BBW) Investors to Seek Counsel Before the January 19, 2027 Lead Plaintiff Deadline in the Securities Class Action
+        </a>
+        
+        <a href="tech-report-us-senate-to-vote-on-government-shutdown-today-volati-1473.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1473. Tech Report: U.S. Senate to Vote on Government Shutdown Today, Volatility Expected Across Markets
+        </a>
+        
+        <a href="tech-report-now-tariffs-are-coming-are-we-past-peak-chinese-ev-1449.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1449. Tech Report: Now tariffs are coming, are we past peak Chinese EV?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-what-is-happening-to-torontos-pigeons-no-one-knows--1509.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1509. Industry News: What is happening to Toronto’s pigeons? No one knows for sure</a></li><li style="margin-bottom:5px;"><a href="some-details-of-deadly-fire-at-wainwright-military-base-released-1508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1508. Some details of deadly fire at Wainwright military base released</a></li><li style="margin-bottom:5px;"><a href="alberta-town-grieves-after-young-brothers-killed-in-collision-wit-1507.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1507. Alberta town grieves after young brothers killed in collision with school bus</a></li><li style="margin-bottom:5px;"><a href="breaking-dunkin-returns-to-canada-in-2027-but-winning-over-custom-1506.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1506. Breaking: Dunkin’ returns to Canada in 2027, but winning over customers in a crowded market may be a challenge</a></li><li style="margin-bottom:5px;"><a href="human-connection-on-menu-at-bc-caf-where-customers-order-conversa-1505.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1505. Human connection on menu at B.C. café, where customers order conversation with coffee</a></li><li style="margin-bottom:5px;"><a href="rate-hike-raises-mortgage-worries-the-home-of-the-week-and-more-t-1504.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1504. Rate hike raises mortgage worries, the Home of the Week and more top real estate stories</a></li><li style="margin-bottom:5px;"><a href="industry-news-stellantis-agrees-to-reverse-sale-of-idled-ontario--1503.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1503. Industry News: Stellantis agrees to reverse sale of idled Ontario assembly plant</a></li><li style="margin-bottom:5px;"><a href="breaking-stellantis-agrees-to-reverse-sale-of-idled-brampton-plan-1502.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1502. Breaking: Stellantis agrees to reverse sale of idled Brampton plant</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-case-for-staying-independent-in-an-economy-focu-1501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1501. Latest Update: The Case For Staying Independent In An Economy Focused On Outside Capital</a></li><li style="margin-bottom:5px;"><a href="latest-update-rip-annual-headcount-planningheres-whats-replacing--1500.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1500. Latest Update: RIP Annual Headcount Planning—Here’s What’s Replacing It</a></li><li style="margin-bottom:5px;"><a href="the-hidden-cost-of-organizational-change-leaving-employees-behind-1499.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1499. The Hidden Cost Of Organizational Change: Leaving Employees Behind</a></li><li style="margin-bottom:5px;"><a href="industry-news-want-to-build-a-stronger-talent-pipeline-start-with-1498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1498. Industry News: Want To Build A Stronger Talent Pipeline? Start With Alumni Networks</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

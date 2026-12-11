@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines</title>
+    <meta name="description" content="Useful uptime failure alerts combine health endpoint observations with metrics and the expected logistics run's deadline. In this proposed exercise, the on">
+    <meta name="keywords" content="uptime, failure, alerts, explained, health, endpoint">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/uptime-failure-alerts-explained-health-endpoint-metrics-for-night-1408.html">
+    <meta property="og:title" content="Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines">
+    <meta property="og:description" content="Useful uptime failure alerts combine health endpoint observations with metrics and the expected logistics run's deadline. In this proposed exercise, the on">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwf7gf6crddqtt10bfkzg.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/uptime-failure-alerts-explained-health-endpoint-metrics-for-night-1408.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwf7gf6crddqtt10bfkzg.png"], "datePublished": "2026-12-11T13:09:44", "dateModified": "2026-12-11T13:40:12.809044", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/uptime-failure-alerts-explained-health-endpoint-metrics-for-night-1408.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/uptime-failure-alerts-explained-health-endpoint-metrics-for-night-1408.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines?", "acceptedAnswer": {"@type": "Answer", "text": "Useful uptime failure alerts combine health endpoint observations with metrics and the expected logistics run's deadline. In this proposed exercise, the on-call sees: “Dispatch import overdue; expected run dispatch-042; last completed run dispatch-041.” The health endpoint is green. Dispatch still n"}}, {"@type": "Question", "name": "What are the key details about Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that TL;DR: For simple uptime failure alerts around a nightly pipeline, start with a health endpoint, poll failure metrics for error spikes, and use an external heartbeat monitor to detect a job that never finishes. Preserve structured logs for incident reconstruction. A heal"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T13:09:44">
+    <meta property="article:modified_time" content="2026-12-11T13:40:12.809044">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines">
+    <meta name="twitter:description" content="Useful uptime failure alerts combine health endpoint observations with metrics and the expected logistics run's deadline. In this proposed exercise, the on">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwf7gf6crddqtt10bfkzg.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 8 min read (1531 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines%20https://railfansday.github.io/artikelsemua1jam2/artikel/uptime-failure-alerts-explained-health-endpoint-metrics-for-night-1408.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines&url=https://railfansday.github.io/artikelsemua1jam2/artikel/uptime-failure-alerts-explained-health-endpoint-metrics-for-night-1408.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Useful uptime failure alerts combine health endpoint observations with metrics and the expected logistics run's deadline.</li><li style='margin-bottom:6px;'>Recent findings suggest that TL;DR: For simple uptime failure alerts around a nightly pipeline, start with a health endpoint, poll failure metrics for error spikes, and use an external heartbeat monitor to detect a job that never finishes.</li><li style='margin-bottom:6px;'>Industry observers note that for a team whose application is Node.js, this is still a small integration problem.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1408"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1408"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1408"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Uptime Failure Alerts Explained — Health Endpoint Metrics for Nightly Pipelines" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwf7gf6crddqtt10bfkzg.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1408">Useful uptime failure alerts combine health endpoint observations with metrics and the expected logistics run's deadline. In this proposed exercise, the on-call sees: “Dispatch import overdue; expected run dispatch-042; last completed run dispatch-041.” The health endpoint is green. Dispatch still needs an answer.</p>
+<p>Recent findings suggest that TL;DR: For simple uptime failure alerts around a nightly pipeline, start with a health endpoint, poll failure metrics for error spikes, and use an external heartbeat monitor to detect a job that never finishes. Preserve structured logs for incident reconstruction. A healthy process, a failed operation, and an absent run require different signals; making one counter represent all three is a good way to build a reassuring dashboard around an incomplete shipment manifest.</p>
+<p>Industry observers note that for a team whose application is Node.js, this is still a small integration problem. The evaluation below uses Go so the decision logic can run independently of that application. These are proposed test inputs and acceptance targets, not observations from a production incident or vendor benchmark.</p>
+<p>Sources indicate that work backward from the dispatch deadline. An external health check asks whether the application responds. Failure counters ask whether work that actually ran is encountering errors. A completion heartbeat asks whether the scheduled work produced its expected completion signal. The earlier useful warning depends on which of those conditions changed; a process that never starts its scheduled import can remain perfectly responsive to health checks while producing no failure events at all.</p>
+<p>In a recent development, treat the health endpoint as process evidence, then give the nightly import its own completion deadline and correlate its structured records using a run identifier. A timeout halfway through an import should leave a different trail from a run with no start record. For reconstruction, propose records containing a timestamp, run identifier, stage, attempt identifier, outcome, and a count of processed records. These are application log fields, not an assertion about any vendor's request schema. Keep customer names, delivery addresses, credentials, and raw manifests out of the exercise; the OWASP Logging Cheat Sheet is a useful reference for deciding what belongs in that evidence trail.</p>
+<p>Sources indicate that infrai is a concrete candidate for the metrics reporting and querying leg: it is a plain REST API, so an existing HTTP-capable worker can call it without installing an SDK or maintaining a client library version. Its public, self-describing discovery surface supplies request and response schemas without requiring a key, which helps the team check the integration contract before putting credentials into a scheduled worker.</p>
+<p>Industry observers note that infrai provides one key and one bill across its backend capabilities. For a worker that reports metrics and ingests the corresponding logs, that means one credential to provision and rotate for those two legs; the external heartbeat service still has its own integration boundary. Keep the credential's access requirements in the review.</p>
+<p>It has been revealed that an uptime monitor can tell the on-call where to start looking. It cannot, by itself, explain which import attempt supplied the records that dispatch is now questioning. Conversely, searchable logs only help after the system has noticed that something needs investigation. The buy-versus-build decision therefore needs two acceptance questions: did the operator get the right page, and could that operator reconstruct the run without guessing which attempt mattered?</p>
+<p>In a recent development, these are different purchases. Healthchecks is a sensible fit when the immediate gap is an absent nightly completion; Better Stack deserves consideration when the team wants managed monitoring and incident handling; Prometheus and Alertmanager deserve consideration when rule control justifies operating the components. Infrai belongs in the comparison where reporting and querying metrics through HTTP is useful. There is no reason to replace a working alerting stack merely to standardize an interface.</p>
+<p>In a recent development, for a US/EU deployment, include the check location, timestamps, and pipeline region in the exercise's evidence manifest. Don't infer regional coverage, residency, or failover guarantees from a green health endpoint. Verify those requirements separately before procurement.</p>
+<p>Use a replay with four named runs: a normal completion, an import with repeated failures, a run that never starts, and a completion that arrives after its deadline. For this exercise only, choose a 60-second polling interval, a five-minute error window, a failure threshold of 3, and a completion deadline 10 minutes after the scheduled finish. Those values are starting assumptions, not recommended defaults. The pipeline owner must replace them with its dispatch deadline, normal runtime variation, and actual tolerance for late data.</p>
+<p>Each input bundle should contain the expected run ID and deadline, the corresponding health-check observations, the failure counts for two consecutive windows, the completion signal, and sanitized structured logs. Include two attempts for the repeated-failure run. Give every attempt a distinct identifier while retaining the same run ID, so the reconstruction exercise exposes the common mistake of treating a successful retry as proof that every earlier attempt was harmless.</p>
+<p id="sec-mid-1408">Recent findings suggest that the instrumentation change is modest but consequential: emit a start record before processing, stage outcomes as work progresses, and a completion signal only after the application's defined completion condition is satisfied. Report failures as metrics alongside those records. Search the retained logs for the relevant run and attempt using the selected log tool's documented search contract; never assume that a metric query accepts the same filters as a log search. Counters point toward a window. The log trail explains what happened inside it.</p>
+<p>Pass only if the page identifies the expected run and the operator can reconstruct its attempts, failed stage, and completion state from the retained evidence. The repeated-failure run should trigger the proposed error rule after two qualifying windows. The missing and late runs should trigger the independent deadline rule. The normal run should produce no page. Record the actual outcome for every leg, including the Infrai metrics leg, and reject a design if the worker cannot turn the returned metric data into the required count without an undocumented assumption.</p>
+<p>There is an SLO decision hiding here. Define the user-facing objective around dispatch-ready data by its deadline, then decide how early the operator needs a warning to recover. A rule that fires after that recovery window has closed can be perfectly implemented and operationally useless. The health endpoint still belongs in the setup, but it serves a different objective.</p>
+<p>This standalone Go program queries the metrics leg without adding filter parameters or assuming a response envelope. Save it as a Go source file, set INFRAI_API_KEY in the environment, and run it with the standard Go toolchain. It prints the returned evidence; adapting that evidence into the exercise's two window counts is a separate acceptance check against the documented response schema. Run it in a test account with sanitized fixture data.</p>
+<p>Industry observers note that for the late-completion fixture, retain the deadline breach in the evaluation record. Receiving a completion later should resolve the current incident state according to the team's policy while preserving the missed objective in the history. Otherwise, tomorrow's reconstruction silently rewrites a late delivery as an on-time success.</p>
+<p>The query is only one component. The integration must obtain counts through the documented metric contract, distinguish a failed query from a zero count, and retain its evaluation timestamp. This read-only example limits attempts and honors Retry-After before retrying rate-limited requests. Make any separately implemented reporting writes idempotent using the documented convention. It doesn't deliver notifications or claim that a successful query proves the alert rule passed.</p>
+<p>Do the capacity arithmetic before assigning this worker to the on-call rotation. At a 60-second interval, one evaluation stream schedules 1,440 polls per day before retries; separate regional streams multiply that workload. Add headroom for delayed responses and recovery after a worker restart, and establish how long metric evidence remains usable for the dispatch investigation. A self-describing API reduces contract discovery work. It does not make scheduling, retries, and operator ownership disappear.</p>
+<p>Two qualifying windows suppress a single short burst in this proposed rule, but they also delay the first possible error page. Shortening the window trades that delay for more sensitivity. The external completion deadline covers a different failure mode and should remain independently testable when the metric worker is stopped during the replay.</p>
+<p>Sources indicate that now repeat the exercise with an ordinary retry burst and a planned scheduling delay. If those cases page someone without leaving useful recovery time, the threshold is spending attention without protecting the dispatch SLO. Keep the resulting false-positive count, missed deadlines, and reconstruction failures in the decision record; do not reduce the choice to which dashboard looked cleanest. Choose the smallest arrangement that passes the replay and has a named operating owner. If managed incident handling passes with less custom ownership, buy it. If the narrow HTTP metrics leg passes and the team accepts the worker, keep that design.</p>
+<p>Industry observers note that an unnecessary page has a cost even when the shipment data is fine. Set the threshold with that cost visible.</p>
+<p>References for the monitoring candidates and log-handling decisions:.</p>
+<p id="sec-end-1408">If the HTTP metrics boundary fits your pipeline, start with the Infrai capability documentation and use the replay to decide whether it earns that role.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="more-men-seeking-mental-health-supports-seen-as-encouraging-exper-1242.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">More men seeking mental health supports seen as ‘encouraging’, expert notes</a></li><li><a href="children-who-visit-parks-weekly-may-have-better-mental-health-1157.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Children who visit parks weekly may have better mental health</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/finnmorgan226/uptime-failure-alerts-explained-health-endpoint-metrics-for-nightly-pipelines-4522" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-what-is-just-in-time-liquidity-on-uniswap-v3-1409.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1409. Latest Update: What is just-in-time liquidity on Uniswa</a></div>
+        <div><a href="latest-update-liquidation-distance-is-one-line-of-math-and-three--1407.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1407. Latest Update: Liquidation distance is one line of math &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="more-men-seeking-mental-health-supports-seen-as-encouraging-exper-1242.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1242. More men seeking mental health supports seen as ‘encouraging’, expert notes
+        </a>
+        
+        <a href="how-to-audit-analytics-data-pipelines-and-defend-their-numbers-1233.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1233. How to Audit Analytics Data Pipelines and Defend Their Numbers
+        </a>
+        
+        <a href="children-who-visit-parks-weekly-may-have-better-mental-health-1157.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1157. Children who visit parks weekly may have better mental health
+        </a>
+        
+        <a href="pacific-mind-health-provides-advice-on-supporting-caregivers-befo-998.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #998. Pacific Mind Health Provides Advice on Supporting Caregivers Before, During and After the Holidays
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-what-is-happening-to-torontos-pigeons-no-one-knows--1509.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1509. Industry News: What is happening to Toronto’s pigeons? No one knows for sure</a></li><li style="margin-bottom:5px;"><a href="some-details-of-deadly-fire-at-wainwright-military-base-released-1508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1508. Some details of deadly fire at Wainwright military base released</a></li><li style="margin-bottom:5px;"><a href="alberta-town-grieves-after-young-brothers-killed-in-collision-wit-1507.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1507. Alberta town grieves after young brothers killed in collision with school bus</a></li><li style="margin-bottom:5px;"><a href="breaking-dunkin-returns-to-canada-in-2027-but-winning-over-custom-1506.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1506. Breaking: Dunkin’ returns to Canada in 2027, but winning over customers in a crowded market may be a challenge</a></li><li style="margin-bottom:5px;"><a href="human-connection-on-menu-at-bc-caf-where-customers-order-conversa-1505.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1505. Human connection on menu at B.C. café, where customers order conversation with coffee</a></li><li style="margin-bottom:5px;"><a href="rate-hike-raises-mortgage-worries-the-home-of-the-week-and-more-t-1504.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1504. Rate hike raises mortgage worries, the Home of the Week and more top real estate stories</a></li><li style="margin-bottom:5px;"><a href="industry-news-stellantis-agrees-to-reverse-sale-of-idled-ontario--1503.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1503. Industry News: Stellantis agrees to reverse sale of idled Ontario assembly plant</a></li><li style="margin-bottom:5px;"><a href="breaking-stellantis-agrees-to-reverse-sale-of-idled-brampton-plan-1502.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1502. Breaking: Stellantis agrees to reverse sale of idled Brampton plant</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-case-for-staying-independent-in-an-economy-focu-1501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1501. Latest Update: The Case For Staying Independent In An Economy Focused On Outside Capital</a></li><li style="margin-bottom:5px;"><a href="latest-update-rip-annual-headcount-planningheres-whats-replacing--1500.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1500. Latest Update: RIP Annual Headcount Planning—Here’s What’s Replacing It</a></li><li style="margin-bottom:5px;"><a href="the-hidden-cost-of-organizational-change-leaving-employees-behind-1499.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1499. The Hidden Cost Of Organizational Change: Leaving Employees Behind</a></li><li style="margin-bottom:5px;"><a href="industry-news-want-to-build-a-stronger-talent-pipeline-start-with-1498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1498. Industry News: Want To Build A Stronger Talent Pipeline? Start With Alumni Networks</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

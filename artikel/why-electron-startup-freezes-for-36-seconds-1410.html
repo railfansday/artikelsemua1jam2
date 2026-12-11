@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Electron startup freezes for 3.6 seconds</title>
+    <meta name="description" content="📝 Originally published (in Japanese) at forge.workstyle.tech. Industry observers note that TL;DR The Electron avatar app froze for up to 3.6 seconds during">
+    <meta name="keywords" content="electron, startup, freezes, seconds">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/why-electron-startup-freezes-for-36-seconds-1410.html">
+    <meta property="og:title" content="Why Electron startup freezes for 3.6 seconds">
+    <meta property="og:description" content="📝 Originally published (in Japanese) at forge.workstyle.tech. Industry observers note that TL;DR The Electron avatar app froze for up to 3.6 seconds during">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2f8xl26sstedwakt23xu.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/why-electron-startup-freezes-for-36-seconds-1410.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why Electron startup freezes for 3.6 seconds", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2f8xl26sstedwakt23xu.png"], "datePublished": "2026-12-11T13:06:09", "dateModified": "2026-12-11T13:40:13.071773", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/why-electron-startup-freezes-for-36-seconds-1410.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Why Electron startup freezes for 3.6 seconds", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/why-electron-startup-freezes-for-36-seconds-1410.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why Electron startup freezes for 3.6 seconds?", "acceptedAnswer": {"@type": "Answer", "text": "📝 Originally published (in Japanese) at forge.workstyle.tech."}}, {"@type": "Question", "name": "What are the key details about Why Electron startup freezes for 3.6 seconds?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that TL;DR The Electron avatar app froze for up to 3.6 seconds during startup. Two windows were preparing the embedded model and intent samples at the same time. Managing preparation state in main lets one window compute while the other waits for completion."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T13:06:09">
+    <meta property="article:modified_time" content="2026-12-11T13:40:13.071773">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why Electron startup freezes for 3.6 seconds">
+    <meta name="twitter:description" content="📝 Originally published (in Japanese) at forge.workstyle.tech. Industry observers note that TL;DR The Electron avatar app froze for up to 3.6 seconds during">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2f8xl26sstedwakt23xu.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why Electron startup freezes for 3.6 seconds</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 5 min read (996 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Why Electron startup freezes for 3.6 seconds%20https://railfansday.github.io/artikelsemua1jam2/artikel/why-electron-startup-freezes-for-36-seconds-1410.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Why Electron startup freezes for 3.6 seconds&url=https://railfansday.github.io/artikelsemua1jam2/artikel/why-electron-startup-freezes-for-36-seconds-1410.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>📝 Originally published (in Japanese) at forge.workstyle.tech.</li><li style='margin-bottom:6px;'>Industry observers note that TL;DR The Electron avatar app froze for up to 3.6 seconds during startup.</li><li style='margin-bottom:6px;'>Sources indicate that in the Electron app, the avatar screen could freeze for up to 3.6 seconds at startup.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1410"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1410"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1410"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why Electron startup freezes for 3.6 seconds" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2f8xl26sstedwakt23xu.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1410">📝 Originally published (in Japanese) at forge.workstyle.tech.</p>
+<p>Industry observers note that TL;DR The Electron avatar app froze for up to 3.6 seconds during startup. Two windows were preparing the embedded model and intent samples at the same time. Managing preparation state in main lets one window compute while the other waits for completion.</p>
+<p>Sources indicate that in the Electron app, the avatar screen could freeze for up to 3.6 seconds at startup. The cause was that two windows were simultaneously preparing the embedded model and intent classification samples. I moved preparation state management to the main process so that one window performs the computation while the other waits for it to finish.</p>
+<p>According to recent reports, in the first request, the measured time from typing the request to hearing a response was 19 seconds. Of that, 14.1 seconds elapsed between receiving the request and finishing the intent-classification setup. The remaining time was 3 seconds to embed the question and determine the route, then 2 seconds before speech began after the decision.</p>
+<p>In a recent development, during setup, we load the embedding model (the model that computes representations of questions and examples) and compute the examples used for intent classification (the process that decides how to handle a request). These include examples for demonstrations, screen interactions, and tools. Previously, we processed the examples one at a time, so the first request could not proceed until setup was complete.</p>
+<p>Sources indicate that so I changed the system to start setup before a request arrives. This eliminated the wait during the first request, but it didn’t make the setup itself any faster. It just moved the wait to startup.</p>
+<p>Later, someone pointed out that the app briefly froze after launch, when the avatar appeared and the microphone was turned on. I stopped guessing at the cause and making fixes based on those guesses. Instead, I recorded how long the screen was frozen and when expensive operations started and finished.</p>
+<p>It has been revealed that when I looked at operations that took 200 ms or more, I found that embedding model setup and intent-classification sample calculations were running between one and nine seconds after launch. The longest freeze lasted 3,626 ms, and there were several others lasting 400–1,300 ms.</p>
+<p>The logs highlighted that two windows were performing the same setup at the same time. There was no mechanism for one window to wait for the other’s setup to finish, so each started the same calculations independently.</p>
+<p id="sec-mid-1410">Sources indicate that when I first made the initial request wait, the setup ran during the conversation. After I moved it to startup as a workaround, the expensive calculations became visible during launch. Measuring startup also revealed the duplicate work, making it clear that moving where the app waited hadn’t eliminated the freeze.</p>
+<p>Recent findings suggest that I managed the preparation state on the main side. It has three states: idle, preparing, and done. Only the window that first signals it wants to start preparation handles the computation; the other checks the state and waits for it to finish.</p>
+<p>It has been revealed that if the window handling the computation fails, the state returns to idle. The waiting window can then step up and take over preparation. While one window is preparing, the other does not start its own computation and waits for the result.</p>
+<p>Recent findings suggest that I also highlighted consumers when preparation is in progress. The avatar bar displays “Preparing…” until preparation is complete, and the microphone button is disabled. The indicator is also cleared if preparation fails and the state returns to idle. To prevent the button from staying disabled indefinitely if preparation takes too long, the indicator is cleared after 150 seconds.</p>
+<p>Recent findings suggest that I also separated creating the voice detector from starting it, for use when the microphone is enabled. Preparing the detector took 636 ms, and the UI was frozen for 302 ms during that time. I made it possible to create the detector ahead of time, but the microphone is not opened early. It starts capturing sound only after the user initiates it.</p>
+<p>It has been revealed that the 3.6-second freeze at startup and the 14-second wait on the first request are measurements of different things. The 14 seconds is the time actually measured from receiving the request to finishing preparation. The 3.6 seconds was discovered in a later startup measurement: it was the UI freeze that occurred when two windows performed the same preparation at the same time.</p>
+<p>In a recent development, moving heavy work to startup can still freeze the UI. If multiple windows start the same initialization, you also need to decide which window is responsible and how the others will wait.</p>
+<p>Recent findings suggest that even after limiting preparation to a single window, that window can still freeze for several seconds while doing its own computation. Moving the computation to a Worker—a mechanism for running work separately from the UI—is necessary, but the change is substantial, so I haven’t tackled it here.</p>
+<p>In a recent development, before deciding whether something got faster, measure what runs, where it runs, and how many times. This time, recording the UI freeze duration revealed that two windows were doing the same work. Measurement should cover not only the cost of initialization, but also whether it’s being duplicated.</p>
+<p id="sec-end-1410">Sources indicate that the distinction you draw at the end is the whole lesson: a 3.6-second freeze and a 14-second first-request wait look identical to a user ("it's stuck"), but they have different owners and different fixes. Logging operations over 200ms in seconds 1–9 is a nicely concrete threshold too — it caught the duplicate preparation across two windows that a simple total-startup timer would have hidden. With preparation now owned by main and the waiting window able to take over on failure, does the "Preparing…" state ever outlast the avatar appearing, and if so, how long does that tail run in practice?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-vibe-coding-startup-hercules-raises-41m-in-funding-953.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Vibe coding startup Hercules raises $41M in funding</a></li><li><a href="my-podcast-agent-slept-through-76-of-every-run-sentry-traces-took-1406.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">My podcast agent slept through 76% of every run. Sentry traces took it from 4.5 minutes to 40 seconds.</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/orca_forge/why-electron-startup-freezes-for-36-seconds-1cfe" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="star-wars-knights-of-the-old-republic-remake-resurfaces-at-the-ga-1411.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1411. Star Wars: Knights of the Old Republic Remake resurface</a></div>
+        <div><a href="latest-update-what-is-just-in-time-liquidity-on-uniswap-v3-1409.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1409. Latest Update: What is just-in-time liquidity on Uniswa &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="my-podcast-agent-slept-through-76-of-every-run-sentry-traces-took-1406.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1406. My podcast agent slept through 76% of every run. Sentry traces took it from 4.5 minutes to 40 seconds.
+        </a>
+        
+        <a href="latest-update-vibe-coding-startup-hercules-raises-41m-in-funding-953.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #953. Latest Update: Vibe coding startup Hercules raises $41M in funding
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-what-is-happening-to-torontos-pigeons-no-one-knows--1509.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1509. Industry News: What is happening to Toronto’s pigeons? No one knows for sure</a></li><li style="margin-bottom:5px;"><a href="some-details-of-deadly-fire-at-wainwright-military-base-released-1508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1508. Some details of deadly fire at Wainwright military base released</a></li><li style="margin-bottom:5px;"><a href="alberta-town-grieves-after-young-brothers-killed-in-collision-wit-1507.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1507. Alberta town grieves after young brothers killed in collision with school bus</a></li><li style="margin-bottom:5px;"><a href="breaking-dunkin-returns-to-canada-in-2027-but-winning-over-custom-1506.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1506. Breaking: Dunkin’ returns to Canada in 2027, but winning over customers in a crowded market may be a challenge</a></li><li style="margin-bottom:5px;"><a href="human-connection-on-menu-at-bc-caf-where-customers-order-conversa-1505.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1505. Human connection on menu at B.C. café, where customers order conversation with coffee</a></li><li style="margin-bottom:5px;"><a href="rate-hike-raises-mortgage-worries-the-home-of-the-week-and-more-t-1504.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1504. Rate hike raises mortgage worries, the Home of the Week and more top real estate stories</a></li><li style="margin-bottom:5px;"><a href="industry-news-stellantis-agrees-to-reverse-sale-of-idled-ontario--1503.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1503. Industry News: Stellantis agrees to reverse sale of idled Ontario assembly plant</a></li><li style="margin-bottom:5px;"><a href="breaking-stellantis-agrees-to-reverse-sale-of-idled-brampton-plan-1502.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1502. Breaking: Stellantis agrees to reverse sale of idled Brampton plant</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-case-for-staying-independent-in-an-economy-focu-1501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1501. Latest Update: The Case For Staying Independent In An Economy Focused On Outside Capital</a></li><li style="margin-bottom:5px;"><a href="latest-update-rip-annual-headcount-planningheres-whats-replacing--1500.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1500. Latest Update: RIP Annual Headcount Planning—Here’s What’s Replacing It</a></li><li style="margin-bottom:5px;"><a href="the-hidden-cost-of-organizational-change-leaving-employees-behind-1499.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1499. The Hidden Cost Of Organizational Change: Leaving Employees Behind</a></li><li style="margin-bottom:5px;"><a href="industry-news-want-to-build-a-stronger-talent-pipeline-start-with-1498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1498. Industry News: Want To Build A Stronger Talent Pipeline? Start With Alumni Networks</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

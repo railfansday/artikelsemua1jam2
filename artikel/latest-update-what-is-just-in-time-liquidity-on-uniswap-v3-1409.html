@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: What is just-in-time liquidity on Uniswap v3?</title>
+    <meta name="description" content="According to recent reports, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately befo">
+    <meta name="keywords" content="just, time, liquidity, uniswap">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-what-is-just-in-time-liquidity-on-uniswap-v3-1409.html">
+    <meta property="og:title" content="Latest Update: What is just-in-time liquidity on Uniswap v3?">
+    <meta property="og:description" content="According to recent reports, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately befo">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ua4n38phwos76trh6rx.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-what-is-just-in-time-liquidity-on-uniswap-v3-1409.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: What is just-in-time liquidity on Uniswap v3?", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ua4n38phwos76trh6rx.png"], "datePublished": "2026-12-11T13:09:18", "dateModified": "2026-12-11T13:40:12.904670", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-what-is-just-in-time-liquidity-on-uniswap-v3-1409.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: What is just-in-time liquidity on Uniswap v3?", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-what-is-just-in-time-liquidity-on-uniswap-v3-1409.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: What is just-in-time liquidity on Uniswap v3??", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately before that swap and removes them immediately afterward, usually within one block. The provider earns a share of the swap fees while those funds help"}}, {"@type": "Question", "name": "What are the key details about Latest Update: What is just-in-time liquidity on Uniswap v3??", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, A USDC-to-WETH swap gets just-in-time liquidity when a provider places an active Uniswap v3 position before the trader's swap, then withdraws it afterward. The trader sends USDC into the pool and receives WETH. The provider has capital ready in the tokens the pool needs, inc"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T13:09:18">
+    <meta property="article:modified_time" content="2026-12-11T13:40:12.904670">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: What is just-in-time liquidity on Uniswap v3?">
+    <meta name="twitter:description" content="According to recent reports, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately befo">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ua4n38phwos76trh6rx.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: What is just-in-time liquidity on Uniswap v3?</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 11 Dec 2026 &bull; ⏱️ 5 min read (958 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: What is just-in-time liquidity on Uniswap v3?%20https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-what-is-just-in-time-liquidity-on-uniswap-v3-1409.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: What is just-in-time liquidity on Uniswap v3?&url=https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-what-is-just-in-time-liquidity-on-uniswap-v3-1409.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately before that swap and removes them immediately afterward, usually within one block.</li><li style='margin-bottom:6px;'>In a recent development, A USDC-to-WETH swap gets just-in-time liquidity when a provider places an active Uniswap v3 position before the trader's swap, then withdraws it afterward.</li><li style='margin-bottom:6px;'>Industry observers note that uniswap v3 lets a provider concentrate liquidity in a chosen price range, as its whitepaper explains.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1409"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1409"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1409"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: What is just-in-time liquidity on Uniswap v3?" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F6ua4n38phwos76trh6rx.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1409">According to recent reports, A pending USDC-to-WETH swap on Uniswap v3 can attract just-in-time liquidity: a liquidity provider adds funds immediately before that swap and removes them immediately afterward, usually within one block. The provider earns a share of the swap fees while those funds help fill the trade.</p>
+<p>In a recent development, A USDC-to-WETH swap gets just-in-time liquidity when a provider places an active Uniswap v3 position before the trader's swap, then withdraws it afterward. The trader sends USDC into the pool and receives WETH. The provider has capital ready in the tokens the pool needs, including WETH to sell into that demand.</p>
+<p>Industry observers note that uniswap v3 lets a provider concentrate liquidity in a chosen price range, as its whitepaper explains. Picture a provider who sees the pending trade and adds liquidity across a narrow range around the pool's current price. That range must cover the prices at which the swap uses the position. Liquidity outside the active range earns no fee from that part of the trade.</p>
+<p>A common mistake is to think spotting the swap is enough to capture its fees. A deposit after the trader's transaction is too late. Flashbots bundles let a provider request the required mint–swap–burn order from a builder, the party assembling a block. Through flashbots.app, the provider sends that proposed order for builder consideration.</p>
+<p>According to recent reports, in the resulting block, the provider mints the position, the trader's swap runs against it, and the provider removes the liquidity. Uniswap's account of just-in-time liquidity documents this order and an example submitted as a bundle. The position earns fees only if its range is active when the swap executes.</p>
+<p>It has been revealed that the provider's fee revenue is only part of the outcome, because the USDC-to-WETH swap leaves the position holding more USDC and less WETH. The pool has sold WETH to the trader and received USDC. Withdrawal returns the position's current token mix, not the proportions originally deposited.</p>
+<p>Suppose this swap generates 30 USDC in fees for active liquidity providers. If the newly introduced position supplies a constant 80% of active liquidity throughout the swap, its gross fee revenue is 24 USDC, before execution and hedging costs. If the price crosses beyond its narrow range, its share can fall to zero for that part of the trade.</p>
+<p>Recent findings suggest that the easy accounting error is to see 24 extra USDC and call it profit. The provider also has less WETH. To compare outcomes, value the starting and ending token mixes at the same market price, then add the fee revenue. The difference captures the inventory change before costs.</p>
+<p>In a recent development, A provider who wants its original WETH exposure must buy WETH to replace what the position sold. That hedge has trading fees and may move the price on the venue where it happens. If WETH has become more expensive, replacement can cost more than the USDC received through the pool. Gross fees alone cannot settle the result.</p>
+<p id="sec-mid-1409">Sources indicate that gas for adding and removing liquidity also comes out of the result, as can a payment for block inclusion. Compare the value of withdrawn tokens plus collected fees with the starting capital and the costs of executing and hedging the position. A fee tally tells you what the pool paid, not what the provider kept.</p>
+<p>More active liquidity can give the trader more WETH for the same USDC because the pool price moves less as the trade consumes WETH. The pool's fee tier stays the same; the additional position changes the depth available at the prices the swap reaches. That is why the narrow range must intersect the trade's actual path.</p>
+<p>It has been revealed that existing active providers receive a smaller fraction of this swap's fees when the latest position takes an 80% share. The trader may gain from lower price impact, while the temporary provider takes on inventory and execution costs. Those effects happen together; a better trader price does not guarantee the temporary position will profit.</p>
+<p>It has been revealed that the builder still has to include the requested sequence. Competing bundles may offer more value for the same block space or pending swap, and another transaction may change the pool price before this one. A completed JIT event appears as an in-range mint, the swap, and liquidity removal in that order.</p>
+<p>JIT liquidity differs from sandwich attacks in its source of revenue, from flash loans in how capital is obtained, and from fee collection in the operation it describes.</p>
+<p>Sources indicate that JIT liquidity adds funds to earn swap fees and can reduce the trader's price impact. A sandwich attack places trades before and after the trader's swap to profit from the price movement it creates. Both depend on transaction order, but their sources of revenue differ.</p>
+<p>JIT liquidity is a timing strategy for providing liquidity. A flash loan is a separate way to borrow capital that must be repaid within one transaction. The provider in this USDC/WETH case can use its own tokens; borrowing is not what makes the position just in time.</p>
+<p>Sources indicate that removing liquidity reduces the active position and accounts for the USDC and WETH owed to it. Collecting transfers owed tokens to the provider's wallet. In Uniswap v3, these are distinct operations, so reducing liquidity should not be mistaken for receiving both principal and fees in a wallet.</p>
+<p id="sec-end-1409">According to recent reports, A JIT position is brief because it is built for one swap. Its liquidity must cover that swap's price path, and the builder must include the requested order. A pending trade suggests an opportunity; the completed block demonstrates whether the provider actually supplied liquidity when it was needed.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="time-just-crowned-claudes-ceo-how-can-asx-investors-play-anthropi-1468.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">TIME just crowned Claude&#x27;s CEO. How can ASX investors play Anthropic&#x27;s ecosystem in 2027?</a></li><li><a href="latest-update-liquidity-warning-for-xrp-holders-binance-order-boo-433.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Liquidity Warning for XRP Holders: Binance Order Books Thin Out to 2019 Levels</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/mark-eth/what-is-just-in-time-liquidity-on-uniswap-v3-1hoh" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="why-electron-startup-freezes-for-36-seconds-1410.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1410. Why Electron startup freezes for 3.6 seconds</a></div>
+        <div><a href="uptime-failure-alerts-explained-health-endpoint-metrics-for-night-1408.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1408. Uptime Failure Alerts Explained — Health Endpoint Metri &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="time-just-crowned-claudes-ceo-how-can-asx-investors-play-anthropi-1468.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1468. TIME just crowned Claude's CEO. How can ASX investors play Anthropic's ecosystem in 2027?
+        </a>
+        
+        <a href="tricking-offensive-ai-agents-into-wasting-time-playing-video-game-1460.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1460. Tricking offensive AI agents into wasting time playing video games could slow their attacks
+        </a>
+        
+        <a href="latest-update-dario-amodei-il-pap-di-claude-la-persona-dellanno-p-1425.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1425. Latest Update: Dario Amodei, il papà di Claude è la persona dell’anno per TIME
+        </a>
+        
+        <a href="after-38-years-southwests-longest-serving-female-pilot-flies-one--1376.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1376. After 38 Years, Southwest’s Longest-Serving Female Pilot Flies One Last Time
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-what-is-happening-to-torontos-pigeons-no-one-knows--1509.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1509. Industry News: What is happening to Toronto’s pigeons? No one knows for sure</a></li><li style="margin-bottom:5px;"><a href="some-details-of-deadly-fire-at-wainwright-military-base-released-1508.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1508. Some details of deadly fire at Wainwright military base released</a></li><li style="margin-bottom:5px;"><a href="alberta-town-grieves-after-young-brothers-killed-in-collision-wit-1507.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1507. Alberta town grieves after young brothers killed in collision with school bus</a></li><li style="margin-bottom:5px;"><a href="breaking-dunkin-returns-to-canada-in-2027-but-winning-over-custom-1506.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1506. Breaking: Dunkin’ returns to Canada in 2027, but winning over customers in a crowded market may be a challenge</a></li><li style="margin-bottom:5px;"><a href="human-connection-on-menu-at-bc-caf-where-customers-order-conversa-1505.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1505. Human connection on menu at B.C. café, where customers order conversation with coffee</a></li><li style="margin-bottom:5px;"><a href="rate-hike-raises-mortgage-worries-the-home-of-the-week-and-more-t-1504.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1504. Rate hike raises mortgage worries, the Home of the Week and more top real estate stories</a></li><li style="margin-bottom:5px;"><a href="industry-news-stellantis-agrees-to-reverse-sale-of-idled-ontario--1503.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1503. Industry News: Stellantis agrees to reverse sale of idled Ontario assembly plant</a></li><li style="margin-bottom:5px;"><a href="breaking-stellantis-agrees-to-reverse-sale-of-idled-brampton-plan-1502.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1502. Breaking: Stellantis agrees to reverse sale of idled Brampton plant</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-case-for-staying-independent-in-an-economy-focu-1501.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1501. Latest Update: The Case For Staying Independent In An Economy Focused On Outside Capital</a></li><li style="margin-bottom:5px;"><a href="latest-update-rip-annual-headcount-planningheres-whats-replacing--1500.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1500. Latest Update: RIP Annual Headcount Planning—Here’s What’s Replacing It</a></li><li style="margin-bottom:5px;"><a href="the-hidden-cost-of-organizational-change-leaving-employees-behind-1499.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1499. The Hidden Cost Of Organizational Change: Leaving Employees Behind</a></li><li style="margin-bottom:5px;"><a href="industry-news-want-to-build-a-stronger-talent-pipeline-start-with-1498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1498. Industry News: Want To Build A Stronger Talent Pipeline? Start With Alumni Networks</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
