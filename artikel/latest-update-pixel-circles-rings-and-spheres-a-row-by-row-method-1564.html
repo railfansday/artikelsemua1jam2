@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block Games</title>
+    <meta name="description" content="Rasterizing a circle onto a grid is a solved problem in computer graphics. Building that circle out of blocks in a game is where people still end up with l">
+    <meta name="keywords" content="pixel, circles, rings, spheres, method, block">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-pixel-circles-rings-and-spheres-a-row-by-row-method-1564.html">
+    <meta property="og:title" content="Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block Games">
+    <meta property="og:description" content="Rasterizing a circle onto a grid is a solved problem in computer graphics. Building that circle out of blocks in a game is where people still end up with l">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frcrz1mq6fcyv60fbp056.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-pixel-circles-rings-and-spheres-a-row-by-row-method-1564.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block Games", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frcrz1mq6fcyv60fbp056.jpg"], "datePublished": "2026-12-12T09:01:23", "dateModified": "2026-12-12T09:11:47.279631", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-pixel-circles-rings-and-spheres-a-row-by-row-method-1564.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "Gadgets", "item": "https://railfansday.github.io/artikelsemua1jam2/category-gadgets.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block Games", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-pixel-circles-rings-and-spheres-a-row-by-row-method-1564.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block G?", "acceptedAnswer": {"@type": "Answer", "text": "Rasterizing a circle onto a grid is a solved problem in computer graphics. Building that circle out of blocks in a game is where people still end up with lopsided octagons. The geometry is the same; the difference is that a builder places every cell by hand, so the plan needs to be readable row by r"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block G?", "acceptedAnswer": {"@type": "Answer", "text": "A real circle is a smooth curve, but a grid cell is either filled or empty. Every round build is therefore a pixel circle: a symmetric staircase that approximates the curve. Techniques like the midpoint circle algorithm decide, row by row, which cells sit closest to the ideal edge."}}]}</script>
+    <meta property="article:section" content="Gadgets">
+    <meta property="article:published_time" content="2026-12-12T09:01:23">
+    <meta property="article:modified_time" content="2026-12-12T09:11:47.279631">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block Games">
+    <meta name="twitter:description" content="Rasterizing a circle onto a grid is a solved problem in computer graphics. Building that circle out of blocks in a game is where people still end up with l">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frcrz1mq6fcyv60fbp056.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-gadgets.html" class="cat-badge">Gadgets</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block Games</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 3 min read (543 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block Games%20https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-pixel-circles-rings-and-spheres-a-row-by-row-method-1564.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block Games&url=https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-pixel-circles-rings-and-spheres-a-row-by-row-method-1564.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Rasterizing a circle onto a grid is a solved problem in computer graphics.</li><li style='margin-bottom:6px;'>A real circle is a smooth curve, but a grid cell is either filled or empty.</li><li style='margin-bottom:6px;'>It has been revealed that an odd diameter (9, 15, 21…) is centered on a single block.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1564"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1564"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1564"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Pixel Circles, Rings and Spheres: A Row-by-Row Method for Block Games" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Frcrz1mq6fcyv60fbp056.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1564">Rasterizing a circle onto a grid is a solved problem in computer graphics. Building that circle out of blocks in a game is where people still end up with lopsided octagons. The geometry is the same; the difference is that a builder places every cell by hand, so the plan needs to be readable row by row. This post covers how block circles work, the decisions to make before placing anything, and a workflow for building from a blueprint. The examples fit Minecraft, Pokémon Pokopia (the Nintendo Switch 2 town-building spin-off) and any other square-grid building game.</p>
+<p>A real circle is a smooth curve, but a grid cell is either filled or empty. Every round build is therefore a pixel circle: a symmetric staircase that approximates the curve. Techniques like the midpoint circle algorithm decide, row by row, which cells sit closest to the ideal edge.</p>
+<p>It has been revealed that an odd diameter (9, 15, 21…) is centered on a single block. There is one middle row and one middle column, which helps when the center holds a beacon, pillar, statue or a doorway in the middle of a wall.</p>
+<p>Recent findings suggest that an even diameter (10, 16, 22…) is centered between four blocks. There is no single middle block; instead there is a two-block-wide center line, which works well for double doors or a 2×2 feature.</p>
+<p>If the center is already decided, let it pick the parity: a one-block fountain spout wants an odd circle, a 2×2 trunk wants an even one.</p>
+<p>Recent findings suggest that A 15-block filled circle. Odd diameter, so the dashed center lines run through one row and one column.</p>
+<p>Rings add a border choice. A thick border keeps every block the edge touches, so the outline is connected on its sides and looks solid. A thin border drops the redundant inner-corner blocks, so the outline connects only diagonally at the steps and uses fewer blocks. For a 21-block ring, thick uses 80 blocks per layer and thin uses 56.</p>
+<p id="sec-mid-1564">Recent findings suggest that the examples below use a browser tool, https://pokopiaworld.org/circle-generator, which draws circles, rings and spheres with numbered rows and columns. The workflow itself doesn't depend on the tool.</p>
+<p>Middle layer (11 of 21) of a hollow 21-block sphere with a 2-block shell. 124 blocks on this layer, 2,392 in total.</p>
+<p>The total matters for planning: a hollow 21-block sphere with a 2-block shell needs 2,392 blocks. If that's too much to gather, a 1-block shell or a smaller diameter reduces it.</p>
+<p>A 21-block ring with a thick border. 80 wall blocks per layer and a 19 × 19 interior.</p>
+<p>Recent findings suggest that A blueprint is a correct grid pattern, not a finished design. It doesn't know about slopes, terrain, or the placement rules of every game, so uneven ground needs leveling first. Very small diameters always look a little square. For spheres, materials and decoration are still up to the builder.</p>
+<p>If you'd like the patterns generated for you, the block circle and sphere generator is free and needs no account.</p>
+<p>Pokopia World is an unofficial fan site and is not affiliated with Nintendo, Game Freak, The Pokémon Tech giant or Mojang.</p>
+<p id="sec-end-1564">Disclosure: I help build Pokopia World.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="the-inside-story-of-footballs-ultimate-bromance-between-cole-palm-1040.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The inside story of football&#x27;s &#x27;ultimate bromance&#x27; between Cole Palmer and Morgan Rogers after Mayfair hotel row: Inseparable since the age of 14, identical goal celebrations and &#x27;non-stop phone calls&#x27;</a></li><li><a href="tech-report-the-sp-500-has-fallen-2-decembers-in-a-row-a-third-wo-929.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: The S&amp;P 500 Has Fallen 2 Decembers in a Row. A Third Would Be a First.</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/pokopiaworld/pixel-circles-rings-and-spheres-a-row-by-row-method-for-block-games-310c" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="no-rewrite-required-the-ai-layer-goes-on-top-of-the-tool-you-alre-1565.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1565. No Rewrite Required: The AI Layer Goes On Top of the To</a></div>
+        <div><a href="why-was-2026-such-a-disappointing-year-for-rebrands-1563.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1563. Why was 2026 such a disappointing year for rebrands? &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tricking-offensive-ai-agents-into-wasting-time-playing-video-game-1460.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1460. Tricking offensive AI agents into wasting time playing video games could slow their attacks
+        </a>
+        
+        <a href="feature-20-ps5-games-to-buy-in-ps-stores-game-awards-sale-1343.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1343. Feature: 20+ PS5 Games to Buy in PS Store's Game Awards Sale
+        </a>
+        
+        <a href="latest-update-unreal-engine-59-is-here-and-surprise-surprise-its--1339.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1339. Latest Update: Unreal Engine 5.9 is here, and surprise surprise, it's stuffed with generative AI tools—although games can run in web browsers now, so that's pretty cool
+        </a>
+        
+        <a href="the-witcher-4s-second-great-cosmic-collision-of-worlds-could-mean-1335.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1335. The Witcher 4's second great cosmic collision of worlds could mean far more than just strange new monsters to fight, judging by past games' lore books
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-the-risky-financial-stakes-of-snow-delays-for-quebe-1615.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1615. Industry News: The risky financial stakes of snow delays for Quebec winter tourism</a></li><li style="margin-bottom:5px;"><a href="latest-update-i-left-poverty-behind-but-it-never-really-left-me-1614.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1614. Latest Update: I left poverty behind, but it never really left me</a></li><li style="margin-bottom:5px;"><a href="latest-update-why-saudi-arabia-is-struggling-to-stop-houthi-drone-1613.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1613. Latest Update: Why Saudi Arabia is struggling to stop Houthi drones from hitting Riyadh&#x27;s skyline</a></li><li style="margin-bottom:5px;"><a href="industry-news-5-years-after-h5n1-bird-flu-hit-canada-scientists-w-1612.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1612. Industry News: 5 years after H5N1 bird flu hit Canada, scientists warn killer virus is here to stay</a></li><li style="margin-bottom:5px;"><a href="reprint-of-carneys-book-values-is-weaker-on-climate-softer-on-chi-1611.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1611. Reprint of Carney&#x27;s book Value(s) is weaker on climate, softer on China</a></li><li style="margin-bottom:5px;"><a href="what-is-known-about-ai-psychosis-and-who-is-vulnerable-1610.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1610. What is known about AI psychosis and who is vulnerable?</a></li><li style="margin-bottom:5px;"><a href="industry-news-is-credit-karma-tax-back-how-it-differs-from-cash-a-1609.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1609. Industry News: Is Credit Karma Tax Back? How It Differs From Cash App Taxes</a></li><li style="margin-bottom:5px;"><a href="worse-than-the-cold-war-medvedev-tells-visiting-meps-russia-could-1608.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1608. &#x27;Worse Than The Cold War&#x27;: Medvedev Tells Visiting MEPs Russia Could Answer Mass Conventional Strikes With Nukes</a></li><li style="margin-bottom:5px;"><a href="2-top-passive-income-ideas-for-2027-1607.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1607. 2 top passive income ideas for 2027</a></li><li style="margin-bottom:5px;"><a href="latest-update-retail-is-buying-the-bitcoin-crash-but-the-ftx-bott-1606.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1606. Latest Update: Retail Is Buying the Bitcoin Crash, but the FTX Bottom Saw Three Times the Rush</a></li><li style="margin-bottom:5px;"><a href="industry-news-xrp-price-forecast-as-japans-sbi-records-110m-unrea-1605.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1605. Industry News: XRP Price Forecast as Japan’s SBI Records $110M Unrealized Loss on Ripple Treasury Firm</a></li><li style="margin-bottom:5px;"><a href="goldman-sachs-scraps-bitcoin-premium-income-etf-before-launch-1604.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1604. Goldman Sachs Scraps Bitcoin Premium Income ETF Before Launch</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
