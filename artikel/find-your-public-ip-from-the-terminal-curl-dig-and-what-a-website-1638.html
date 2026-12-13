@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It</title>
+    <meta name="description" content="Every website you visit sees one number first: your public IP address. Most explanations stop at &quot;it is your address on the internet&quot;. That is true, but it">
+    <meta name="keywords" content="find, public, terminal, curl, website, actually">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/find-your-public-ip-from-the-terminal-curl-dig-and-what-a-website-1638.html">
+    <meta property="og:title" content="Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It">
+    <meta property="og:description" content="Every website you visit sees one number first: your public IP address. Most explanations stop at &quot;it is your address on the internet&quot;. That is true, but it">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgjsswh9vh71qhnu02nei.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/find-your-public-ip-from-the-terminal-curl-dig-and-what-a-website-1638.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgjsswh9vh71qhnu02nei.jpg"], "datePublished": "2026-12-13T03:49:31", "dateModified": "2026-12-13T03:57:22.737170", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/find-your-public-ip-from-the-terminal-curl-dig-and-what-a-website-1638.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/find-your-public-ip-from-the-terminal-curl-dig-and-what-a-website-1638.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Le?", "acceptedAnswer": {"@type": "Answer", "text": "Every website you visit sees one number first: your public IP address. Most explanations stop at \"it is your address on the internet\". That is true, but it is not very useful. If you work with networks, you want to know which address you are looking at, where it comes from, and how to check it witho"}}, {"@type": "Question", "name": "What are the key details about Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Le?", "acceptedAnswer": {"@type": "Answer", "text": "This guide indicates how to find your public IP from a terminal, how to tell it apart from your private one, what a website can and cannot learn from it, and how to run a quick before-and-after test when a VPN is connected."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-13T03:49:31">
+    <meta property="article:modified_time" content="2026-12-13T03:57:22.737170">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It">
+    <meta name="twitter:description" content="Every website you visit sees one number first: your public IP address. Most explanations stop at &quot;it is your address on the internet&quot;. That is true, but it">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgjsswh9vh71qhnu02nei.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 13 Dec 2026 &bull; ⏱️ 5 min read (918 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It%20https://railfansday.github.io/artikelsemua1jam2/artikel/find-your-public-ip-from-the-terminal-curl-dig-and-what-a-website-1638.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It&url=https://railfansday.github.io/artikelsemua1jam2/artikel/find-your-public-ip-from-the-terminal-curl-dig-and-what-a-website-1638.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Every website you visit sees one number first: your public IP address.</li><li style='margin-bottom:6px;'>This guide indicates how to find your public IP from a terminal, how to tell it apart from your private one, what a website can and cannot learn from it, and how to run a quick before-and-after test when a VPN is connected.</li><li style='margin-bottom:6px;'>Your laptop has at least two addresses, and they are not the same thing.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1638"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1638"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1638"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgjsswh9vh71qhnu02nei.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1638">Every website you visit sees one number first: your public IP address. Most explanations stop at "it is your address on the internet". That is true, but it is not very useful. If you work with networks, you want to know which address you are looking at, where it comes from, and how to check it without trusting a random web page.</p>
+<p>This guide indicates how to find your public IP from a terminal, how to tell it apart from your private one, what a website can and cannot learn from it, and how to run a quick before-and-after test when a VPN is connected.</p>
+<p>Your laptop has at least two addresses, and they are not the same thing.</p>
+<p>According to recent reports, the private ranges are defined in RFC 1918: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. There is a fourth range worth knowing, 100.64.0.0/10 from RFC 6598. Internet providers use it for carrier-grade NAT (CGNAT), where many customers share a single public address. If your router's WAN address starts with 100.64 to 100.127, or is simply different from what the internet reports for you, you are likely behind CGNAT. That matters for port forwarding and for self-hosting, and it also means the public address you see may be shared with strangers.</p>
+<p>Recent findings suggest that all you need is a service that echoes back the address it sees. Any system with curl can do it in one line:.</p>
+<p>In a recent development, the first command forces IPv4. The second forces IPv6 and prints an address only if your network actually has IPv6. Seeing both is normal on a modern connection. A browser or app picks one automatically, which is why the address you see on a web page can differ from the one you saw yesterday.</p>
+<p>If you do not have curl, DNS can do the same job:.</p>
+<p>Industry observers note that this asks a public resolver to answer with the address it received your query from. On Windows PowerShell, call the real curl binary so it does not get replaced by the PowerShell alias: curl.exe -4 https://ifconfig.me.</p>
+<p>For the private address, the commands are local:.</p>
+<p>On Windows, Get-NetIPAddress -AddressFamily IPv4 lists the local addresses.</p>
+<p>Sources indicate that an IP address is a return address for your traffic. From it, a site can usually work out three things: the network that owns it (your ISP or a tech giant), the country, and a rough area, often a province or metro region. It cannot learn your name. The record of which customer held which address at which time exists at the internet provider, which retains it as the law in its country requires and shares it through legal process.</p>
+<p id="sec-mid-1638">It has been revealed that location is the part that surprises people. IP-to-location databases are built from how providers register their address blocks, not from GPS. When an ISP moves a block between regions, the shown city drifts. Mobile addresses are rotated often, so a different number at a different time is not a sign that anything is wrong.</p>
+<p>According to recent reports, you can also look at the same information in a browser. Our IP check page reveals the address a site sees for your connection and explains IPv4 versus IPv6 and why the location can look off. It is one of the few cases where a browser result and a terminal result should agree. If they do not, check whether the browser is using IPv6 while your curl test used IPv4.</p>
+<p>Sources indicate that A VPN changes where your traffic exits. Websites then see the VPN server's address instead of yours. You can verify that with the same command, without relying on the app's own status light:.</p>
+<p>Recent findings suggest that the second address should be different, and its country should match the server you picked. If you still get an address owned by your own ISP while the app claims to be connected, the tunnel is not carrying that traffic, and you should stop and investigate before relying on it.</p>
+<p>Sources indicate that run the IPv6 test too. If curl -6 still prints an address from your ISP while connected, IPv6 traffic is leaving outside the tunnel. The fix depends on the app and the operating system, so read your VPN's documentation for how it handles IPv6.</p>
+<p>Work through these in order before blaming the VPN:.</p>
+<p>In a recent development, the address test answers one narrow question: which address do sites see right now? It does not prove anything else.</p>
+<p>If you want the background on how tunnels, protocols and filtering fit together, the VPN learn hub is organised into four short clusters: basics, how networks filter traffic, streaming and regional content, and privacy.</p>
+<p>If you want to run the test with a real VPN, TUKTUKVPN has apps for Android, iOS, macOS, Windows and Debian/Ubuntu Linux on the download page. On Linux it is an apt repository, so updates arrive with a normal apt upgrade. A subscription is required to connect. Pricing is $10.49 per month, $59.49 per year or $73.99 for two years, charged in US dollars by card. The first purchase has a 30-day money-back guarantee, once per customer.</p>
+<p>It has been revealed that disclosure: this article was written by the TUKTUKVPN team at IDEACLE Co., Ltd. in Chiang Mai. We build and sell the VPN mentioned above. The terminal checks work with any VPN, so you can run them against whichever one you use.</p>
+<p id="sec-end-1638">Written by IDEACLE Team, IDEACLE Co., Ltd.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-a-zero-dependency-rss-health-check-that-agents-can-ac-1569.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: A Zero-Dependency RSS Health Check That Agents Can Actually Use</a></li><li><a href="we-parsed-185-million-adstxt-lines-heres-what-publishers-files-ac-1402.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">We parsed 1.85 million ads.txt lines. Here&#x27;s what publishers&#x27; files actually look like</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tuktukvpn/find-your-public-ip-from-the-terminal-curl-dig-and-what-a-website-actually-learns-from-it-24i0" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="api-examples-in-print-making-code-samples-survive-copy-paste-and--1639.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1639. API Examples in Print: Making Code Samples Survive Copy</a></div>
+        <div><a href="industry-news-i-updated-my-leak-free-nba-dataset-through-dec-10-d-1637.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1637. Industry News: I Updated My Leak-Free NBA Dataset Throu &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="i-built-a-neuroplastic-ai-from-scratch-in-pure-python-no-pytorch--1571.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1571. I Built a Neuroplastic AI from Scratch in Pure Python (No PyTorch). Here’s How It Learns on the Fly.
+        </a>
+        
+        <a href="tech-report-a-zero-dependency-rss-health-check-that-agents-can-ac-1569.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1569. Tech Report: A Zero-Dependency RSS Health Check That Agents Can Actually Use
+        </a>
+        
+        <a href="bradford-city-find-ideal-replacement-for-departed-star-duo-as-29--1535.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1535. Bradford City find ideal replacement for departed star duo as 29-year-old shines: Opinion
+        </a>
+        
+        <a href="despite-changing-search-behaviors-the-website-isnt-dead-1497.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1497. Despite Changing Search Behaviors, The Website Isn't Dead
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="goalie-aerin-frankel-leads-fleet-to-2-1-shootout-win-over-sceptre-1646.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1646. Goalie Aerin Frankel leads Fleet to 2-1 shootout win over Sceptres</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-1988-memo-that-kept-illegal-immigrants-in-the-c-1645.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1645. Latest Update: The 1988 Memo That Kept Illegal Immigrants In The Census Is Dead</a></li><li style="margin-bottom:5px;"><a href="latest-update-elites-are-paying-10000-for-this-bizarre-anti-aging-1644.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1644. Latest Update: Elites Are Paying $10,000 For This Bizarre Anti-Aging Treatment</a></li><li style="margin-bottom:5px;"><a href="cms-energy-announces-pricing-expiration-and-results-of-tender-off-1643.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1643. CMS Energy Announces Pricing, Expiration and Results of Tender Offer for Any and All of its Outstanding 3.45% Senior Notes due 2027</a></li><li style="margin-bottom:5px;"><a href="breaking-vance-tells-fortune-100-ceos-that-trump-won-the-argument-1642.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1642. Breaking: Vance tells Fortune 100 CEOs that Trump &#x27;won the argument&#x27; on immigration</a></li><li style="margin-bottom:5px;"><a href="latest-update-pm-carney-unveils-conclusion-of-canada-india-trade--1641.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1641. Latest Update: PM Carney unveils conclusion of Canada-India trade negotiations</a></li><li style="margin-bottom:5px;"><a href="claude-code-noted-all-tests-pass-then-i-threw-20000-random-bills--1640.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1640. Claude Code noted &quot;all tests pass.&quot; Then I threw 20,000 random bills at it.</a></li><li style="margin-bottom:5px;"><a href="api-examples-in-print-making-code-samples-survive-copy-paste-and--1639.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1639. API Examples in Print: Making Code Samples Survive Copy, Paste, and Time</a></li><li style="margin-bottom:5px;"><a href="find-your-public-ip-from-the-terminal-curl-dig-and-what-a-website-1638.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1638. Find Your Public IP From the Terminal: curl, dig, and What a Website Actually Learns From It</a></li><li style="margin-bottom:5px;"><a href="industry-news-i-updated-my-leak-free-nba-dataset-through-dec-10-d-1637.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1637. Industry News: I Updated My Leak-Free NBA Dataset Through Dec. 10. Does It Still Work This Season?</a></li><li style="margin-bottom:5px;"><a href="how-to-verify-an-ai-generated-patch-with-a-smallest-case-test-1636.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1636. How to verify an AI-generated patch with a smallest-case test</a></li><li style="margin-bottom:5px;"><a href="gable-guardians-revisited-a-live-december-event-a-token-built-to--1635.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1635. Gable Guardians Revisited: A Live December Event, a Token Built to Be Spent, and a Market Still Catching Up</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

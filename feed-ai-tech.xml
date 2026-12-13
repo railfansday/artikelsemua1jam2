@@ -4,8 +4,32 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam2/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sat, 12 Dec 2026 09:13:30 -0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 03:59:03 -0000</lastBuildDate>
     
+            <item>
+                <title>Claude Code noted "all tests pass." Then I threw 20,000 random bills at it.</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/claude-code-noted-all-tests-pass-then-i-threw-20000-random-bills--1640.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/claude-code-noted-all-tests-pass-then-i-threw-20000-random-bills--1640.html</guid>
+                <description>Recent findings suggest that level: Advanced. About 30 minutes. Needs Node 20+ and a Claude Code login. Ask Claude Code to write a function and its tests, and you'll usually get green checkmarks. I wanted to know how much those checkmarks are worth. So I gave it a small job, then...</description>
+            </item>
+            <item>
+                <title>How to verify an AI-generated patch with a smallest-case test</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/how-to-verify-an-ai-generated-patch-with-a-smallest-case-test-1636.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/how-to-verify-an-ai-generated-patch-with-a-smallest-case-test-1636.html</guid>
+                <description>AI output deserves a small test before it earns your trust. A useful habit is to reduce the output’s main claim to the smallest concrete case that could prove it wrong, then run that case and inspect the result. This tests behavior rather than confidence. Sources indicate that AI...</description>
+            </item>
+            <item>
+                <title>browser.close() may not stop your cloud browser: four safeguards in Python</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/browserclose-may-not-stop-your-cloud-browser-four-safeguards-in-p-1632.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/browserclose-may-not-stop-your-cloud-browser-four-safeguards-in-p-1632.html</guid>
+                <description>Recent findings suggest that by the end of this post you will be able to prove what happens to a remote browser when your script lets go of it, and add four safeguards that stop a forgotten one from charging you. The examples use Python and Playwright, but the same rules apply to...</description>
+            </item>
+            <item>
+                <title>Ecer.com Launches AI-Powered Lobster Editor to Help B2B Websites Increase Organic Search Traffic and Reach Global Buyers</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/ecercom-launches-ai-powered-lobster-editor-to-help-b2b-websites-i-1628.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/ecercom-launches-ai-powered-lobster-editor-to-help-b2b-websites-i-1628.html</guid>
+                <description>According to recent reports, BEIJING, Dec. 12, 2026 /PRNewswire/ -- Ecer.com, a B2B trade marketplace and digital solutions provider, has introduced its AI-powered Lobster Editor agent to help export-oriented websites improve search engine visibility, attract more organic traffic...</description>
+            </item>
             <item>
                 <title>What is known about AI psychosis and who is vulnerable?</title>
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/what-is-known-about-ai-psychosis-and-who-is-vulnerable-1610.html</link>
@@ -71,30 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-yellow-lines-vs-guardrails-why-prompts-alone-arent-enoug-1493.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-yellow-lines-vs-guardrails-why-prompts-alone-arent-enoug-1493.html</guid>
                 <description>Larry Bradley is CEO &amp; cofounder of SolasAI, an AI SaaS platform fixing model bias for Fortune 50 firms across finance, tech &amp; healthcare. In a recent development, ​Businesses have spent the past two years racing to put “guardrails” on their AI systems: prompts, custom instructio...</description>
-            </item>
-            <item>
-                <title>Breaking: About Six in Ten Surveyed Hospitals Used AI for Billing or Claims Purposes in 2025</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-about-six-in-ten-surveyed-hospitals-used-ai-for-billing--1488.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-about-six-in-ten-surveyed-hospitals-used-ai-for-billing--1488.html</guid>
-                <description>Hospitals and health systems have adopted artificial intelligence (AI) tools for a wide variety of purposes, such as predicting patients’ health trajectories, taking notes during clinical encounters, and suggesting diagnosis codes when generating medical bills. Use of these tools...</description>
-            </item>
-            <item>
-                <title>TIME just crowned Claude's CEO. How can ASX investors play Anthropic's ecosystem in 2027?</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/time-just-crowned-claudes-ceo-how-can-asx-investors-play-anthropi-1468.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/time-just-crowned-claudes-ceo-how-can-asx-investors-play-anthropi-1468.html</guid>
-                <description>TIME Magazine has officially named Anthropic PBC (NASDAQ: ANT) CEO Dario Amodei its 2026 Person of the Year. Amodei beat out several democratic politicians, including New York Mayor Zohran Mamdani and Texas' US Senator-Elect James Talarico, who mounted historic victories in 2026....</description>
-            </item>
-            <item>
-                <title>Breaking: Dell Stock Falls as AI Funding Worries Test $132 Billion Order Backlog</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-dell-stock-falls-as-ai-funding-worries-test-132-billion--1465.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-dell-stock-falls-as-ai-funding-worries-test-132-billion--1465.html</guid>
-                <description>Dell Technologies has $132.3 billion in AI server orders waiting to be filled. On Friday, investors were focused on what could slow them down. The stock was down 4.86% at $313.95 in early premarket trading, after closing Thursday at $329.99. Reuters also reported a premarket drop...</description>
-            </item>
-            <item>
-                <title>AI Will Reshape Healthcare Work, Yet The US Will Still Need More Workers</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/ai-will-reshape-healthcare-work-yet-the-us-will-still-need-more-w-1464.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/ai-will-reshape-healthcare-work-yet-the-us-will-still-need-more-w-1464.html</guid>
-                <description>As genAI automates tasks, it will change what people do even as their job titles stay the same. At the same time, demand for some roles will grow while demand for others declines. Are healthcare organizations (HCOs) ready for both shifts in healthcare work? Industry observers not...</description>
             </item>
 </channel>
 </rss>
