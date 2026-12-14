@@ -4,8 +4,14 @@
     <title>Portal Berita - EV & Auto</title>
     <link>https://railfansday.github.io/artikelsemua1jam2/</link>
     <description>Curated news feed for EV & Auto.</description>
-    <lastBuildDate>Sun, 13 Dec 2026 20:58:28 -0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:27:03 -0000</lastBuildDate>
     
+            <item>
+                <title>Industry News: Connectivity Is Key: Rethinking Wireless Infrastructure For Autonomous Factories</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/industry-news-connectivity-is-key-rethinking-wireless-infrastruct-1987.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/industry-news-connectivity-is-key-rethinking-wireless-infrastruct-1987.html</guid>
+                <description>Tamer Kadous is the General Manager of XCOM RAN by Globalstar, leading innovation, strategy and technology development. Sources indicate that manufacturing is evolving at an unprecedented rate. In today’s connected facilities, robots and humans are increasingly working side by si...</description>
+            </item>
             <item>
                 <title>Battery power budgeting for Indian agriculture sensors</title>
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/battery-power-budgeting-for-indian-agriculture-sensors-1725.html</link>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/state-farm-car-insurance-review-a-local-agent-for-families-with-a-694.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/state-farm-car-insurance-review-a-local-agent-for-families-with-a-694.html</guid>
                 <description>Get a car insurance quote from State Farm if you want a local agent and have a teen driver at home. In a California rate survey, State Farm’s price for a family with a teen beat most insurers’, though one ticket raised a single driver’s price by half. With a recent ticket, compar...</description>
-            </item>
-            <item>
-                <title>Breaking: 2028 Mercedes-AMG C53 Electric Will Hit 60 MPH Quicker Than Any C-Class Before It</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-2028-mercedes-amg-c53-electric-will-hit-60-mph-quicker-t-667.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-2028-mercedes-amg-c53-electric-will-hit-60-mph-quicker-t-667.html</guid>
-                <description>Industry observers note that when Mercedes-Benz first pulled the covers off the all-electric C-Class back in April, we knew an AMG-ified version wouldn't be too far down the road. Well, we're now getting our first look at that very car, and on paper, it seems like quite a beast. ...</description>
             </item>
 </channel>
 </rss>

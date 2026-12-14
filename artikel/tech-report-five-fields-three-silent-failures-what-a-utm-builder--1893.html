@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Five fields, three silent failures: what a UTM builder can and cannot protect</title>
+    <meta name="description" content="A UTM link is five query parameters appended to a URL, and a campaign name goes into one of them. Tagging and counting look like the same job and are not: ">
+    <meta name="keywords" content="tech, five, fields, three, silent, failures">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-five-fields-three-silent-failures-what-a-utm-builder--1893.html">
+    <meta property="og:title" content="Tech Report: Five fields, three silent failures: what a UTM builder can and cannot protect">
+    <meta property="og:description" content="A UTM link is five query parameters appended to a URL, and a campaign name goes into one of them. Tagging and counting look like the same job and are not: ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsb73tp8vnz3ucar4ed78.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-five-fields-three-silent-failures-what-a-utm-builder--1893.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Five fields, three silent failures: what a UTM builder can and cannot protect", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsb73tp8vnz3ucar4ed78.png"], "datePublished": "2026-12-14T12:21:00", "dateModified": "2026-12-14T12:24:56.326883", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-five-fields-three-silent-failures-what-a-utm-builder--1893.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Five fields, three silent failures: what a UTM builder can and cannot protect", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-five-fields-three-silent-failures-what-a-utm-builder--1893.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Five fields, three silent failures: what a UTM builder can and cann?", "acceptedAnswer": {"@type": "Answer", "text": "A UTM link is five query parameters appended to a URL, and a campaign name goes into one of them. Tagging and counting look like the same job and are not: one writes the parameters, the other answers how many people clicked. Almost every mistake that survives a campaign launch lives in the gap betwe"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Five fields, three silent failures: what a UTM builder can and cann?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that the five are source, medium, campaign, term and content. utm_source notes where the click came from, utm_medium how it arrived, utm_campaign which campaign it belongs to, utm_term the keyword behind a paid search ad, and utm_content which creative or link variant was used."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-14T12:21:00">
+    <meta property="article:modified_time" content="2026-12-14T12:24:56.326883">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Five fields, three silent failures: what a UTM builder can and cannot protect">
+    <meta name="twitter:description" content="A UTM link is five query parameters appended to a URL, and a campaign name goes into one of them. Tagging and counting look like the same job and are not: ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsb73tp8vnz3ucar4ed78.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Five fields, three silent failures: what a UTM builder can and cannot protect</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 14 Dec 2026 &bull; ⏱️ 5 min read (927 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Five fields, three silent failures: what a UTM builder can and cannot protect%20https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-five-fields-three-silent-failures-what-a-utm-builder--1893.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Five fields, three silent failures: what a UTM builder can and cannot protect&url=https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-five-fields-three-silent-failures-what-a-utm-builder--1893.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A UTM link is five query parameters appended to a URL, and a campaign name goes into one of them.</li><li style='margin-bottom:6px;'>https://autocatsol.com/alternatives/utm-builder-free.html.</li><li style='margin-bottom:6px;'>It has been revealed that the five are source, medium, campaign, term and content.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1893"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1893"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1893"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Five fields, three silent failures: what a UTM builder can and cannot protect" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsb73tp8vnz3ucar4ed78.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1893">A UTM link is five query parameters appended to a URL, and a campaign name goes into one of them. Tagging and counting look like the same job and are not: one writes the parameters, the other answers how many people clicked. Almost every mistake that survives a campaign launch lives in the gap between them.</p>
+<p>https://autocatsol.com/alternatives/utm-builder-free.html.</p>
+<p>It has been revealed that the five are source, medium, campaign, term and content. utm_source notes where the click came from, utm_medium how it arrived, utm_campaign which campaign it belongs to, utm_term the keyword behind a paid search ad, and utm_content which creative or link variant was used.</p>
+<p>Recent findings suggest that GA4 reads all five, but only source, medium and campaign are needed for a session to be attributed. That asymmetry is worth knowing before a naming argument: the last two fields describe a paid search and a creative test, and a newsletter or a bio link does not have either. Filling them with a guess adds a string that the report will later group by.</p>
+<p>According to recent reports, utm_source=Newsletter and utm_source=newsletter are two different sources in GA4, and fb and facebook split a month of clicks into two rows. Nothing warns you. The link works, the page opens, the traffic arrives, and the report has half the traffic in each of two lines.</p>
+<p>In a recent development, the convention that avoids it is lowercase everything, no spaces (dashes instead), and one spelling per channel that is written down somewhere the whole team can read. A presets list helps for the same reason: it writes lowercase values from a fixed list instead of letting a hurry type them. Google Ads, Meta, X and email cover most of the places a campaign starts, and each one has a conventional source/medium pair.</p>
+<p>If the destination URL already carries ?utm_source=…, appending another set does not override the first. It produces a link with duplicate keys, and duplicate keys are valid URLs. Different analytics tools resolve that differently, so two teams that each tagged a link can each believe their tag is the one being read.</p>
+<p>A builder can catch this one because the check happens before the link is copied. Paste the destination first, let the page say that it already carries utm_ parameters, and decide which set is the real one. That is a five-second check that a shortener and an analytics property cannot do for you.</p>
+<p id="sec-mid-1893">According to recent reports, A short link that redirects, an ad platform's click redirect, an email provider's wrapper — any of them can drop or rewrite the query string. The link still opens the page, the report highlights a missing campaign, and nothing alerts you: no broken link, no error, no missing page.</p>
+<p>The only test that catches it is the final link, after every redirect, read in the report rather than in the address bar. It takes one request per campaign, and it is worth doing once before the spend rather than once after the invoice.</p>
+<p>Google's Campaign URL Builder is the reference: five fields, a generated link you copy, no sign-up, and it has been the same page for a decade. It is maintained by the tech giant whose analytics will parse the link, which is worth something when the parameters and GA4 ever disagree. It also does one thing a validator should not pretend to do — it lets you build a link for a destination you do not own without claiming to check it.</p>
+<p>In a recent development, bitly puts the same five parameters inside an account, because what it sells is the shortened link and the clicks behind it. If the campaign is paid and a report is due, that account is the honest answer, and its free initiative is where most people start.</p>
+<p>AutoCat's builder is the tagging job on its own: five fields, presets for Google Ads, Meta, X and email, the parameters spelled out under the result so you can see what Analytics will read, a QR code drawn for the same address, and a parser that reads all five fields back out of a link someone sent you. Duplicate utm_ parameters are flagged before you copy, the destination URL is not sent to a server, nothing is stored, and the page keeps working offline after it loads.</p>
+<p>According to recent reports, it cannot know the spelling your report filters on. It cannot stop a redirect from dropping the query string. It cannot count clicks without something sitting in front of the page. And it cannot fix a campaign that was already tagged two ways last quarter.</p>
+<p>Recent findings suggest that the first and the last of those are conventions, and the middle two are a paid service. Keeping the three apart is most of the discipline: a builder is for writing a correct link, a shortener is for counting, and an analytics property is for deciding which string won.</p>
+<p>The comparison behind the page is built from each vendor's own published free-tier description, read on 12 December 2026, and it is not a feature audit. GA4's case sensitivity and the (not set) row are documented analytics behaviour rather than a vendor cap. Prices and intends move, and a link that was correct last year can still be wrong this year for a reason that has nothing to do with the builder: a redirect added by someone else.</p>
+<p id="sec-end-1893">The arithmetic of a tagged link is small. Five fields, three ways to lose a value, and one test that catches all three.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-storelocal-storage-adds-nine-self-storage-facilities--747.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Storelocal Storage® Adds Nine Self Storage Facilities Across Five States</a></li><li><a href="tech-report-ivy-portfolio-hold-five-equal-slices-and-save-the-tim-702.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Ivy Portfolio – Hold Five Equal Slices, and Save the Timing Rule for an IRA</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/autocatsol/five-fields-three-silent-failures-what-a-utm-builder-can-and-cannot-protect-3mhe" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="microsoft-365-outage-exposes-weaknesses-in-cloud-resilience-and-i-1894.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1894. Microsoft 365 Outage Exposes Weaknesses in Cloud Resili</a></div>
+        <div><a href="scoring-answers-by-rarity-when-you-only-have-20-players-1892.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1892. Scoring answers by rarity when you only have 20 players &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="our-expo-apps-web-build-loaded-fine-then-we-tapped-things-7-silen-1194.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1194. Our Expo app's web build loaded fine. Then we tapped things: 7 silent failures in react-native-web
+        </a>
+        
+        <a href="tech-report-storelocal-storage-adds-nine-self-storage-facilities--747.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #747. Tech Report: Storelocal Storage® Adds Nine Self Storage Facilities Across Five States
+        </a>
+        
+        <a href="tech-report-ivy-portfolio-hold-five-equal-slices-and-save-the-tim-702.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #702. Tech Report: Ivy Portfolio – Hold Five Equal Slices, and Save the Timing Rule for an IRA
+        </a>
+        
+        <a href="how-taggart-construction-is-adapting-to-tech-disruption-and-an-ag-1992.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1992. How Taggart Construction is adapting to tech disruption and an aging work force
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="meet-the-social-media-mogul-who-wants-to-get-people-off-their-pho-1993.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1993. Meet the social media mogul who wants to get people off their phones</a></li><li style="margin-bottom:5px;"><a href="how-taggart-construction-is-adapting-to-tech-disruption-and-an-ag-1992.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1992. How Taggart Construction is adapting to tech disruption and an aging work force</a></li><li style="margin-bottom:5px;"><a href="rio-tinto-aims-to-ramp-up-copper-production-after-unlocking-us12--1991.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1991. Rio Tinto aims to ramp up copper production after unlocking US$12-billion in capital</a></li><li style="margin-bottom:5px;"><a href="industry-news-carney-not-scheduled-for-one-on-one-with-trump-at-g-1990.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1990. Industry News: Carney not scheduled for one-on-one with Trump at G20 summit</a></li><li style="margin-bottom:5px;"><a href="latest-update-challenging-year-ahead-for-mortgage-customers-with--1989.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1989. Latest Update: ‘Challenging’ year ahead for mortgage customers with fewer home sales expected</a></li><li style="margin-bottom:5px;"><a href="tech-report-you-cant-build-a-10x-workforce-on-1x-data-1988.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1988. Tech Report: You Can’t Build A 10x Workforce On 1x Data</a></li><li style="margin-bottom:5px;"><a href="industry-news-connectivity-is-key-rethinking-wireless-infrastruct-1987.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1987. Industry News: Connectivity Is Key: Rethinking Wireless Infrastructure For Autonomous Factories</a></li><li style="margin-bottom:5px;"><a href="next-gen-leadership-readiness-confidence-is-not-performance-1986.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1986. Next-Gen Leadership Readiness: Confidence Is Not Performance</a></li><li style="margin-bottom:5px;"><a href="the-machines-are-learning-marketers-are-too-1985.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1985. ​The Machines Are Learning. Marketers Are, Too</a></li><li style="margin-bottom:5px;"><a href="industry-news-does-your-2027-budget-have-a-row-for-the-work-ai-ag-1984.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1984. Industry News: Does ​Your 2027 Budget Have A Row For The Work AI Agents Do?</a></li><li style="margin-bottom:5px;"><a href="rethinking-trust-funding-and-capital-efficiency-for-concentrated--1983.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1983. ​​Rethinking Trust Funding And Capital Efficiency For Concentrated Stock Positions</a></li><li style="margin-bottom:5px;"><a href="latest-update-seo-is-being-reborn-and-googles-ai-dilemma-indicate-1982.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #1982. Latest Update: SEO Is Being Reborn, And Google’s AI Dilemma Indicates Why</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
