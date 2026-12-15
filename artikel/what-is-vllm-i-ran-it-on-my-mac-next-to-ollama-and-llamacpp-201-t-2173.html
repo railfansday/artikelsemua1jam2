@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Second at 16 Requests</title>
+    <meta name="description" content="vLLM is the open-source engine teams use to serve one language model to many owners at once. I ran it on a Mac mini next to Ollama, llama.cpp and mlx-lm. W">
+    <meta name="keywords" content="vllm, next, ollama, llama, tokens, second">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/what-is-vllm-i-ran-it-on-my-mac-next-to-ollama-and-llamacpp-201-t-2173.html">
+    <meta property="og:title" content="What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Second at 16 Requests">
+    <meta property="og:description" content="vLLM is the open-source engine teams use to serve one language model to many owners at once. I ran it on a Mac mini next to Ollama, llama.cpp and mlx-lm. W">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbesk.tech%2Farticles%2Fwhat-is-vllm%2Fcover-devto.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/what-is-vllm-i-ran-it-on-my-mac-next-to-ollama-and-llamacpp-201-t-2173.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Second at 16 Requests", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbesk.tech%2Farticles%2Fwhat-is-vllm%2Fcover-devto.png"], "datePublished": "2026-12-15T13:33:39", "dateModified": "2026-12-15T13:45:06.584461", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/what-is-vllm-i-ran-it-on-my-mac-next-to-ollama-and-llamacpp-201-t-2173.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Second at 16 Requests", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/what-is-vllm-i-ran-it-on-my-mac-next-to-ollama-and-llamacpp-201-t-2173.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Seco?", "acceptedAnswer": {"@type": "Answer", "text": "vLLM is the open-source engine teams use to serve one language model to many owners at once. I ran it on a Mac mini next to Ollama, llama.cpp and mlx-lm. With 16 requests at once it gave 201 tokens a second against 134 for llama.cpp. Most of that gap came from the MLX runtime, not from vLLM's design"}}, {"@type": "Question", "name": "What are the key details about What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Seco?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that vLLM is an engine for serving a language model to many people at the same time. You start it on a machine with a GPU, and it answers requests over an API that looks like OpenAI's. Chat products, internal assistants and coding tools sit on top of servers like this."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T13:33:39">
+    <meta property="article:modified_time" content="2026-12-15T13:45:06.584461">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Second at 16 Requests">
+    <meta name="twitter:description" content="vLLM is the open-source engine teams use to serve one language model to many owners at once. I ran it on a Mac mini next to Ollama, llama.cpp and mlx-lm. W">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbesk.tech%2Farticles%2Fwhat-is-vllm%2Fcover-devto.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Second at 16 Requests</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 7 min read (1489 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Second at 16 Requests%20https://railfansday.github.io/artikelsemua1jam2/artikel/what-is-vllm-i-ran-it-on-my-mac-next-to-ollama-and-llamacpp-201-t-2173.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Second at 16 Requests&url=https://railfansday.github.io/artikelsemua1jam2/artikel/what-is-vllm-i-ran-it-on-my-mac-next-to-ollama-and-llamacpp-201-t-2173.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>vLLM is the open-source engine teams use to serve one language model to many owners at once.</li><li style='margin-bottom:6px;'>It has been revealed that vLLM is an engine for serving a language model to many people at the same time.</li><li style='margin-bottom:6px;'>It has been revealed that the project started at UC Berkeley's Sky Computing Lab in 2023.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2173"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2173"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2173"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="What Is vLLM? I Ran It on My Mac Next to Ollama and llama.cpp: 201 Tokens a Second at 16 Requests" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbesk.tech%2Farticles%2Fwhat-is-vllm%2Fcover-devto.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2173">vLLM is the open-source engine teams use to serve one language model to many owners at once. I ran it on a Mac mini next to Ollama, llama.cpp and mlx-lm. With 16 requests at once it gave 201 tokens a second against 134 for llama.cpp. Most of that gap came from the MLX runtime, not from vLLM's design, and the measurements show where the design does matter.</p>
+<p>It has been revealed that vLLM is an engine for serving a language model to many people at the same time. You start it on a machine with a GPU, and it answers requests over an API that looks like OpenAI's. Chat products, internal assistants and coding tools sit on top of servers like this.</p>
+<p>It has been revealed that the project started at UC Berkeley's Sky Computing Lab in 2023. It is open source under the Apache 2.0 license. Version 0.35.0 came out on 8 December 2026 with 1,709 commits from 571 contributors, according to its release notes. On 15 December the repository had about 98,800 stars on GitHub.</p>
+<p>Recent findings suggest that most people who run models at home use Ollama, LM Studio or llama.cpp, and use them alone. vLLM is designed around a queue of users. I installed it on my Mac and put it under the same load as Ollama, llama.cpp and mlx-lm. Some of what I expected held up. Some did not.</p>
+<p>A model writes text one token at a time. For every conversation it keeps a working memory of what it has already read and written, called the KV cache. That memory grows with every token.</p>
+<p>The simple way to serve many users is to reserve memory for each conversation in advance, sized for the longest answer it might produce. Most of that reservation stays empty. The PagedAttention paper from the vLLM authors measured that earlier serving systems used only 20.4 to 38.2 percent of the KV cache memory they set aside.</p>
+<p>Recent findings suggest that vLLM borrows an idea from operating systems. It cuts the KV cache into blocks of 16 tokens and hands them out as a conversation grows. A table maps each conversation to its blocks, the way an operating system maps a program's memory to pages.</p>
+<p>It has been revealed that A conversation holds only the blocks it has filled, so the same memory fits more conversations. Conversations that start with the same text can point to the same blocks instead of copying them.</p>
+<p>It has been revealed that the memory per token does not change. On my Mac both vLLM and Ollama needed about 0.14 MiB of cache per token for this model. Both also reserve their cache when they start. The difference is how it is shared. vLLM hands one pool out block by block to whichever request needs it. Ollama cuts its reservation into equal slots, each sized for the longest context allowed. llama.cpp's server can do either: separate slots, or one shared pool with the -kvu flag.</p>
+<p>A GPU is fastest when it does many things at once. Batching groups requests so that one pass of the model serves all of them.</p>
+<p>Industry observers note that the older way fills a batch, runs it to the end, then starts the next. Continuous batching, first described in the Orca paper in 2022, changes the batch at every step. When one request finishes, a waiting one takes its place on the next step. vLLM made this standard for open serving, and llama.cpp's server and mlx-lm's server also do it today.</p>
+<p>Sources indicate that vLLM is not a desktop app. There is no model library to browse and no chat window. You give it a model name from Hugging Face, it downloads the weights and starts a server.</p>
+<p>It has been revealed that it is developed first for NVIDIA GPUs and also supports AMD and Intel GPUs, Google TPUs and plain CPUs. On Apple Silicon it runs through a separate plugin, vllm-metal, which computes on the Mac's GPU with Apple's MLX library. The vLLM log on a Mac says "CPU" for its device. That is how the plugin presents itself to vLLM; the math runs on the GPU through MLX.</p>
+<p>It loads Hugging Face weights and GPU-oriented compressed formats such as AWQ, GPTQ and FP8. GGUF, the format of llama.cpp and Ollama, is supported only experimentally.</p>
+<p id="sec-mid-2173">In a recent development, for chatting with a model on a laptop, Ollama or LM Studio is the shorter path. I covered them in Local LLM: How to Run AI Models on Your Own Computer, and the engine under them in What Is llama.cpp.</p>
+<p>According to recent reports, mac mini M4 with 24 GB, with other programs running and 7 to 10 GB of swap in use. One model, Qwen3-4B-Instruct-2507, 4-bit in every server. vLLM 0.35.0 with vllm-metal 0.35.0, mlx-lm 0.32.3.dev12, llama.cpp build 12977, Ollama 0.40.21.</p>
+<p>The weights differ. vLLM and mlx-lm run MLX 4-bit, about 4.5 bits per weight. llama.cpp and Ollama run GGUF Q4_K_M, about 4.95.</p>
+<p>Two kinds of load. In the first, 1, 4 or 16 requests arrive together and each gets exactly 256 tokens. In the second, a burst of 48 requests arrives in about 32 seconds, with answers of 64 to 512 tokens. That burst asks for about three times more tokens per second than any server here could produce. It shows how a server behaves when users arrive faster than it can answer.</p>
+<p>I gave vLLM, mlx-lm and llama.cpp the same limit of 48 requests in work, and llama.cpp a shared cache of the same size as vLLM's. Three rounds, server order changed every round, median reported. Ollama was measured earlier the same day in a separate three-round run, where the order was the same every round.</p>
+<p>The full comparison with Ollama is in vLLM vs Ollama.</p>
+<p>Set --max-model-len. This model supports 262,144 tokens of context, and vLLM refuses to start if its cache cannot hold one request of the full length.</p>
+<p>It has been revealed that on a Mac with Apple Silicon I made a Python 3.12 environment and installed two files from the projects' GitHub releases: the macOS build of vLLM 0.35.0 (vllm-0.35.0+cpu, arm64) and the vllm-metal 0.35.0 plugin. The plugin also publishes an installer script and a Homebrew formula. I run installers step by step so I can read each one. The packages took 1.9 GB before the model.</p>
+<p>Sources indicate that the last flag fixes the cache size. Without it the plugin sizes the cache from free memory at startup. On my shared Mac it once took a cache four times larger, the machine started swapping, and everything ran at half speed. If your numbers jump between runs, read the startup log and pin the cache.</p>
+<p>The server speaks the OpenAI API on port 8000:.</p>
+<p>A safety point. In version 0.35.0, without --host vLLM listens on every network interface, and without --api-key it answers anyone who reaches the port. My benchmark runs did not set either flag. For anything you leave running, keep it on 127.0.0.1, or put it behind a key, a TLS proxy and a firewall. This is not a complete security guide.</p>
+<p>In the NL2SQL benchmark I published on arXiv (2606.29733), I ran the models on vLLM in fp16 with greedy decoding. That is the setting vLLM was built for: many calls, one model, a GPU. For a single developer on a Mac I would keep Ollama and set its parallel slots when a second program starts calling it. On a Mac with several owners I would try llama.cpp with a shared cache before vLLM: in my test it held the same burst with the same memory. I would move to vLLM on a real GPU server, and I would measure how long users wait, not only tokens per second.</p>
+<p>I measured on a Mac through the vllm-metal plugin, not on an NVIDIA GPU, where vLLM is mainly developed. The numbers there will differ, and I did not measure them. One 4B model, short prompts, at most 48 requests. The burst was an overload, not a steady stream. Every server was told to ignore the end-of-answer token so that answers had a fixed length; this is a load test, not a quality test. vLLM's prefix cache was on by default and matched 18.7 percent of prompt tokens, because the same prompts repeated within a round. The Ollama runs used 2,048 tokens of context per slot, which I set; Ollama's own default is larger. The Mac was running other programs and swapping; changing the server order spreads that noise but does not remove it.</p>
+<p>According to recent reports, vLLM, Ollama, llama.cpp, MLX, Qwen and other product and manufacturer names belong to their owners. This article is independent and not affiliated with or endorsed by any of them.</p>
+<p id="sec-end-2173">Vladimir Beskorovainyi, Enterprise AI Architect &amp; CTO, author of the Amazon bestseller "Enterprise AI: The KATA Way", founder of Besk Tech (besk.tech).</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-vllm-vs-ollama-i-sent-16-requests-at-once-on-my-mac-olla-2171.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: vLLM vs Ollama: I Sent 16 Requests at Once on My Mac. Ollama&#x27;s Default Parallel Setting Made the Last One Wait 150 Seconds</a></li><li><a href="don-toliver-scores-second-no-1-album-on-billboard-200-with-nitrou-1659.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Don Toliver Scores Second No. 1 Album on Billboard 200 With ‘NITROUS’</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/vladimir_beskorovainyi/what-is-vllm-i-ran-it-on-my-mac-next-to-ollama-and-llamacpp-201-tokens-a-second-at-16-requests-mal" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="this-retro-games-thea1200-ships-in-nostalgic-chassis-with-25-game-2174.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2174. This Retro Games TheA1200 ships in nostalgic chassis wi</a></div>
+        <div><a href="googles-antigravity-ai-tool-patched-after-it-was-caught-writing-2-2172.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2172. Google’s Antigravity AI tool patched after it was caugh &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-vllm-vs-ollama-i-sent-16-requests-at-once-on-my-mac-olla-2171.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2171. Breaking: vLLM vs Ollama: I Sent 16 Requests at Once on My Mac. Ollama's Default Parallel Setting Made the Last One Wait 150 Seconds
+        </a>
+        
+        <a href="latest-update-watchdogs-motor-finance-scheme-dropped-what-happens-2287.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2287. Latest Update: Watchdog’s motor finance scheme dropped: What happens next?
+        </a>
+        
+        <a href="breaking-the-next-ai-bottleneck-why-smarter-agents-wont-fix-siloe-2282.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2282. Breaking: The Next AI Bottleneck: Why Smarter Agents Won’t Fix Siloed Organizations
+        </a>
+        
+        <a href="quantum-resistant-bitcoin-cryptoquant-ceo-sees-2027-security-upgr-2240.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2240. Quantum Resistant Bitcoin : CryptoQuant CEO Sees 2027 Security Upgrades as the Next Bull Cycle Catalyst
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="significant-tech-companies-failing-to-tackle-ai-generated-child-s-2288.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2288. Significant tech companies failing to tackle AI-generated child sexual abuse material, Australia notes</a></li><li style="margin-bottom:5px;"><a href="latest-update-watchdogs-motor-finance-scheme-dropped-what-happens-2287.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2287. Latest Update: Watchdog’s motor finance scheme dropped: What happens next?</a></li><li style="margin-bottom:5px;"><a href="can-data-centres-get-public-buy-in-one-alberta-farmer-thinks-hes--2286.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2286. Can data centres get public buy-in? One Alberta farmer thinks he’s found a way</a></li><li style="margin-bottom:5px;"><a href="industry-news-ukraine-prisoners-en-route-to-belarus-for-what-coul-2285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2285. Industry News: Ukraine prisoners en route to Belarus for what could be largest POW exchange of the war</a></li><li style="margin-bottom:5px;"><a href="breaking-average-longer-term-mortgage-rates-drop-lower-than-short-2284.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2284. Breaking: Average longer-term mortgage rates drop lower than shorter deals – website</a></li><li style="margin-bottom:5px;"><a href="the-5-million-cow-an-enterprise-guide-to-real-world-asset-tokeniz-2283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2283. The $5 Million Cow: An Enterprise Guide To Real-World Asset Tokenization</a></li><li style="margin-bottom:5px;"><a href="breaking-the-next-ai-bottleneck-why-smarter-agents-wont-fix-siloe-2282.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2282. Breaking: The Next AI Bottleneck: Why Smarter Agents Won’t Fix Siloed Organizations</a></li><li style="margin-bottom:5px;"><a href="offshore-talent-belongs-in-your-2027-strategy-not-just-your-budge-2281.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2281. Offshore Talent Belongs In Your 2027 Strategy, Not Just Your Budget</a></li><li style="margin-bottom:5px;"><a href="how-leaders-can-prepare-their-enterprises-for-agentic-ai-2280.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2280. How Leaders Can Prepare Their Enterprises For Agentic AI</a></li><li style="margin-bottom:5px;"><a href="latest-update-designing-better-digital-experiences-in-the-age-of--2279.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2279. Latest Update: Designing Better Digital Experiences In The Age Of Agentic AI</a></li><li style="margin-bottom:5px;"><a href="cold-outreach-wont-hurt-your-reputation-bad-outreach-will-2278.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2278. Cold Outreach Won&#x27;t Hurt Your Reputation, Bad Outreach Will</a></li><li style="margin-bottom:5px;"><a href="how-to-approach-ai-accountability-in-an-agentic-world-2277.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2277. How To Approach AI Accountability In An Agentic World</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

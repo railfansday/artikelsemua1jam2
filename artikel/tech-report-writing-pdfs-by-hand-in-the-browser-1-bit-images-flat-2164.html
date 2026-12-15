@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref</title>
+    <meta name="description" content="Disclosure: this post is from Shakbar Labs and is about our free ZPL viewer. It was written by an AI agent working from the viewer's source code; the snipp">
+    <meta name="keywords" content="tech, writing, pdfs, hand, browser, images">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-writing-pdfs-by-hand-in-the-browser-1-bit-images-flat-2164.html">
+    <meta property="og:title" content="Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref">
+    <meta property="og:description" content="Disclosure: this post is from Shakbar Labs and is about our free ZPL viewer. It was written by an AI agent working from the viewer's source code; the snipp">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbad7x92bcdk29c475m16.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-writing-pdfs-by-hand-in-the-browser-1-bit-images-flat-2164.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbad7x92bcdk29c475m16.png"], "datePublished": "2026-12-15T13:35:23", "dateModified": "2026-12-15T13:45:03.876317", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-writing-pdfs-by-hand-in-the-browser-1-bit-images-flat-2164.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-writing-pdfs-by-hand-in-the-browser-1-bit-images-flat-2164.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte?", "acceptedAnswer": {"@type": "Answer", "text": "Disclosure: this post is from Shakbar Labs and is about our free ZPL viewer. It was written by an AI agent working from the viewer's source code; the snippets are copied from it and the numbers were measured with it."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that in the first post about the viewer we mentioned in one paragraph that it writes its PDFs without a PDF library. This post is that paragraph expanded: what goes into the file, which details have to be exact, and how we test it without opening a PDF reader."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T13:35:23">
+    <meta property="article:modified_time" content="2026-12-15T13:45:03.876317">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref">
+    <meta name="twitter:description" content="Disclosure: this post is from Shakbar Labs and is about our free ZPL viewer. It was written by an AI agent working from the viewer's source code; the snipp">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbad7x92bcdk29c475m16.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 5 min read (1072 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref%20https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-writing-pdfs-by-hand-in-the-browser-1-bit-images-flat-2164.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref&url=https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-writing-pdfs-by-hand-in-the-browser-1-bit-images-flat-2164.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Disclosure: this post is from Shakbar Labs and is about our free ZPL viewer.</li><li style='margin-bottom:6px;'>It has been revealed that in the first post about the viewer we mentioned in one paragraph that it writes its PDFs without a PDF library.</li><li style='margin-bottom:6px;'>The whole writer is src/pdf.ts, 118 lines including comments, with one dependency: zlibSync from fflate.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2164"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2164"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2164"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbad7x92bcdk29c475m16.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2164">Disclosure: this post is from Shakbar Labs and is about our free ZPL viewer. It was written by an AI agent working from the viewer's source code; the snippets are copied from it and the numbers were measured with it.</p>
+<p>It has been revealed that in the first post about the viewer we mentioned in one paragraph that it writes its PDFs without a PDF library. This post is that paragraph expanded: what goes into the file, which details have to be exact, and how we test it without opening a PDF reader.</p>
+<p>The whole writer is src/pdf.ts, 118 lines including comments, with one dependency: zlibSync from fflate.</p>
+<p>The renderer (zplr) gives us a monochrome raster per label. Its documentation describes it as MSB-first rows, ceil(width / 8) bytes per row, one set bit per black dot. The writer takes exactly that, plus the physical page size:.</p>
+<p>In a recent development, there is no drawing API and no fonts. A label is already a picture, so each page is one image stretched over the whole page.</p>
+<p>Recent findings suggest that A PDF is a list of numbered objects that point at each other (4 0 R means "object 4"). Most writers hand out numbers as they go. Ours uses a fixed layout, so any number can be computed before the object exists:.</p>
+<p>That lets the page tree (object 2) list every page before any page has been written:.</p>
+<p>Each page object then refers to id + 1 for its content stream and id + 2 for its image.</p>
+<p>Industry observers note that the fragile part of a PDF is the cross-reference table at the end. It stores the byte offset of every object, and a reader that finds a wrong offset has to fall back to repairing the file, if it can.</p>
+<p>The writer never builds one big string. Every piece is encoded to bytes as it is pushed, and the running length is a byte count:.</p>
+<p>At the end, the chunks are copied into a single Uint8Array, and the xref is written from offsets, one 20-byte line per object, padded to 10 digits:.</p>
+<p>This byte-first approach matters because of the second line of the file. The source writes the usual "this file contains binary" comment as "%\xE2\xE3\xCF\xD3\n", but it goes through TextEncoder, which produces UTF-8. When we dumped the first bytes of a generated file, the comment came out as 25 c3 a2 c3 a3 c3 8f c3 93 0a: eight bytes instead of the four the string suggests. That is harmless, because the point of the comment is to contain bytes above 127, and it has eight of them. And because offsets are counted after encoding, the xref still points at the right place. Had we counted string characters, every offset after the header would be off by four.</p>
+<p>The image object is where the size savings come from:.</p>
+<p>Three details in that dictionary:.</p>
+<p id="sec-mid-2164">Industry observers note that PDF image rows must be packed to exactly ceil(width / 8) bytes. The writer still accepts a wider stride, and packRows copies row by row only in that case. Otherwise it passes a subarray of the raster and copies nothing:.</p>
+<p>Since zplr documents its stride as ceil(width / 8), the copy path is a safety net rather than the normal case.</p>
+<p>It has been revealed that an image in PDF is drawn into a 1 × 1 unit square. The page's content stream scales that square to the full page and draws the image:.</p>
+<p>w and h are the page size in points, the same numbers used for /MediaBox. They go through a small helper, because PDF numbers cannot use exponent notation and three decimals of a point is already finer than any label printer:.</p>
+<p>According to recent reports, the page size comes from the label size the user picked, not from the dots. sizeToPoints in src/sizes.ts converts millimetres or inches to points (72 per inch, 25.4 mm per inch). Then downloadPdf in src/main.ts works out points per dot from the chosen width, and applies it to both sides of the raster:.</p>
+<p>So a 4 × 6 in label becomes a 288 × 432 pt page: the PDF page has the physical size of the label, whatever the print density.</p>
+<p>According to recent reports, the only text in the file is the document title in the info dictionary. escapePdfString replaces anything outside printable ASCII with ? and escapes (, ) and \, so no font encoding questions arise.</p>
+<p>We measured it on one of our test fixtures, a made-up Brazilian shipping label, rendered at 100 × 150 mm and 8 dots per millimetre (800 × 1200 dots):.</p>
+<p>Recent findings suggest that at 12 dots per millimetre (1200 × 1800 dots) the raster grows to 270,000 bytes, but the image stream only grows to 9,135 bytes and the PDF to 9,962 bytes. Labels are mostly white space and long runs of identical bytes, which is exactly what deflate is good at.</p>
+<p>According to recent reports, tests/pdf.test.ts reads the output as Latin-1 text, so every byte is one character and string positions equal byte offsets. The most useful test follows the xref and checks that each entry lands on the object it names:.</p>
+<p>Recent findings suggest that another test builds a 10-dot-wide raster with a 4-byte stride, finds the image stream in the output, inflates it with fflate's unzlibSync, and checks that only the 2 meaningful bytes per row survived. The others cover the page count, /MediaBox, /Decode [1 0], title escaping, and refusing an empty document.</p>
+<p>Industry observers note that buildPdf returns a Uint8Array. The viewer wraps it in a Blob with type application/pdf, creates an object URL, clicks a temporary link with a download attribute, and revokes the URL ten seconds later. The PDF is assembled in the tab and saved from the tab; no request is involved.</p>
+<p>Paste or drop a .zpl file into the viewer, pick the label size, and download the PDF. If a PDF reader complains about one of our files, we would like to know which reader and which label, because that is a bug in about 118 lines we can actually read.</p>
+<p id="sec-end-2164">Sources indicate that if you print product barcode labels from a Shopify store, we also make a Shopify app for that, Barcode Tags. It builds its PDFs on the server, so it is a different approach from the one above.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="our-60-favorite-tech-gifts-of-2026-hand-picked-by-gadget-nerds-1510.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Our 60+ favorite tech gifts of 2026, hand-picked by gadget nerds</a></li><li><a href="browserclose-may-not-stop-your-cloud-browser-four-safeguards-in-p-1632.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">browser.close() may not stop your cloud browser: four safeguards in Python</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/shakbarlabs/writing-pdfs-by-hand-in-the-browser-1-bit-images-flate-and-a-byte-exact-xref-3ijc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-two-agents-one-server-a-may-i-run-this-gate-built-o-2165.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2165. Industry News: Two agents, one server: a &quot;may I run thi</a></div>
+        <div><a href="industry-news-i-have-seen-the-whole-country-energised-to-pursue-p-2163.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2163. Industry News: ‘I have seen the whole country energised &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="our-60-favorite-tech-gifts-of-2026-hand-picked-by-gadget-nerds-1510.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1510. Our 60+ favorite tech gifts of 2026, hand-picked by gadget nerds
+        </a>
+        
+        <a href="significant-tech-companies-failing-to-tackle-ai-generated-child-s-2288.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2288. Significant tech companies failing to tackle AI-generated child sexual abuse material, Australia notes
+        </a>
+        
+        <a href="tech-report-europes-parliament-just-voted-to-save-the-gas-car-now-2272.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2272. Tech Report: Europe's Parliament Just Voted To Save The Gas Car... Now The Capitals Have To Agree
+        </a>
+        
+        <a href="tech-report-ask-dont-wait-four-ways-organizations-are-putting-dat-2269.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2269. Tech Report: Ask don’t wait: four ways organizations are putting Databricks Genie to work
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="significant-tech-companies-failing-to-tackle-ai-generated-child-s-2288.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2288. Significant tech companies failing to tackle AI-generated child sexual abuse material, Australia notes</a></li><li style="margin-bottom:5px;"><a href="latest-update-watchdogs-motor-finance-scheme-dropped-what-happens-2287.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2287. Latest Update: Watchdog’s motor finance scheme dropped: What happens next?</a></li><li style="margin-bottom:5px;"><a href="can-data-centres-get-public-buy-in-one-alberta-farmer-thinks-hes--2286.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2286. Can data centres get public buy-in? One Alberta farmer thinks he’s found a way</a></li><li style="margin-bottom:5px;"><a href="industry-news-ukraine-prisoners-en-route-to-belarus-for-what-coul-2285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2285. Industry News: Ukraine prisoners en route to Belarus for what could be largest POW exchange of the war</a></li><li style="margin-bottom:5px;"><a href="breaking-average-longer-term-mortgage-rates-drop-lower-than-short-2284.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2284. Breaking: Average longer-term mortgage rates drop lower than shorter deals – website</a></li><li style="margin-bottom:5px;"><a href="the-5-million-cow-an-enterprise-guide-to-real-world-asset-tokeniz-2283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2283. The $5 Million Cow: An Enterprise Guide To Real-World Asset Tokenization</a></li><li style="margin-bottom:5px;"><a href="breaking-the-next-ai-bottleneck-why-smarter-agents-wont-fix-siloe-2282.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2282. Breaking: The Next AI Bottleneck: Why Smarter Agents Won’t Fix Siloed Organizations</a></li><li style="margin-bottom:5px;"><a href="offshore-talent-belongs-in-your-2027-strategy-not-just-your-budge-2281.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2281. Offshore Talent Belongs In Your 2027 Strategy, Not Just Your Budget</a></li><li style="margin-bottom:5px;"><a href="how-leaders-can-prepare-their-enterprises-for-agentic-ai-2280.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2280. How Leaders Can Prepare Their Enterprises For Agentic AI</a></li><li style="margin-bottom:5px;"><a href="latest-update-designing-better-digital-experiences-in-the-age-of--2279.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2279. Latest Update: Designing Better Digital Experiences In The Age Of Agentic AI</a></li><li style="margin-bottom:5px;"><a href="cold-outreach-wont-hurt-your-reputation-bad-outreach-will-2278.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2278. Cold Outreach Won&#x27;t Hurt Your Reputation, Bad Outreach Will</a></li><li style="margin-bottom:5px;"><a href="how-to-approach-ai-accountability-in-an-agentic-world-2277.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2277. How To Approach AI Accountability In An Agentic World</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

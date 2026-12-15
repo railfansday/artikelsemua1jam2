@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two extraction bugs made our thin-content audit lie for eleven days</title>
+    <meta name="description" content="We run a small publishing operation across a few dozen sites. Every night a script measures every article on every site and flags anything below a length t">
+    <meta name="keywords" content="extraction, bugs, made, thin, content, audit">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/two-extraction-bugs-made-our-thin-content-audit-lie-for-eleven-da-2166.html">
+    <meta property="og:title" content="Two extraction bugs made our thin-content audit lie for eleven days">
+    <meta property="og:description" content="We run a small publishing operation across a few dozen sites. Every night a script measures every article on every site and flags anything below a length t">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fd29pz7xzg39ud056iiqc.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/two-extraction-bugs-made-our-thin-content-audit-lie-for-eleven-da-2166.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Two extraction bugs made our thin-content audit lie for eleven days", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fd29pz7xzg39ud056iiqc.png"], "datePublished": "2026-12-15T13:34:49", "dateModified": "2026-12-15T13:45:04.879361", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/two-extraction-bugs-made-our-thin-content-audit-lie-for-eleven-da-2166.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Two extraction bugs made our thin-content audit lie for eleven days", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/two-extraction-bugs-made-our-thin-content-audit-lie-for-eleven-da-2166.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Two extraction bugs made our thin-content audit lie for eleven days?", "acceptedAnswer": {"@type": "Answer", "text": "We run a small publishing operation across a few dozen sites. Every night a script measures every article on every site and flags anything below a length threshold. For eleven days the script was wrong in two different ways, and both bugs made it report numbers that no reader would ever see. One bug"}}, {"@type": "Question", "name": "What are the key details about Two extraction bugs made our thin-content audit lie for eleven days?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, this is the write-up of what those two bugs were, how we found them, and the extraction rules we ended up with. If you measure your own pages, you will probably hit one of them."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-15T13:34:49">
+    <meta property="article:modified_time" content="2026-12-15T13:45:04.879361">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Two extraction bugs made our thin-content audit lie for eleven days">
+    <meta name="twitter:description" content="We run a small publishing operation across a few dozen sites. Every night a script measures every article on every site and flags anything below a length t">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fd29pz7xzg39ud056iiqc.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Two extraction bugs made our thin-content audit lie for eleven days</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 7 min read (1465 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Two extraction bugs made our thin-content audit lie for eleven days%20https://railfansday.github.io/artikelsemua1jam2/artikel/two-extraction-bugs-made-our-thin-content-audit-lie-for-eleven-da-2166.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Two extraction bugs made our thin-content audit lie for eleven days&url=https://railfansday.github.io/artikelsemua1jam2/artikel/two-extraction-bugs-made-our-thin-content-audit-lie-for-eleven-da-2166.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>We run a small publishing operation across a few dozen sites.</li><li style='margin-bottom:6px;'>In a recent development, this is the write-up of what those two bugs were, how we found them, and the extraction rules we ended up with.</li><li style='margin-bottom:6px;'>It has been revealed that the requirement was simple: for a given article URL, count the characters a reader actually sees.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2166"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2166"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2166"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Two extraction bugs made our thin-content audit lie for eleven days" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fd29pz7xzg39ud056iiqc.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2166">We run a small publishing operation across a few dozen sites. Every night a script measures every article on every site and flags anything below a length threshold. For eleven days the script was wrong in two different ways, and both bugs made it report numbers that no reader would ever see. One bug hid real content. The other invented content that was not there.</p>
+<p>In a recent development, this is the write-up of what those two bugs were, how we found them, and the extraction rules we ended up with. If you measure your own pages, you will probably hit one of them.</p>
+<p>It has been revealed that the requirement was simple: for a given article URL, count the characters a reader actually sees. Not the HTML, not the JSON-LD, not the navigation. Just the body text: paragraphs, list items, subheadings, blockquotes.</p>
+<p>According to recent reports, we had a threshold of 2,500 characters of Korean text (or roughly 1,200 English words) per article. Below that an article counts as thin, and thin pages tend to get ignored at scale. The number itself is arguable; what matters here is that the measurement has to match the reader's experience or the whole exercise is theatre.</p>
+<p>The naive implementation was this:.</p>
+<p>In a recent development, find , cut off the related-articles block, strip tags, count characters. It worked for most sites because most sites put the related block in a container with id="related" and most articles do not use the phrase "관련 글" in the body text.</p>
+<p>Two assumptions in three lines. Both wrong somewhere.</p>
+<p>One site's articles all measure around 2,000 characters by hand and 0 by the script. Not 1,900. Zero.</p>
+<p>Industry observers note that the cause was the order of operations. The article template emits three JSON-LD blocks at the top of : the article schema, the breadcrumb schema, and an FAQ schema. The FAQ schema serializes every question and answer, and one of the answers contained the phrase our cut regex was looking for. The regex ran before any script stripping, found the phrase inside the JSON, and truncated the body at character 1,560 of a 42,000-character document.</p>
+<p>Industry observers note that everything after that point, including the entire article, was cut. The extractor reported zero, and the dashboard mentioned five articles on that site were empty.</p>
+<p>The fix is ordering: strip non-rendered elements first, then cut.</p>
+<p>It has been revealed that note the two changes: scripts are removed before cutting, and the cut condition uses a structural selector instead of prose. Matching on human phrases is the deeper mistake. A phrase like "관련 글" or "read next" is content; the container is structure. Content will eventually contain the phrase, because you write about the thing you are measuring.</p>
+<p>There is a second-order lesson. The bug looked like a template problem, so the first hypothesis was that the page was client-rendered and the body was not in the HTML at all. It was in the HTML. The extractor had deleted it. If we had trusted the zero and started rewriting templates, we would have fixed nothing and changed a working layout.</p>
+<p>It has been revealed that the same audit ran on another site with a 70-language picker in the header. Each language is a list item with a flag, a name in its own script, and a link.</p>
+<p>In the local build the picker rendered five languages, because the rest load in a popover on the client. In production it rendered all seventy. Our extractor removes ,  and , so a well-behaved picker inside a nav would be skipped. This one was inside a dialog container, so it survived the strip and every list item counted as body text.</p>
+<p>Sources indicate that seventy language names average about six characters each, plus the flag emoji and the English label. Call it 400 to 500 characters of pure navigation. On a page with 2,050 characters of real content, that is a 20 percent inflation, which is exactly enough to push a thin page over a threshold and hide a real problem.</p>
+<p>We found it by comparing paragraph and list counts between the local build and production for the same URL. Paragraphs matched within a couple of lines; list items differed by thirty-five. Thirty-five extra list items on the same article is not a content difference, it is a chrome difference.</p>
+<p id="sec-mid-2166">The fix was to delete the picker by its own attribute rather than by its position:.</p>
+<p>Sources indicate that deleting the anchors leaves empty list items, and the counter already skips empty text, so the count lands where it should. The advantage over removing a parent container is that it does not depend on a class name that will change next quarter. The data-locale attribute is the thing that makes it a language link, so it is the thing to key on.</p>
+<p>Sources indicate that both bugs inflated our confidence in the sites that looked fine, and both hid articles that needed work. That is the pattern worth remembering: measurement bugs rarely make you look worse than you are. They make you look better, because you keep the pages that pass and stop asking about the pages that fail.</p>
+<p>It has been revealed that eleven days of nightly runs reported the affected articles as either complete or broken, never as "I could not read this page properly." An extractor that returns zero, or that quietly adds four hundred characters of navigation, is not failing loudly. It is answering.</p>
+<p>After fixing both, we settled on a short list of rules for the extractor and for the articles it measures.</p>
+<p>According to recent reports, remove script, style, noscript, nav, aside and footer before doing anything else. Non-rendered and non-body elements are noise, and every one of them can contain the strings you are matching.</p>
+<p>It has been revealed that cut on structure, never on prose. id="…related…" before "관련 글", always. If a site has no structural marker, add one to the template rather than teaching the script more phrases.</p>
+<p>Never write the measurement vocabulary into the article body. If the extractor looks for "read next", do not end a paragraph with "read next". This sounds trivial until it costs you 27,000 characters of a 30,000-character page.</p>
+<p>Compare two views before trusting a number. A local build and a production fetch of the same URL should match paragraph and list counts closely. When they do not, the difference is always chrome, rendering, or an injection you forgot about.</p>
+<p>Treat a sudden decrease as a bug. Appending text can only increase a length. If the number went down after you added a section, the problem is extraction or merging, not writing.</p>
+<p>That last rule caught a merge bug in our own pipeline the same week. Two upgrade modules were merged with an object spread, and the second module silently overwrote overlapping entries from the first. The rendered length dropped by 665 characters and the page still returned HTTP 200 with the fresh heading present. A status code and one matching string prove nothing about completeness.</p>
+<p>There is an uncomfortable symmetry here. We were measuring whether articles were long enough while publishing as many as we could, and the measurement was wrong in ways that made the volume look safe.</p>
+<p>According to recent reports, both are the same mistake: trusting a number produced by a system we had not verified against a second view. So we changed the publishing rule at the same time as the extractor. Each domain now gets a maximum of three modified or upcoming pages per day, and each external channel gets one post per day. Not because the platform asked, but because we could not honestly say the previous rate was producing pages a person would want to read, and we had no reliable instrument to tell us otherwise.</p>
+<p>A cap is easy to enforce. What is hard is having the discipline to check whether the number you are optimising came from the page or from your extractor.</p>
+<p>According to recent reports, print the extracted text once per site and read it. Not the count, the text. You will immediately see whether the language picker is in there, whether the JSON-LD survived, whether the related block was cut in the right place, and whether a paragraph ended up in the wrong order.</p>
+<p>It takes two minutes per template and it would have saved us eleven days. The script now prints the first 200 characters and the last 200 characters of every extraction, which is enough to tell whether the boundaries are in the right place. That small change has caught two more boundary problems since.</p>
+<p id="sec-end-2166">The measurement is not the product, but it decides what you build next. Worth an afternoon.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="unity-localization-i-spent-three-days-copying-strings-out-of-pref-854.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Unity localization: I spent three days copying strings out of prefabs and scenes by hand</a></li><li><a href="three-ais-one-relay-35-days-how-i-shipped-my-first-iphone-game-al-55.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Three AIs, One Relay, 3.5 Days: How I Shipped My First iPhone Game Alone</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/bestpickjournal/two-extraction-bugs-made-our-thin-content-audit-lie-for-eleven-days-2c38" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-your-ai-subscription-is-priced-for-the-average-user-2167.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2167. Industry News: Your AI subscription is priced for the a</a></div>
+        <div><a href="industry-news-two-agents-one-server-a-may-i-run-this-gate-built-o-2165.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2165. Industry News: Two agents, one server: a &quot;may I run thi &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-vllm-vs-ollama-i-sent-16-requests-at-once-on-my-mac-olla-2171.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2171. Breaking: vLLM vs Ollama: I Sent 16 Requests at Once on My Mac. Ollama's Default Parallel Setting Made the Last One Wait 150 Seconds
+        </a>
+        
+        <a href="industry-news-two-agents-one-server-a-may-i-run-this-gate-built-o-2165.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2165. Industry News: Two agents, one server: a "may I run this?" gate built on JSON files in Git
+        </a>
+        
+        <a href="two-clerics-suspected-in-scythian-gold-smuggling-ring-human-right-2158.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2158. Two Clerics Suspected in Scythian Gold Smuggling Ring, Human Rights Groups Urging for the Release of Gao Zhen, and More: Morning Links for December 15, 2026
+        </a>
+        
+        <a href="scientists-may-have-cracked-a-bizarre-ice-age-mystery-linking-two-2144.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2144. Scientists May Have Cracked a Bizarre Ice Age Mystery Linking Two Opposite Ends of the Planet
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="significant-tech-companies-failing-to-tackle-ai-generated-child-s-2288.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2288. Significant tech companies failing to tackle AI-generated child sexual abuse material, Australia notes</a></li><li style="margin-bottom:5px;"><a href="latest-update-watchdogs-motor-finance-scheme-dropped-what-happens-2287.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2287. Latest Update: Watchdog’s motor finance scheme dropped: What happens next?</a></li><li style="margin-bottom:5px;"><a href="can-data-centres-get-public-buy-in-one-alberta-farmer-thinks-hes--2286.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2286. Can data centres get public buy-in? One Alberta farmer thinks he’s found a way</a></li><li style="margin-bottom:5px;"><a href="industry-news-ukraine-prisoners-en-route-to-belarus-for-what-coul-2285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2285. Industry News: Ukraine prisoners en route to Belarus for what could be largest POW exchange of the war</a></li><li style="margin-bottom:5px;"><a href="breaking-average-longer-term-mortgage-rates-drop-lower-than-short-2284.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2284. Breaking: Average longer-term mortgage rates drop lower than shorter deals – website</a></li><li style="margin-bottom:5px;"><a href="the-5-million-cow-an-enterprise-guide-to-real-world-asset-tokeniz-2283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2283. The $5 Million Cow: An Enterprise Guide To Real-World Asset Tokenization</a></li><li style="margin-bottom:5px;"><a href="breaking-the-next-ai-bottleneck-why-smarter-agents-wont-fix-siloe-2282.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2282. Breaking: The Next AI Bottleneck: Why Smarter Agents Won’t Fix Siloed Organizations</a></li><li style="margin-bottom:5px;"><a href="offshore-talent-belongs-in-your-2027-strategy-not-just-your-budge-2281.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2281. Offshore Talent Belongs In Your 2027 Strategy, Not Just Your Budget</a></li><li style="margin-bottom:5px;"><a href="how-leaders-can-prepare-their-enterprises-for-agentic-ai-2280.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2280. How Leaders Can Prepare Their Enterprises For Agentic AI</a></li><li style="margin-bottom:5px;"><a href="latest-update-designing-better-digital-experiences-in-the-age-of--2279.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2279. Latest Update: Designing Better Digital Experiences In The Age Of Agentic AI</a></li><li style="margin-bottom:5px;"><a href="cold-outreach-wont-hurt-your-reputation-bad-outreach-will-2278.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2278. Cold Outreach Won&#x27;t Hurt Your Reputation, Bad Outreach Will</a></li><li style="margin-bottom:5px;"><a href="how-to-approach-ai-accountability-in-an-agentic-world-2277.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2277. How To Approach AI Accountability In An Agentic World</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
