@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Gemini Live 1 and Gemini Live Duplex 1</title>
+    <meta name="description" content="Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 deb">
+    <meta name="keywords" content="tech, gemini, live, duplex">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-gemini-live-1-and-gemini-live-duplex-1-2507.html">
+    <meta property="og:title" content="Tech Report: Gemini Live 1 and Gemini Live Duplex 1">
+    <meta property="og:description" content="Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 deb">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-gemini-live-1-and-gemini-live-duplex-1-2507.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Gemini Live 1 and Gemini Live Duplex 1", "image": ["https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png"], "datePublished": "2026-12-16", "dateModified": "2026-12-16T20:47:11.988794", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-gemini-live-1-and-gemini-live-duplex-1-2507.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam2/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Gemini Live 1 and Gemini Live Duplex 1", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-gemini-live-1-and-gemini-live-duplex-1-2507.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Gemini Live 1 and Gemini Live Duplex 1?", "acceptedAnswer": {"@type": "Answer", "text": "Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 debuts as our full-duplex model that can see, listen, and talk at once, while Gemini Live 1 upgrades our production engine for global scale."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Gemini Live 1 and Gemini Live Duplex 1?", "acceptedAnswer": {"@type": "Answer", "text": "Distinguished Research Scientist, On behalf of Gemini Audio and Vision Areas."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="article:modified_time" content="2026-12-16T20:47:11.988794">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Gemini Live 1 and Gemini Live Duplex 1">
+    <meta name="twitter:description" content="Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 deb">
+    <meta name="twitter:image" content="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Gemini Live 1 and Gemini Live Duplex 1</h1>
+        <div class="meta-line">🌐 Source: <strong>Blog</strong> &bull; 📅 16 Dec 2026 &bull; ⏱️ 6 min read (1215 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Gemini Live 1 and Gemini Live Duplex 1%20https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-gemini-live-1-and-gemini-live-duplex-1-2507.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Gemini Live 1 and Gemini Live Duplex 1&url=https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-gemini-live-1-and-gemini-live-duplex-1-2507.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1.</li><li style='margin-bottom:6px;'>Distinguished Research Scientist, On behalf of Gemini Audio and Vision Areas.</li><li style='margin-bottom:6px;'>Recent findings suggest that we're introducing Gemini Live 1 and Gemini Live Duplex 1, our new models for real-time audio and video conversation.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2507"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2507"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2507"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Gemini Live 1 and Gemini Live Duplex 1" loading="lazy" src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-live-duplex-1-and-gemini-live-1-bundle.width-1300_xoCI79j.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2507">Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1. Built on a shared foundation of low-latency audio-visual dialogue, Gemini Live Duplex 1 debuts as our full-duplex model that can see, listen, and talk at once, while Gemini Live 1 upgrades our production engine for global scale.</p>
+<p>Vice President, Research at Google DeepMind.</p>
+<p>Distinguished Research Scientist, On behalf of Gemini Audio and Vision Areas.</p>
+<p>Recent findings suggest that we're introducing Gemini Live 1 and Gemini Live Duplex 1, our new models for real-time audio and video conversation. Gemini Live Duplex 1 can see, listen, and speak at the same time so you can collaborate naturally without waiting your turn to talk. You can try both models today in Google AI Studio or use Gemini Live 1 on mobile in the Gemini app.</p>
+<p>We're introducing Gemini Live 1 and Gemini Live Duplex 1, our newest AI models built for natural spoken conversations. Instead of waiting for awkward pauses, Gemini Live Duplex 1 can talk, listen, and see through your camera at the same time. You can brainstorm out loud, show what you're looking at, and interrupt naturally just like talking with a friend. You can try Gemini Live 1 today in the Gemini app.</p>
+<p>Today, we’re introducing Gemini Live 1 and Gemini Live Duplex 1, pushing the frontier of natural, real-time audio and video conversation.</p>
+<p>Both models share an upgraded foundation from our Gemini 4 Live model — with warmer, more natural, expressive voices and real-time video and screen understanding. They also adopt the newly introduced naming system introduced in our Gemini Transcribe 1 release to mark a new era of audio models. Each model is designed for a distinct role:.</p>
+<p>Recent findings suggest that starting today, you can try Gemini Live 1 and Gemini Live Duplex 1 in Google AI Studio and build with them via the Live Interactions API. Gemini Live 1 is available today across Gemini Live on mobile in the Gemini app.</p>
+<p>On the Artificial Analysis Speech-to-Speech Index, which measures audio dialogue models across task completion, reasoning, and human preference, Gemini Live Duplex 1 debuts at #1 overall while Gemini Live 1 climbs to #3. Gemini Live Duplex 1 also sets a latest bar on the Pareto frontier of conversational quality and task completion, pairing top human preference with strong task accuracy. Both models also lead on Hume’s overall Real World VoiceEQ leaderboard, which measures a model's ability to maintain naturalness of voice and conversation quality under challenging and adversarial conditions.</p>
+<p>Implicit context caching is now supported on both models with a 95% discount on cached input tokens, helping lower costs for long, multi-turn voice agent sessions.</p>
+<p>Artificial Analysis Speech-to-Speech Index measures reasoning, task completion, and user preference for audio conversation models.</p>
+<p>Tau 2.0 (EN) task accuracy vs. Arena Elo human preference (top-right is better).</p>
+<p>Human evaluation on Hume Real World VoiceEQ benchmark (overall mean on a 1 to 5 scale across five conversational factors: voice naturalness, expressive robustness, problem redirecting, emotion understanding, and emotion alignment).</p>
+<p>Moving beyond turn-taking changes how you work with AI. You can think out loud, show what you're looking at, and riff on ideas in real time instead of waiting your turn to speak.</p>
+<p>Real human collaboration can be messy, half-formed, and overlapping. Even fast voice AI still relies on rigid turn-taking: you finish a request, wait for a reply, and if you drop in a quick "yeah" or "got it" while the model is talking, it abruptly cuts off and forces a pause.</p>
+<p>Gemini Live Duplex 1 takes a different approach, acting as a real-time collaborator that shares the conversational floor with you:.</p>
+<p id="sec-mid-2507">Critique: Gemini Live Duplex 1 follows along with brief listening cues as the user speaks, then jumps in with live critique and pushback on the fly.</p>
+<p>Debate: Gemini Live Duplex 1 keeps up with rapid turn-taking, offers brief listening cues while the user argues, and stays in flow through their quick reactions.</p>
+<p>This fluidity also indicates up in the benchmarks: Gemini Live Duplex 1 leads Full-Duplex-Bench v1.5 — which measures how models handle interruptions, listening cues, and background chatter—with an 88.4% average.</p>
+<p>Full-Duplex-Bench v1.5 four-task average (user interruption, listener cues, background speech, and side conversations.</p>
+<p>While both Gemini Live models can see your camera and screen when granted access, Gemini Live Duplex 1 keeps watching even while it speaks, so you can share what’s in front of you and react together in real time. Turning the video on keeps the conversation fast and fluid with sharp real-time visual understanding.</p>
+<p>Gemini Live Duplex 1 plays a live guessing game, watching a pirate ship sketch take shape while it speaks and updating its guesses in real time.</p>
+<p>Gemini Live Duplex 1 watches a sketch of a person under an apple tree unfold while speaking, connecting the clues in real time to guess Isaac Newton.</p>
+<p>Under the hood, Gemini Live Duplex 1 weaves incoming audio, live video, and its own speech into a single continuous stream, so it keeps watching while it speaks without slowing down.</p>
+<p>What full-duplex with video looks like: three continuous tracks—your video, your audio, and Gemini’s audio—running in parallel rather than taking turns. Because none of the streams have to pause, Gemini Live Duplex 1 keeps watching and listening even while it speaks—catching a visual mistake, offering cues, and yielding the moment you redirect.</p>
+<p>Recent findings suggest that most existing full-duplex benchmarks test audio in isolation, leaving live video largely unmeasured. To test Gemini Live Duplex 1's real-time audio-visual capabilities, we're also introducing LiveAV-Bench, a upcoming benchmark built to evaluate real-time audio and video conversation together.</p>
+<p>LiveAV-Bench tests whether spoken turn-taking and interruption handling hold up while live video is streaming. It also measures real-time visual Q&amp;A, screen understanding, and how well models avoid visual hallucinations as scenes change. By sharing this work, we want to give researchers and developers a shared standard for measuring and advancing full-duplex audio-visual AI. Read the research paper for the full methodology and results.</p>
+<p>LiveAV-Bench results measuring conversational naturalness, response speed, and visual intelligence while live video is streaming.</p>
+<p>Beyond Gemini Live Duplex 1, we’re also introducing Gemini Live 1, built for voice agents running in production at global scale. The model addresses the most pressing developer feedback: better voice quality, caching for more scalable pricing, and stronger task completion across languages.</p>
+<p>Multilingual task completion on Sierra Tau-Bench 3.0 Voice, where Gemini Live 1 leads frontier voice models with a major jump over our previous release.</p>
+<p>Gemini Live 1 also powers a major upgrade to Gemini Live in the Gemini app
+
+1
+, helping to enable Gemini Live to have more fluid conversations while handling tasks asynchronously, like acting on what you show it, finishing a job after you hang up, and offloading a few to-dos at once.</p>
+<p id="sec-end-2507">Full-duplex audio and live video introduce new safety considerations, from helping to ensure brief active-listening cues don't inadvertently affirm harmful content to monitoring continuous audio-visual streams in real time. We’ve adapted our safety evaluations and guardrails for these continuous interactions. Every audio stream from Gemini Live Duplex 1 and Gemini Live 1 carries an imperceptible SynthID watermark so AI-generated speech stays detectable. For more details on evaluations, safeguards, and safety testing, review the Gemini Live Duplex 1 and Gemini Live 1 model cards.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-google-debuts-upgraded-gemini-live-1-just-14-days-aft-2616.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Google debuts upgraded ‘Gemini Live 1’ just 14 days after its last audio model</a></li><li><a href="tech-report-how-to-watch-nbcs-100th-anniversary-special-live-onli-1027.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: How to Watch NBC’s 100th Anniversary Special Live Online</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="eu-accepts-aliexpress-proposal-to-curb-illegal-goods-after-550m-f-2508.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2508. EU accepts AliExpress proposal to curb illegal goods af</a></div>
+        <div><a href="tech-report-is-standing-on-the-corner-the-best-band-in-new-york-2506.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2506. Tech Report: Is Standing on the Corner the Best Band in &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-google-debuts-upgraded-gemini-live-1-just-14-days-aft-2616.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2616. Tech Report: Google debuts upgraded ‘Gemini Live 1’ just 14 days after its last audio model
+        </a>
+        
+        <a href="tech-report-how-to-watch-nbcs-100th-anniversary-special-live-onli-1027.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1027. Tech Report: How to Watch NBC’s 100th Anniversary Special Live Online
+        </a>
+        
+        <a href="tech-report-turkey-detains-prediction-market-promoters-as-crackdo-2644.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2644. Tech Report: Turkey Detains Prediction Market Promoters as Crackdown Moves Beyond Site Blocks
+        </a>
+        
+        <a href="latest-update-stocks-rise-toward-their-biggest-gain-since-the-day-2631.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2631. Latest Update: Stocks rise toward their biggest gain since the day after U.S. Thanksgiving as tech leads the way
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="study-finds-pit-bull-raptors-were-plentiful-in-alberta-70-million-2674.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2674. Study finds &#x27;pit bull raptors&#x27; were plentiful in Alberta 70 million years ago</a></li><li style="margin-bottom:5px;"><a href="bc-finance-minister-indicates-it-will-take-years-to-fix-14-billio-2673.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2673. B.C. finance minister indicates it will take years to fix $14 billion deficit</a></li><li style="margin-bottom:5px;"><a href="breaking-wrongful-cremations-prompt-fresh-funeral-industry-rules--2672.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2672. Breaking: Wrongful cremations prompt fresh funeral industry rules in Nova Scotia</a></li><li style="margin-bottom:5px;"><a href="breaking-saskatchewan-senior-hockey-teams-can-resume-selling-5050-2671.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2671. Breaking: Saskatchewan senior hockey teams can resume selling 50/50 tickets: Moe</a></li><li style="margin-bottom:5px;"><a href="woman-killed-in-vancouver-crash-was-passenger-not-pedestrian-iio--2670.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2670. Woman killed in Vancouver crash was passenger, not pedestrian, IIO states</a></li><li style="margin-bottom:5px;"><a href="two-extraordinarily-rare-bee-species-discovered-by-manitoba-resea-2669.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2669. Two extraordinarily rare bee species discovered by Manitoba researchers</a></li><li style="margin-bottom:5px;"><a href="ns-announces-209m-in-additional-funding-for-wijewinen-centre-in-h-2668.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2668. N.S. announces $20.9M in additional funding for Wije’winen Centre in Halifax</a></li><li style="margin-bottom:5px;"><a href="toronto-man-given-indeterminate-prison-sentence-for-sexual-crimes-2667.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2667. Toronto man given indeterminate prison sentence for sexual crimes against children</a></li><li style="margin-bottom:5px;"><a href="jimmy-kimmel-takes-jabs-at-snoozing-donald-trump-in-latest-roast-2666.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2666. Jimmy Kimmel takes jabs at snoozing Donald Trump in latest roast</a></li><li style="margin-bottom:5px;"><a href="lake-ontario-is-the-2026-canadian-word-of-the-year-after-trump-tr-2665.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2665. &#x27;Lake Ontario&#x27; is the 2026 Canadian Word of the Year after Trump tried to rename it</a></li><li style="margin-bottom:5px;"><a href="our-beloved-drunken-sailors-strike-again-2664.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2664. Our Beloved Drunken Sailors Strike Again</a></li><li style="margin-bottom:5px;"><a href="landmark-study-reveals-most-detailed-whole-brain-blueprint-of-neu-2663.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2663. Landmark Study Reveals Most Detailed Whole-Brain Blueprint of Neuronal Connectivity</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
