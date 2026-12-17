@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electron and With a Built-in Radio</title>
+    <meta name="description" content="In a recent development, I've been meaning to share my project for a while—for now, as a concise overview without diving too deep into the source code. Lat">
+    <meta name="keywords" content="kestrel, voice, building, lightweight, gaming, chat">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-kestrel-voice-building-a-lightweight-gaming-voice-chat-w-2894.html">
+    <meta property="og:title" content="Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electron and With a Built-in Radio">
+    <meta property="og:description" content="In a recent development, I've been meaning to share my project for a while—for now, as a concise overview without diving too deep into the source code. Lat">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqtljzd8iy79lg53w7983.jpeg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-kestrel-voice-building-a-lightweight-gaming-voice-chat-w-2894.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electron and With a Built-in Radio", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqtljzd8iy79lg53w7983.jpeg"], "datePublished": "2026-12-17T12:24:29", "dateModified": "2026-12-17T12:27:42.915025", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-kestrel-voice-building-a-lightweight-gaming-voice-chat-w-2894.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "Hardware & Chips", "item": "https://railfansday.github.io/artikelsemua1jam2/category-hardware-chips.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electron and With a Built-in Radio", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-kestrel-voice-building-a-lightweight-gaming-voice-chat-w-2894.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electr?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, I've been meaning to share my project for a while—for now, as a concise overview without diving too deep into the source code. Later, once I have more free time and more real-world mileage from live voice sessions, I'll write up the technical details. For now, this should be"}}, {"@type": "Question", "name": "What are the key details about Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electr?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that let's get one thing straight: I'm not claiming to have built a \"Discord killer,\" nor did I invent \"unbreakable\" cryptography from scratch. The goal was simple and practical—to build a lightweight, native voice tool for my friend group that doesn't eat 400 MB of RAM, does"}}]}</script>
+    <meta property="article:section" content="Hardware &amp; Chips">
+    <meta property="article:published_time" content="2026-12-17T12:24:29">
+    <meta property="article:modified_time" content="2026-12-17T12:27:42.915025">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electron and With a Built-in Radio">
+    <meta name="twitter:description" content="In a recent development, I've been meaning to share my project for a while—for now, as a concise overview without diving too deep into the source code. Lat">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqtljzd8iy79lg53w7983.jpeg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-hardware-chips.html" class="cat-badge">Hardware & Chips</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electron and With a Built-in Radio</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 9 min read (1715 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electron and With a Built-in Radio%20https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-kestrel-voice-building-a-lightweight-gaming-voice-chat-w-2894.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electron and With a Built-in Radio&url=https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-kestrel-voice-building-a-lightweight-gaming-voice-chat-w-2894.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, I've been meaning to share my project for a while—for now, as a concise overview without diving too deep into the source code.</li><li style='margin-bottom:6px;'>Recent findings suggest that let's get one thing straight: I'm not claiming to have built a "Discord killer," nor did I invent "unbreakable" cryptography from scratch.</li><li style='margin-bottom:6px;'>According to recent reports, I named the project Kestrel Voice—after the kestrel, a small and fast falcon.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2894"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2894"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2894"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Kestrel Voice: Building a Lightweight Gaming Voice Chat Without Electron and With a Built-in Radio" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqtljzd8iy79lg53w7983.jpeg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2894">In a recent development, I've been meaning to share my project for a while—for now, as a concise overview without diving too deep into the source code. Later, once I have more free time and more real-world mileage from live voice sessions, I'll write up the technical details. For now, this should be enough to explain what it is and why I decided to build my own voice chat in the first place.</p>
+<p>Recent findings suggest that let's get one thing straight: I'm not claiming to have built a "Discord killer," nor did I invent "unbreakable" cryptography from scratch. The goal was simple and practical—to build a lightweight, native voice tool for my friend group that doesn't eat 400 MB of RAM, doesn't tank FPS, survives terrible internet connections, and delivers a tactical radio sound out of the box without virtual audio cables or third-party plugins.</p>
+<p>According to recent reports, I named the project Kestrel Voice—after the kestrel, a small and fast falcon. Under the hood, it runs on a custom transport protocol called KVP (Kestrel Voice Protocol).</p>
+<p>Sources indicate that from day one, I set a strict rule: no Electron, no embedded browser engines, and no bloated general-purpose media stacks. To keep the client tiny and instant to launch, I split the architecture into three independent layers.</p>
+<p>It has been revealed that the server is written in Go. It operates as a zero-decrypt relay on the hot path: the server neither decodes nor transcodes audio, simply forwarding encrypted packets between room participants. I managed to get the hot relay path down to 0 allocations per packet, so the garbage collector barely gets involved.</p>
+<p>It has been revealed that the client core is written in C++20. All networking, cryptography, audio device handling, and digital signal processing (DSP) live in a standalone library completely decoupled from the UI. The interface itself is built with Qt6 Widgets—a clean native dark-mode window (including the Windows title bar so it doesn't stick out), low-overhead system tray minimization, and a compact in-game overlay.</p>
+<p>Industry observers note that the first obvious question: why write a custom protocol when WebRTC and Mumble already exist? It all comes down to the cost of universality. WebRTC is powerful, but it was designed for browsers, video calls, and complex P2P NAT traversal. Pull it into a native client and you immediately inherit tens of megabytes of dependencies (ICE, STUN/TURN, SDP, DTLS, SRTP) plus a separate signaling layer.</p>
+<p>Classic Mumble and TeamSpeak sit at the other extreme—a historical TCP+UDP setup with TLS certificates and server-side decryption of every audio stream. With KVP, I didn't reinvent cryptography; instead, I assembled a specialized transport tailored strictly for gaming voice using proven ideas from modern UDP protocols: a 1-RTT handshake and fast roaming inspired by WireGuard, single-socket stream separation inspired by QUIC, and lightweight reliable command delivery familiar from game networking libraries.</p>
+<p>It has been revealed that everything—authentication, voice transmission, and room management—runs over a single UDP port, with no WebSockets, TURN servers, or port-forwarding headaches. Sessions establish in a single round-trip, with built-in protection against UDP amplification and IP spoofing.</p>
+<p>In a recent development, two independent channels run over this socket. Voice packets fly without retransmissions (in a firefight, audio delayed by half a second only gets in the way), completely eliminating Head-of-Line blocking. Meanwhile, control commands like room lists, permissions, kicks, and key rotations travel over a lightweight built-in reliable delivery layer.</p>
+<p>On the server side, zero-decrypt relaying means the server validates the session and broadcasts packets to the room without touching the audio payload, rotating the room key whenever someone switches channels or gets kicked. To be completely transparent: in the current version, room keys are generated and distributed by the server itself. This makes it a fast zero-decrypt relay (no plaintext audio in server RAM and zero CPU spent encrypting/decrypting each audio packet), rather than strict E2EE hardened against a compromised server owner.</p>
+<p>I also paid special attention to poor network conditions. When a connection starts degrading, the client dynamically adjusts adaptive redundancy on the fly, keeping speech intelligible even at 15% packet loss and 60 ms jitter. If a player's NAT port or network changes, the session recovers in about 20 ms without dropping them from the room. Additionally, the protocol includes optional header obfuscation to counter ISP/carrier VoIP throttling—it's configured per server bookmark and must be enabled on both ends.</p>
+<p>According to recent reports, you shouldn't expect magic or assume a custom protocol beats established tools at everything. Every specialized tool has its ceiling. Here is how Kestrel Voice (KVP) stacks up against WebRTC clients (like Discord) and the classics (Mumble / TeamSpeak):.</p>
+<p>The biggest win here is hardware density: because the server doesn't decrypt audio or run a heavy WebRTC stack, a single cheap VPS easily handles dozens of active rooms. There is no plaintext audio in server memory, and kicking a user rotates the room key instantly.</p>
+<p>Recent findings suggest that deployment is also frictionless—no domains or TLS certificates required, since the server's cryptographic identity is embedded directly in the kvp:// invite link. On top of that, full control over the audio and networking stack allowed me to bake noise suppression, radio effects, and fast roaming directly into the core without external plugins.</p>
+<p id="sec-mid-2894">That remarked, there are areas where KVP honestly loses. First, there is no web client: browsers don't allow raw UDP sockets, so you can't just send a friend a link to join from Chrome in two seconds—they need the native client. There's also no screen sharing, webcams, forums, or text chat (at least for now). If you need an all-in-one hub for a thousand people, stick with Discord.</p>
+<p>There are architectural trade-offs, too. Because the server manages key rotation, a modified server could theoretically log the keys it concerns—for a self-hosted Docker container or a trusted clan server, that's a fair trade for simplicity and 1-RTT speed, but it's not mathematical protection against a malicious admin on the level of MLS/DAVE.</p>
+<p>For the same reason (the server doesn't decrypt audio), it can't mix 50 speakers into a single stream: each client decodes every speaker individually. For squads and clan rooms of 5–20 people this works great, but in a 100-person raid with everyone talking at once, client incoming bandwidth would scale linearly, and you can't attach a server-side recording bot without it joining as a regular participant.</p>
+<p>It has been revealed that finally, if a strict corporate firewall blocks all UDP and only allows TCP 443, WebRTC can fall back to TURN/TCP while pure UDP won't get through. And of course, maturity: WebRTC and Mumble have been battle-tested and audited for years, whereas KVP still needs to rack up mileage.</p>
+<p>Built directly into the audio pipeline are neural network noise suppression, automatic gain control (AGC), and three radio presets—VHF, CB, and Intercom—complete with a configurable Roger Beep. To avoid bugging friends just to test your mic, I added a local loopback: you can toggle it in settings and immediately hear how you sound through the radio filter without even connecting to a server.</p>
+<p>There are no accounts, emails, or passwords. Your profile is tied to a local cryptographic passport, and migrating to another PC is done via a Recovery Key. Joining a server works through kvp:// links—on first launch with an empty database, the server automatically generates the initial admin invite link. Inside, there are four roles (Admin, Moderator, Member, Guest), persistent server-saved rooms, and temporary single-session channels.</p>
+<p>For gaming convenience, it supports global Push-to-Talk (including side mouse buttons), Voice Activity Detection (VAD) with a live threshold meter, and a fully portable Windows build—just unzip and run.</p>
+<p>Everything looked great in automated tests, but the moment we ran it on different real-world PCs, interesting edge cases popped up immediately.</p>
+<p>Windows Audio and COM. At home, audio worked on the first try, yet on a colleague's PC the client connected to the server fine, saw zero audio devices, and crashed during initialization. The culprit was a Windows classic: the Qt6 GUI thread runs in COM STA, and certain WASAPI drivers simply refuse to initialize under it. I had to move all audio context management into a dedicated thread initialized with COINIT_MULTITHREADED, add an automatic fallback chain (WASAPI → DirectSound → WinMM), and decouple the microphone from headphones—so if someone's mic disconnects or gets blocked by Windows privacy settings, they won't go deaf and can still hear their team.</p>
+<p>It has been revealed that packaging Qt6. Running the standard Qt deployment tool blindly drags along software OpenGL, shader compilers, and translations for dozens of languages, bloating the folder to 60–100 MB—making a bare UI weigh as much as a small game. After stripping out unused dependencies, the entire portable Windows client shrank to 14.5 MB (29.9 MB unpacked).</p>
+<p>Industry observers note that chaos testing before live calls. To avoid chasing flaky network bugs in the middle of a match, I built headless console bots on top of the C++ core and ran them through a UDP proxy simulating 15% packet loss, 60 ms jitter, port changes, and room switching under AddressSanitizer and Go's -race detector. That immediately surfaced a couple of nasty race conditions during key rotation that would have stayed hidden for months in casual two-person tests.</p>
+<p>Here are the numbers from release v1.2.0 (portable Windows x64 client + Docker server container during an hour of continuous two-player gaming):.</p>
+<p>Both client and server are open source—you can build from source or grab prebuilt Windows x64 binaries and Docker images from the GitHub releases: github.com/BTemplar/kestrel-voice.</p>
+<p>A quick note on Windows SmartScreen: the executable doesn't have an expensive commercial code-signing certificate yet (hard to justify for an independent open-source project), so Windows may show a standard warning on first launch. SHA256 checksums are included in the release, and you can always compile the binary from source in a couple of minutes.</p>
+<p id="sec-end-2894">In a recent development, the core foundation is now in place—our first live voice sessions across different PCs went smoothly, even if it took a few iterations to get there. Next up on the roadmap: polishing rough edges from live testing, improving the overlay, and shipping a native Linux client. Once those are wrapped up, I'll follow up with a deeper technical dive if there's interest.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="seven-in-10-underpaid-homeowners-accept-the-decision-without-push-2948.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Seven in 10 underpaid homeowners accept the decision without pushing back, survey finds</a></li><li><a href="obfuscate-a-wolverine-app-without-losing-its-handlers-2907.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Obfuscate a Wolverine app without losing its handlers</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/blacktemplar/kestrel-voice-building-a-lightweight-gaming-voice-chat-without-electron-and-with-a-built-in-radio-l2h" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="why-i-store-failed-fixes-not-just-answers-in-hindsight-2895.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2895. Why I Store Failed Fixes, Not Just Answers, in Hindsigh</a></div>
+        <div><a href="how-my-design-engineer-portfolio-works-threejs-web-workers-and-pl-2893.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2893. How my design engineer portfolio works: Three.js, web w &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="seven-in-10-underpaid-homeowners-accept-the-decision-without-push-2948.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2948. Seven in 10 underpaid homeowners accept the decision without pushing back, survey finds
+        </a>
+        
+        <a href="obfuscate-a-wolverine-app-without-losing-its-handlers-2907.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2907. Obfuscate a Wolverine app without losing its handlers
+        </a>
+        
+        <a href="latest-update-save-450-on-a-1440p-gaming-pc-from-ibuypower-with-a-2906.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2906. Latest Update: Save $450 on a 1440p gaming PC from iBuyPower with an RTX 5060 Ti 16GB and 7800X3D, starting from $1,849.99
+        </a>
+        
+        <a href="tech-report-building-a-100-browser-local-irs-form-1099-da-csv-rec-2903.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2903. Tech Report: Building a 100% Browser-Local IRS Form 1099-DA CSV Reconciler (FIFO vs. HIFO, Zero Uploads)
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="british-ai-entrepreneur-ditches-move-to-monaco-due-to-labour-tax--3006.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3006. British AI entrepreneur ditches move to Monaco due to Labour tax break</a></li><li style="margin-bottom:5px;"><a href="small-uk-businesses-explain-how-government-made-2026-tougher-than-3005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3005. Small UK businesses explain how government made 2026 ‘tougher than ever’</a></li><li style="margin-bottom:5px;"><a href="westjet-to-cut-flights-in-early-2027-citing-fuel-costs-and-govern-3004.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3004. WestJet to cut flights in early 2027, citing fuel costs and government loans to rivals</a></li><li style="margin-bottom:5px;"><a href="tech-report-managing-work-with-a-chronic-illness-demands-more-tha-3003.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3003. Tech Report: Managing work with a chronic illness demands more than a sick day</a></li><li style="margin-bottom:5px;"><a href="industry-news-u-of-t-researchers-uncover-tool-from-spyware-maker--3002.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3002. Industry News: U of T researchers uncover tool from spyware maker that uses WeChat friend requests to infect devices</a></li><li style="margin-bottom:5px;"><a href="latest-update-bank-of-england-defies-market-expectations-on-inter-3001.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3001. Latest Update: Bank of England defies market expectations on interest rates vote</a></li><li style="margin-bottom:5px;"><a href="three-questions-every-c-suite-leader-should-ask-before-accepting--3000.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3000. Three Questions Every C-Suite Leader Should Ask Before Accepting A Role</a></li><li style="margin-bottom:5px;"><a href="financing-for-epc-contractors-what-lenders-typically-look-for-2999.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2999. Financing For EPC Contractors: What Lenders Typically Look For</a></li><li style="margin-bottom:5px;"><a href="why-preparing-heirs-takes-more-than-an-estate-blueprint-2998.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2998. Why Preparing Heirs Takes More Than An Estate Blueprint</a></li><li style="margin-bottom:5px;"><a href="the-social-impact-of-innovation-is-a-communications-responsibilit-2997.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2997. The Social Impact Of Innovation Is A Communications Responsibility</a></li><li style="margin-bottom:5px;"><a href="ai-and-the-safe-practice-of-medicine-2996.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2996. AI And The Safe Practice Of Medicine</a></li><li style="margin-bottom:5px;"><a href="agentic-optimization-marketing-for-the-future-of-the-internet-2995.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2995. Agentic Optimization: Marketing For The Future Of The Internet</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

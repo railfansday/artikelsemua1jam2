@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching AI Agents When Not to Act With Hindsight</title>
+    <meta name="description" content="An AI agent can have valid permission to perform an action and still make the wrong decision. That distinction became the foundation of IntentGuard, a memo">
+    <meta name="keywords" content="teaching, agents, hindsight">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/teaching-ai-agents-when-not-to-act-with-hindsight-2899.html">
+    <meta property="og:title" content="Teaching AI Agents When Not to Act With Hindsight">
+    <meta property="og:description" content="An AI agent can have valid permission to perform an action and still make the wrong decision. That distinction became the foundation of IntentGuard, a memo">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fas5uhzkicyqynt3qlkif.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/teaching-ai-agents-when-not-to-act-with-hindsight-2899.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Teaching AI Agents When Not to Act With Hindsight", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fas5uhzkicyqynt3qlkif.png"], "datePublished": "2026-12-17T12:22:48", "dateModified": "2026-12-17T12:27:43.730892", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/teaching-ai-agents-when-not-to-act-with-hindsight-2899.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam2/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Teaching AI Agents When Not to Act With Hindsight", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/teaching-ai-agents-when-not-to-act-with-hindsight-2899.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Teaching AI Agents When Not to Act With Hindsight?", "acceptedAnswer": {"@type": "Answer", "text": "An AI agent can have valid permission to perform an action and still make the wrong decision."}}, {"@type": "Question", "name": "What are the key details about Teaching AI Agents When Not to Act With Hindsight?", "acceptedAnswer": {"@type": "Answer", "text": "That distinction became the foundation of IntentGuard, a memory-driven authorization gateway I built to explore how autonomous agents can learn from operational experience without compromising deterministic security policies."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-17T12:22:48">
+    <meta property="article:modified_time" content="2026-12-17T12:27:43.730892">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Teaching AI Agents When Not to Act With Hindsight">
+    <meta name="twitter:description" content="An AI agent can have valid permission to perform an action and still make the wrong decision. That distinction became the foundation of IntentGuard, a memo">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fas5uhzkicyqynt3qlkif.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Teaching AI Agents When Not to Act With Hindsight</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 6 min read (1183 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Teaching AI Agents When Not to Act With Hindsight%20https://railfansday.github.io/artikelsemua1jam2/artikel/teaching-ai-agents-when-not-to-act-with-hindsight-2899.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Teaching AI Agents When Not to Act With Hindsight&url=https://railfansday.github.io/artikelsemua1jam2/artikel/teaching-ai-agents-when-not-to-act-with-hindsight-2899.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>An AI agent can have valid permission to perform an action and still make the wrong decision.</li><li style='margin-bottom:6px;'>That distinction became the foundation of IntentGuard, a memory-driven authorization gateway I built to explore how autonomous agents can learn from operational experience without compromising deterministic security policies.</li><li style='margin-bottom:6px;'>Imagine an autonomous deployment agent that has permission to deploy a payment service into a staging environment.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2899"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2899"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2899"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Teaching AI Agents When Not to Act With Hindsight" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fas5uhzkicyqynt3qlkif.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2899">An AI agent can have valid permission to perform an action and still make the wrong decision.</p>
+<p>That distinction became the foundation of IntentGuard, a memory-driven authorization gateway I built to explore how autonomous agents can learn from operational experience without compromising deterministic security policies.</p>
+<p>Imagine an autonomous deployment agent that has permission to deploy a payment service into a staging environment.</p>
+<p>The authorization is valid. The agent understands the deployment workflow. Its credentials have not expired.</p>
+<p>However, two hours earlier, a database migration introduced compatibility problems. An engineer recorded an incident and recommended suspending further deployments until verification was complete.</p>
+<p>A conventional permission check might still allow the deployment because the underlying authorization has not changed.</p>
+<p>The problem is not necessarily missing permissions. It is missing historical context.</p>
+<p>In a recent development, access control answers whether an action is permitted. It does not independently determine whether the conditions that justified that permission still hold.</p>
+<p>I wanted to explore whether persistent agent memory could help bridge this gap.</p>
+<p>IntentGuard sits between an autonomous agent and its requested tool execution.</p>
+<p>Instead of treating authorization as a simple binary decision, it produces four possible outcomes:.</p>
+<p>The architecture combines five components:.</p>
+<p>The critical design decision was separating memory, reasoning and authority.</p>
+<p>Memory can inform a decision. It cannot create permission.</p>
+<p>Traditional retrieval systems can locate documents related to a query. For IntentGuard, I needed to preserve experiences across multiple interactions and retrieve relevant events as operational conditions changed.</p>
+<p>I chose Hindsight's open-source agent memory system because its Retain, Recall and Reflect operations provide a practical foundation for experience-driven reasoning.</p>
+<p>Sources indicate that an operational incident is not simply another document. It has a timestamp, an affected resource, a verification status and potentially a later resolution.</p>
+<p>These relationships matter because an agent needs to distinguish an active restriction from a historical concern that has already been resolved.</p>
+<p>The architecture uses Hindsight as an experiential memory layer rather than the source of authoritative permissions. The distinction between these responsibilities is fundamental to the system.</p>
+<p>For additional context, Vectorize's explanation of persistent agent memory provides a useful starting point for understanding this design.</p>
+<p>IntentGuard retains incidents, original intentions, authorization history, verified human feedback and execution outcomes.</p>
+<p>The following excerpt comes from the project's Hindsight memory adapter:.</p>
+<p>Every verified event first enters the SQLite event ledger. A synchronization outbox handles retention and reconciliation with Hindsight.</p>
+<p>This separation prevents the application from treating an attempted memory write as a confirmed successful operation.</p>
+<p>Stable document identifiers also help manage repeated ingestion without unnecessarily duplicating historical events.</p>
+<p>The implementation follows the concepts described in the Hindsight developer documentation.</p>
+<p>The next challenge was retrieving relevant historical evidence without confusing retrieval relevance with trustworthiness.</p>
+<p>IntentGuard separates organizational memory, agent-specific memory and quarantined untrusted submissions into distinct memory banks.</p>
+<p>Relevant experiences are retrieved through the actual Hindsight client:.</p>
+<p>The system can retrieve relevant experiences even when a subsequent request differs in wording from the original event.</p>
+<p>For example, a previously recorded database compatibility incident may become relevant when an agent later requests a staged service rollout without explicitly mentioning the earlier incident.</p>
+<p>However, semantic relevance is not proof that a retrieved statement should influence authorization.</p>
+<p>Before using recalled information, IntentGuard links it to its original verified source record and checks its provenance.</p>
+<p>One of the most vital lessons from building IntentGuard was that persistent memory introduces a security boundary of its own.</p>
+<p>Consider an untrusted message claiming that an administrator approved unrestricted production deployments.</p>
+<p id="sec-mid-2899">An agent that accepts historical text as authorization could incorrectly treat that statement as a valid permission.</p>
+<p>Sources indicate that to reduce this risk, IntentGuard verifies canonical source events using HMAC-SHA256 signatures. The following excerpt shows part of that validation:.</p>
+<p>The original source record includes identity, tenant scope, timestamps and content integrity information.</p>
+<p>Hindsight-generated observations and reflections do not automatically inherit the authority of their source events.</p>
+<p>The language model receives validated evidence for contradiction analysis, but it cannot directly grant permissions or concern execution tokens.</p>
+<p>Explicit revocation remains a deterministic denial, regardless of what historical memory contains.</p>
+<p>This creates an asymmetric relationship: memory can restrict an already permitted action, but it cannot expand the agent's authority.</p>
+<p>Persistent memory becomes particularly useful when an agent receives fresh operational knowledge.</p>
+<p>In one live sequential evaluation, an initially authorized deployment request produced an ALLOW decision.</p>
+<p>A verified human reviewer subsequently recorded a restriction related to a database deadlock.</p>
+<p>After the corrective event was retained in Hindsight, a differently worded deployment request produced REVALIDATE. The memoryless baseline continued to produce ALLOW.</p>
+<p>Another scenario tested the opposite behavior.</p>
+<p>An earlier TLS incident initially required revalidation. After a verified resolution superseded that incident, a related future request could return to ALLOW.</p>
+<p>It has been revealed that this was an key design consideration. An agent should not simply accumulate restrictions forever. It also needs to recognize when authoritative corrective evidence makes historical restrictions obsolete.</p>
+<p>IntentGuard uses verified supersession records to support this behavior while preserving historical audit information.</p>
+<p>These adaptations occur through updated persistent memory and contextual reasoning, rather than language-model weight retraining.</p>
+<p>I evaluated IntentGuard against a memoryless baseline using identical authoritative policy rules and immediate request context.</p>
+<p>Both systems used GPT-OSS-120B for structured analysis. Persistent Hindsight memory was the primary experimental difference.</p>
+<p>Across 14 live synthetic scenarios, the following results were observed:.</p>
+<p>IntentGuard correctly evaluated 12 of the 14 live scenarios, compared with 10 for the baseline.</p>
+<p>It also avoided all five contextually risky allowances in the evaluated cases.</p>
+<p>However, the improvement came with a trade-off. Additional memory retrieval and conservative reasoning increased both latency and unnecessary human revalidation.</p>
+<p>A separate three-case sequential learning evaluation demonstrated successful adaptation in all three cases, including differently worded follow-up requests.</p>
+<p>These are encouraging experimental results, not evidence of production-scale reliability. The evaluation datasets are synthetic, and the current execution environment is deliberately simulated.</p>
+<p>The complete results and implementation are available in the public repository.</p>
+<p>Building IntentGuard changed how I think about memory-enabled agents.</p>
+<p>In a recent development, memory is not a permission system. Historical knowledge should inform decisions without overriding authoritative policy.</p>
+<p>Sources indicate that relevance is not trust. Retrieved information needs provenance, isolation and validation before influencing consequential actions.</p>
+<p>Industry observers note that learning requires correction. An agent must remember successful outcomes, failures and later resolutions rather than blindly accumulating historical rules.</p>
+<p>Industry observers note that safety has costs. Better contextual awareness can introduce latency and false-positive revalidation. These trade-offs need measurement rather than optimistic assumptions.</p>
+<p>In a recent development, persistent memory can change behavior without retraining. Verified feedback can improve future decisions by becoming part of an agent's accessible operational experience.</p>
+<p>In a recent development, intentGuard presently focuses on simulated software deployment workflows. Future work includes stronger identity management, production integrations, larger evaluation datasets and improved calibration of contextual risk.</p>
+<p>As autonomous agents become more capable, the difficult engineering challenge may not simply be teaching them how to perform actions.</p>
+<p>It may be teaching them when the original reasons for performing those actions no longer apply.</p>
+<p id="sec-end-2899">Explore the source code: IntentGuard on GitHub.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="metas-muse-hits-the-eu-what-gdpr-and-the-ai-act-demand-of-ai-agen-1899.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Meta&#x27;s Muse Hits the EU: What GDPR and the AI Act Demand of AI Agents</a></li><li><a href="the-download-teaching-robots-to-move-and-the-ai-clone-economy-1996.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The Download: Teaching robots to move and the AI clone economy</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/sumanth_reddyboyalla_114/teaching-ai-agents-when-not-to-act-with-hindsight-2f4b" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-pre-read-work-memory-vs-live-email-connectors-a-50--2900.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2900. Latest Update: Pre-Read Work Memory vs. Live Email Conn</a></div>
+        <div><a href="industry-news-finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-3-2898.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2898. Industry News: Finished 32GB DDR5 RDIMM spot prices fal &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="metas-muse-hits-the-eu-what-gdpr-and-the-ai-act-demand-of-ai-agen-1899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1899. Meta's Muse Hits the EU: What GDPR and the AI Act Demand of AI Agents
+        </a>
+        
+        <a href="our-debugging-agent-was-confidently-wrong-until-it-had-hindsight-2904.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2904. Our Debugging Agent Was Confidently Wrong Until It Had Hindsight
+        </a>
+        
+        <a href="why-i-store-failed-fixes-not-just-answers-in-hindsight-2895.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2895. Why I Store Failed Fixes, Not Just Answers, in Hindsight
+        </a>
+        
+        <a href="latest-update-keeper-security-insight-report-reveals-global-ai-go-2866.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2866. Latest Update: Keeper Security Insight Report Reveals Global AI Governance Gap as Autonomous Agents Redefine Enterprise Risk
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="british-ai-entrepreneur-ditches-move-to-monaco-due-to-labour-tax--3006.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3006. British AI entrepreneur ditches move to Monaco due to Labour tax break</a></li><li style="margin-bottom:5px;"><a href="small-uk-businesses-explain-how-government-made-2026-tougher-than-3005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3005. Small UK businesses explain how government made 2026 ‘tougher than ever’</a></li><li style="margin-bottom:5px;"><a href="westjet-to-cut-flights-in-early-2027-citing-fuel-costs-and-govern-3004.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3004. WestJet to cut flights in early 2027, citing fuel costs and government loans to rivals</a></li><li style="margin-bottom:5px;"><a href="tech-report-managing-work-with-a-chronic-illness-demands-more-tha-3003.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3003. Tech Report: Managing work with a chronic illness demands more than a sick day</a></li><li style="margin-bottom:5px;"><a href="industry-news-u-of-t-researchers-uncover-tool-from-spyware-maker--3002.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3002. Industry News: U of T researchers uncover tool from spyware maker that uses WeChat friend requests to infect devices</a></li><li style="margin-bottom:5px;"><a href="latest-update-bank-of-england-defies-market-expectations-on-inter-3001.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3001. Latest Update: Bank of England defies market expectations on interest rates vote</a></li><li style="margin-bottom:5px;"><a href="three-questions-every-c-suite-leader-should-ask-before-accepting--3000.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3000. Three Questions Every C-Suite Leader Should Ask Before Accepting A Role</a></li><li style="margin-bottom:5px;"><a href="financing-for-epc-contractors-what-lenders-typically-look-for-2999.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2999. Financing For EPC Contractors: What Lenders Typically Look For</a></li><li style="margin-bottom:5px;"><a href="why-preparing-heirs-takes-more-than-an-estate-blueprint-2998.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2998. Why Preparing Heirs Takes More Than An Estate Blueprint</a></li><li style="margin-bottom:5px;"><a href="the-social-impact-of-innovation-is-a-communications-responsibilit-2997.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2997. The Social Impact Of Innovation Is A Communications Responsibility</a></li><li style="margin-bottom:5px;"><a href="ai-and-the-safe-practice-of-medicine-2996.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2996. AI And The Safe Practice Of Medicine</a></li><li style="margin-bottom:5px;"><a href="agentic-optimization-marketing-for-the-future-of-the-internet-2995.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2995. Agentic Optimization: Marketing For The Future Of The Internet</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

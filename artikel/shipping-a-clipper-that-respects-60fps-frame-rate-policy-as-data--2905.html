@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping a clipper that respects 60fps: frame-rate policy as data, plus five strict-CSP browser tools</title>
+    <meta name="description" content="Most VOD-to-Shorts pipelines quietly downgrade the video before the viewer ever sees it. The most common bug is not a crash, it is a constant: fps=30 hardc">
+    <meta name="keywords" content="shipping, clipper, respects, frame, rate, policy">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/shipping-a-clipper-that-respects-60fps-frame-rate-policy-as-data--2905.html">
+    <meta property="og:title" content="Shipping a clipper that respects 60fps: frame-rate policy as data, plus five strict-CSP browser tools">
+    <meta property="og:description" content="Most VOD-to-Shorts pipelines quietly downgrade the video before the viewer ever sees it. The most common bug is not a crash, it is a constant: fps=30 hardc">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F121rvegmh86ymx3obsz2.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/shipping-a-clipper-that-respects-60fps-frame-rate-policy-as-data--2905.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Shipping a clipper that respects 60fps: frame-rate policy as data, plus five strict-CSP browser tools", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F121rvegmh86ymx3obsz2.png"], "datePublished": "2026-12-17T12:21:57", "dateModified": "2026-12-17T12:27:44.321401", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/shipping-a-clipper-that-respects-60fps-frame-rate-policy-as-data--2905.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Shipping a clipper that respects 60fps: frame-rate policy as data, plus five strict-CSP browser tools", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/shipping-a-clipper-that-respects-60fps-frame-rate-policy-as-data--2905.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Shipping a clipper that respects 60fps: frame-rate policy as data, plus five str?", "acceptedAnswer": {"@type": "Answer", "text": "Most VOD-to-Shorts pipelines quietly downgrade the video before the viewer ever sees it. The most common bug is not a crash, it is a constant: fps=30 hardcoded somewhere in the FFmpeg args. A streamer uploads a 1080p60 VOD, the tool cuts a clip, and every gaming highlight ships back at half the fram"}}, {"@type": "Question", "name": "What are the key details about Shipping a clipper that respects 60fps: frame-rate policy as data, plus five str?", "acceptedAnswer": {"@type": "Answer", "text": "Here is how we stopped doing that, and then how we built five free browser utilities on the same site under a strict Content Security Policy that allows zero inline styles."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T12:21:57">
+    <meta property="article:modified_time" content="2026-12-17T12:27:44.321401">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shipping a clipper that respects 60fps: frame-rate policy as data, plus five strict-CSP browser tools">
+    <meta name="twitter:description" content="Most VOD-to-Shorts pipelines quietly downgrade the video before the viewer ever sees it. The most common bug is not a crash, it is a constant: fps=30 hardc">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F121rvegmh86ymx3obsz2.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Shipping a clipper that respects 60fps: frame-rate policy as data, plus five strict-CSP browser tools</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 3 min read (683 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Shipping a clipper that respects 60fps: frame-rate policy as data, plus five strict-CSP browser tools%20https://railfansday.github.io/artikelsemua1jam2/artikel/shipping-a-clipper-that-respects-60fps-frame-rate-policy-as-data--2905.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Shipping a clipper that respects 60fps: frame-rate policy as data, plus five strict-CSP browser tools&url=https://railfansday.github.io/artikelsemua1jam2/artikel/shipping-a-clipper-that-respects-60fps-frame-rate-policy-as-data--2905.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Most VOD-to-Shorts pipelines quietly downgrade the video before the viewer ever sees it.</li><li style='margin-bottom:6px;'>Here is how we stopped doing that, and then how we built five free browser utilities on the same site under a strict Content Security Policy that allows zero inline styles.</li><li style='margin-bottom:6px;'>The fix looks small and took real restraint: treat output frame rate as a parsed value with one ceiling, never a literal.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2905"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2905"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2905"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Shipping a clipper that respects 60fps: frame-rate policy as data, plus five strict-CSP browser tools" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F121rvegmh86ymx3obsz2.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2905">Most VOD-to-Shorts pipelines quietly downgrade the video before the viewer ever sees it. The most common bug is not a crash, it is a constant: fps=30 hardcoded somewhere in the FFmpeg args. A streamer uploads a 1080p60 VOD, the tool cuts a clip, and every gaming highlight ships back at half the frame cadence it was captured at.</p>
+<p>Here is how we stopped doing that, and then how we built five free browser utilities on the same site under a strict Content Security Policy that allows zero inline styles.</p>
+<p>The fix looks small and took real restraint: treat output frame rate as a parsed value with one ceiling, never a literal.</p>
+<p>Sources indicate that when we probe a source we read both avg_frame_rate and r_frame_rate from the video stream, because they disagree on real files. Twitch and Kick VODs are not actually "60fps" or "30fps". They are 30000/1001 (29.97) or 60000/1001 (59.94), because that is what the broadcast chain produced. If you parse r_frame_rate as a float and round it, you can ship a file stamped 60.0 that drifts against the audio the streamer recorded at 59.94. Nobody sees the bug until the audio wanders late in the clip.</p>
+<p>So we keep the rate as a numerator/denominator pair end to end:.</p>
+<p>The policy function is deliberately boring:.</p>
+<p>Sources indicate that the temptation is to normalize everything to 30 "because Shorts are 30". They are not. YouTube, TikTok and Reels all accept and serve 60fps, and gaming viewers can tell. A fighting-game parry or a Counter-Strike flick at 60fps looks like the stream; at 30 it looks like a highlight reel someone else made. The one place we still allow a hardcoded 30 is internal preview tapes, which are reviewer artifacts and never leave the pipeline.</p>
+<p id="sec-mid-2905">Two details that mattered in practice:.</p>
+<p>Recent findings suggest that prefer avg_frame_rate, fall back to r_frame_rate. r_frame_rate is the container's nominal base rate, while avg_frame_rate is the measured average across the stream. On variable-frame-rate (VFR) captures like OBS recordings, r_frame_rate can report an inflated tick rate while avg_frame_rate tracks what was actually recorded. And when a VFR source does need constant-frame-rate normalization (-fps_mode cfr -r ), locking the rewrite to the probed duration with -t prevents VFR-to-CFR conversion from emitting trailing frames that break container-vs-decoded duration validation.</p>
+<p>Express the cap in the same units. Comparing value &lt;= 60 against a float is how 60000/1001 = 59.94 accidentally passes a "60fps only" check, which is fine, until someone writes &gt;= 60 somewhere else and rejects the same file. Keeping the ratio intact and comparing numerator/denominator &lt;= ceiling in one place killed a whole class of off-by-one-rate bugs.</p>
+<p>Industry observers note that the second half of this is smaller but stranger. We shipped five free browser tools on marly.studio:.</p>
+<p>Recent findings suggest that the interesting constraint: the site runs a strict CSP with no 'unsafe-inline' for styles, and we hold a house rule of zero style= attributes in JSX. Every tool is a pure client-side calculation, so the temptation is to inline a quick  for a progress bar. That is exactly what the policy exists to prevent, because inline style is where injected markup becomes injected presentation.</p>
+<p>Instead each tool is a small CSS module plus React state: a  element for meters (which also gets you free accessible value semantics), data attributes for state variants, and class toggles for anything visual. The estimator's upload-time table, for example, is five speed rows (10 to 500 Mbps) of  dressed by a stylesheet, not inline style strings.</p>
+<p>The payoff is boring in the best way: the tools have no network calls to secure, no inline surface to audit, and the CSP report stays clean when a crawler or an extension pokes the page.</p>
+<p id="sec-end-2905">Sources indicate that the frame-rate work is shipped policy, not a preference, which means a regression is a test failure now instead of a Reddit comment later. The tools are all live and free with no signup; the estimator is the newest one if you want to see the CSP-friendly approach under your own VOD numbers.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-finance-magnates-predictions-2027-five-markets-the--2959.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Finance Magnates Predictions 2027: Five Markets the Brokerage Industry Hopes Never Resolve Yes</a></li><li><a href="rokform-launches-galaxy-z-flip8-rugged-case-expanding-foldable-li-2115.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">ROKFORM Launches Galaxy Z Flip8 Rugged Case, Expanding Foldable Lineup to Five Models</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/marlystudio/shipping-a-clipper-that-respects-60fps-frame-rate-policy-as-data-plus-five-strict-csp-browser-gjh" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-save-450-on-a-1440p-gaming-pc-from-ibuypower-with-a-2906.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2906. Latest Update: Save $450 on a 1440p gaming PC from iBuy</a></div>
+        <div><a href="our-debugging-agent-was-confidently-wrong-until-it-had-hindsight-2904.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2904. Our Debugging Agent Was Confidently Wrong Until It Had  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ecb-preview-a-rate-hike-is-fully-priced-in-but-will-lagarde-signa-2976.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2976. ECB preview: A rate hike is fully priced in, but will Lagarde signal another one in March?
+        </a>
+        
+        <a href="breaking-property-industry-reacts-to-bank-of-englands-interest-ra-2971.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2971. Breaking: Property industry reacts to Bank of England’s interest rate decision
+        </a>
+        
+        <a href="industry-news-finance-magnates-predictions-2027-five-markets-the--2959.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2959. Industry News: Finance Magnates Predictions 2027: Five Markets the Brokerage Industry Hopes Never Resolve Yes
+        </a>
+        
+        <a href="tech-report-building-a-100-browser-local-irs-form-1099-da-csv-rec-2903.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2903. Tech Report: Building a 100% Browser-Local IRS Form 1099-DA CSV Reconciler (FIFO vs. HIFO, Zero Uploads)
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="british-ai-entrepreneur-ditches-move-to-monaco-due-to-labour-tax--3006.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3006. British AI entrepreneur ditches move to Monaco due to Labour tax break</a></li><li style="margin-bottom:5px;"><a href="small-uk-businesses-explain-how-government-made-2026-tougher-than-3005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3005. Small UK businesses explain how government made 2026 ‘tougher than ever’</a></li><li style="margin-bottom:5px;"><a href="westjet-to-cut-flights-in-early-2027-citing-fuel-costs-and-govern-3004.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3004. WestJet to cut flights in early 2027, citing fuel costs and government loans to rivals</a></li><li style="margin-bottom:5px;"><a href="tech-report-managing-work-with-a-chronic-illness-demands-more-tha-3003.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3003. Tech Report: Managing work with a chronic illness demands more than a sick day</a></li><li style="margin-bottom:5px;"><a href="industry-news-u-of-t-researchers-uncover-tool-from-spyware-maker--3002.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3002. Industry News: U of T researchers uncover tool from spyware maker that uses WeChat friend requests to infect devices</a></li><li style="margin-bottom:5px;"><a href="latest-update-bank-of-england-defies-market-expectations-on-inter-3001.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3001. Latest Update: Bank of England defies market expectations on interest rates vote</a></li><li style="margin-bottom:5px;"><a href="three-questions-every-c-suite-leader-should-ask-before-accepting--3000.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3000. Three Questions Every C-Suite Leader Should Ask Before Accepting A Role</a></li><li style="margin-bottom:5px;"><a href="financing-for-epc-contractors-what-lenders-typically-look-for-2999.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2999. Financing For EPC Contractors: What Lenders Typically Look For</a></li><li style="margin-bottom:5px;"><a href="why-preparing-heirs-takes-more-than-an-estate-blueprint-2998.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2998. Why Preparing Heirs Takes More Than An Estate Blueprint</a></li><li style="margin-bottom:5px;"><a href="the-social-impact-of-innovation-is-a-communications-responsibilit-2997.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2997. The Social Impact Of Innovation Is A Communications Responsibility</a></li><li style="margin-bottom:5px;"><a href="ai-and-the-safe-practice-of-medicine-2996.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2996. AI And The Safe Practice Of Medicine</a></li><li style="margin-bottom:5px;"><a href="agentic-optimization-marketing-for-the-future-of-the-internet-2995.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2995. Agentic Optimization: Marketing For The Future Of The Internet</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
