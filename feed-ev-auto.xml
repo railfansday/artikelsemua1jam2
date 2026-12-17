@@ -4,8 +4,14 @@
     <title>Portal Berita - EV & Auto</title>
     <link>https://railfansday.github.io/artikelsemua1jam2/</link>
     <description>Curated news feed for EV & Auto.</description>
-    <lastBuildDate>Wed, 16 Dec 2026 20:51:38 -0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 04:41:00 -0000</lastBuildDate>
     
+            <item>
+                <title>Waymo Partners with San Francisco 49ers</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/waymo-partners-with-san-francisco-49ers-2706.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/waymo-partners-with-san-francisco-49ers-2706.html</guid>
+                <description>In a recent development, whether it’s toward a touchdown or a dropoff, both the 49ers and Waymo have one thing in common: drive. Now, the Faithful have a brand-new way to travel to kickoff as Waymo launches a multiyear partnership as the team’s Official Ride-Hailing Partner. Indu...</description>
+            </item>
             <item>
                 <title>The architecture of handoffs: Where autonomous workflows actually pay off</title>
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/the-architecture-of-handoffs-where-autonomous-workflows-actually--2646.html</link>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-2028-mercedes-amg-glc53-ev-makes-671-hp-and-fake-six-cyl-2087.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-2028-mercedes-amg-glc53-ev-makes-671-hp-and-fake-six-cyl-2087.html</guid>
                 <description>Mercedes just revealed the AMG-branded C53 EV sports sedan last week, and now it’s giving the AMG treatment to the GLC EV SUV. The 2028 Mercedes-AMG GLC53 EV—not to be confused with the gas-powered GLC53—takes the brand’s compact electric SUV and injects it with extra aggression,...</description>
-            </item>
-            <item>
-                <title>2028 Mercedes-AMG GLC53 EV</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/2028-mercedes-amg-glc53-ev-2084.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/2028-mercedes-amg-glc53-ev-2084.html</guid>
-                <description>It has been revealed that fresh for 2028, the Mercedes-AMG GLC53 EV is the all-electric doppelganger to the gasoline-powered GLC53 compact luxury SUV. The latter has proven itself among the C/D staff, and we expect the GLC53 EV’s dual-motor, 671-horsepower powertrain to impress u...</description>
             </item>
 </channel>
 </rss>

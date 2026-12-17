@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your release may not support 16 KB page sizes: the order I would check things in</title>
+    <meta name="description" content="If Play Console just told you &quot;Your release may not support 16 KB page sizes&quot;, the message is short and the fix is not obvious, because it does not say whi">
+    <meta name="keywords" content="release, support, page, sizes, order, would">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/your-release-may-not-support-16-kb-page-sizes-the-order-i-would-c-2711.html">
+    <meta property="og:title" content="Your release may not support 16 KB page sizes: the order I would check things in">
+    <meta property="og:description" content="If Play Console just told you &quot;Your release may not support 16 KB page sizes&quot;, the message is short and the fix is not obvious, because it does not say whi">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbwfos58afrforbgqmtxa.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/your-release-may-not-support-16-kb-page-sizes-the-order-i-would-c-2711.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Your release may not support 16 KB page sizes: the order I would check things in", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbwfos58afrforbgqmtxa.png"], "datePublished": "2026-12-17T04:37:23", "dateModified": "2026-12-17T04:39:06.054043", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/your-release-may-not-support-16-kb-page-sizes-the-order-i-would-c-2711.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Your release may not support 16 KB page sizes: the order I would check things in", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/your-release-may-not-support-16-kb-page-sizes-the-order-i-would-c-2711.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Your release may not support 16 KB page sizes: the order I would check things in?", "acceptedAnswer": {"@type": "Answer", "text": "If Play Console just told you \"Your release may not support 16 KB page sizes\", the message is short and the fix is not obvious, because it does not say which file is at fault. I have been working on a free in-browser checker for this, and the hardest part was not the check itself. It was deciding wh"}}, {"@type": "Question", "name": "What are the key details about Your release may not support 16 KB page sizes: the order I would check things in?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that I should be clear about what I tested. The checker was verified against hand-built fixture files (4 KB and 16 KB ELF libraries, good and misaligned APKs). I have not run a release on a physical 16 KB phone, so every Android-side step below comes from Google's own Support"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-17T04:37:23">
+    <meta property="article:modified_time" content="2026-12-17T04:39:06.054043">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your release may not support 16 KB page sizes: the order I would check things in">
+    <meta name="twitter:description" content="If Play Console just told you &quot;Your release may not support 16 KB page sizes&quot;, the message is short and the fix is not obvious, because it does not say whi">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbwfos58afrforbgqmtxa.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Your release may not support 16 KB page sizes: the order I would check things in</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 5 min read (1033 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Your release may not support 16 KB page sizes: the order I would check things in%20https://railfansday.github.io/artikelsemua1jam2/artikel/your-release-may-not-support-16-kb-page-sizes-the-order-i-would-c-2711.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Your release may not support 16 KB page sizes: the order I would check things in&url=https://railfansday.github.io/artikelsemua1jam2/artikel/your-release-may-not-support-16-kb-page-sizes-the-order-i-would-c-2711.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>If Play Console just told you "Your release may not support 16 KB page sizes", the message is short and the fix is not obvious, because it does not say which file is at fault.</li><li style='margin-bottom:6px;'>Industry observers note that I should be clear about what I tested.</li><li style='margin-bottom:6px;'>Recent findings suggest that android used 4 KB memory pages for years.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2711"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2711"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2711"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Your release may not support 16 KB page sizes: the order I would check things in" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbwfos58afrforbgqmtxa.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2711">If Play Console just told you "Your release may not support 16 KB page sizes", the message is short and the fix is not obvious, because it does not say which file is at fault. I have been working on a free in-browser checker for this, and the hardest part was not the check itself. It was deciding where to look first. This post is the order I would use now, starting with the checks that take the least time.</p>
+<p>Industry observers note that I should be clear about what I tested. The checker was verified against hand-built fixture files (4 KB and 16 KB ELF libraries, good and misaligned APKs). I have not run a release on a physical 16 KB phone, so every Android-side step below comes from Google's own Support 16 KB page sizes guide, not from my device lab.</p>
+<p>Recent findings suggest that android used 4 KB memory pages for years. Starting with Android 15, AOSP also supports devices configured for 16 KB pages. If your app uses native code, directly or through an SDK, you need to rebuild it for those devices. Google's guide says apps targeting Android 15 (API level 35) and higher must support 16 KB page sizes on 64-bit devices, and that starting 1 February 2027 you will not be able to release updates that do not. Google first announced the requirement in May 2025 with a 1 November 2025 date; the current guide gives the February 2027 date, so use that.</p>
+<p>It has been revealed that apps written only in Java or Kotlin, including every library and SDK, already support 16 KB devices. So the warning is really a question about your .so files.</p>
+<p>In Android Studio choose Build &gt; Analyze APK, open your release APK and look inside the lib folder. No .so files means you have no native code, and you can stop here (Google still recommends testing on a 16 KB environment). If there are .so files, the Alignment column flags any that are not 16 KB aligned.</p>
+<p>This is the question that saves the most time. List the libraries and look at their paths. A library called libmyengine.so is yours. Anything with a vendor name is probably a third-party SDK.</p>
+<p>You cannot re-link a prebuilt binary. If the failing library comes from a dependency, the only fix is a newer version of that dependency that was built for 16 KB, or a different dependency. Check the SDK's release notes, bump it, rebuild, and look again before touching your own build files.</p>
+<p>My checker lists each native library with an ELF result and a ZIP result side by side, which makes it quick to see which row is failing: 16 KB Page Size Checker. Nothing is uploaded; the file is read in your browser.</p>
+<p>If the library is yours, the fix depends on your NDK.</p>
+<p>NDK r28 and higher compile 16 KB-aligned by default, so the first thing to try is upgrading.</p>
+<p>On NDK r27 and lower, add these linker flags:.</p>
+<p id="sec-mid-2711">Recent findings suggest that with ndk-build, put the same flags in LOCAL_LDFLAGS in your Android.mk. Then confirm with llvm-objdump, which ships with the NDK:.</p>
+<p>Every LOAD line should end in align 2*14 or higher. A 212 or 2*13 on any line means the library is still not aligned. Check the arm64-v8a and x86_64 libraries; those are the 64-bit ABIs the requirement covers.</p>
+<p>You can have perfectly aligned libraries and still fail, because there is a second layer. When an APK stores .so files uncompressed, Android maps them straight from the APK, so the file data also has to start on a 16 KB boundary inside the zip. Google's guide states to upgrade to Android Gradle Plugin 8.5.1 or higher for that.</p>
+<p>The nasty detail is in the version just below. The guide states that on AGP 8.3 to 8.5 the app is 16 KB aligned by default, but bundletool does not zipalign APKs by default. So the app can look fine on your machine and then fail to install when Play builds it from a bundle. If you cannot upgrade AGP, the documented alternative is to compress the shared libraries with useLegacyPackaging, at the cost of more storage on the device.</p>
+<p>To see what your bundle asks for:.</p>
+<p>PAGE_ALIGNMENT_16K means 16 KB zip alignment is requested. PAGE_ALIGNMENT_4K means the APKs built from that bundle will have 4 KB-aligned .so files. For an APK, use zipalign from Build-Tools 35.0.0 or higher:.</p>
+<p>The last line should say Verification successful.</p>
+<p>Alignment is necessary but not always enough. Google's guide tells you to remove hard-coded uses of the PAGE_SIZE constant and any logic that assumes a 4096-byte page. Use getpagesize() or sysconf(_SC_PAGESIZE) instead, and review calls to mmap() and other APIs that need page-aligned arguments. This is the usual reason for a crash on a 16 KB device when every library already passes the alignment check. PAGE_SIZE is undefined on 64-bit ABIs by default from NDK r28, which turns many of these into compile errors instead of runtime surprises.</p>
+<p>Recent findings suggest that in Android Studio, open Tools &gt; SDK Manager, show package details under Android VanillaIceCream or higher, and install the Google APIs Experimental 16 KB Page Size system image (ARM 64 v8a or Intel x86_64 Atom). Create a virtual device from it, boot it, and run:.</p>
+<p>According to recent reports, you should see 16384. Then run your app through its main flows, paying attention to anything that touches native code, memory mapping or media.</p>
+<p>Sources indicate that newer Android versions have a 16 KB backcompat mode that can run some 4 KB-aligned apps on a 16 KB device and indicates a warning at first launch. Google's own wording is that for best reliability and stability apps should still be 16 KB aligned. I would treat it as a safety net for your people, not as the answer to the Play warning.</p>
+<p id="sec-end-2711">If you want a second opinion on a specific build, you can drop it on the free checker. I would like to hear about any library where its verdict disagrees with Android Studio or Play, since that is exactly the kind of case I built it for.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-dunkin-returns-to-canada-next-year-but-winning-over-1452.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Dunkin&#x27; returns to Canada next year, but winning over customers may be a tall order</a></li><li><a href="phil-foden-rages-three-things-you-may-have-missed-from-man-city-v-2307.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Phil Foden rages: Three things you may have missed from Man City vs Bradford</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/byteorbit/your-release-may-not-support-16-kb-page-sizes-the-order-i-would-check-things-in-knf" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-how-to-make-any-free-chatbot-work-with-your-multi-fil-2712.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2712. Tech Report: How to Make ANY Free Chatbot Work With You</a></div>
+        <div><a href="latest-update-sms-is-160-characters-until-you-add-one-emoji-how-c-2710.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2710. Latest Update: SMS is 160 characters until you add one  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="phil-foden-rages-three-things-you-may-have-missed-from-man-city-v-2307.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2307. Phil Foden rages: Three things you may have missed from Man City vs Bradford
+        </a>
+        
+        <a href="upcoming-avengers-doomsdays-release-may-have-just-spoiled-its-sho-1625.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1625. Upcoming Avengers: Doomsday’s Release May Have Just Spoiled Its Shocking Ending
+        </a>
+        
+        <a href="industry-news-dunkin-returns-to-canada-next-year-but-winning-over-1452.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1452. Industry News: Dunkin' returns to Canada next year, but winning over customers may be a tall order
+        </a>
+        
+        <a href="tech-report-10-things-the-fellowship-of-the-ring-does-better-than-2695.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2695. Tech Report: 10 Things The Fellowship Of The Ring Does Better Than The Two Towers & Return Of The King
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-porter-airlines-pilots-reach-tentative-agreement-wi-2744.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2744. Industry News: Porter Airlines pilots reach tentative agreement with firm, averting possible strike</a></li><li style="margin-bottom:5px;"><a href="cyber-right-call-wrong-price-2743.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2743. Cyber: Right Call, Wrong Price</a></li><li style="margin-bottom:5px;"><a href="latest-update-iranian-students-protest-mass-dormitory-evictions-t-2742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2742. Latest Update: Iranian Students Protest Mass Dormitory Evictions Triggered By Emergency Power-Saving Measures</a></li><li style="margin-bottom:5px;"><a href="kodiak-sciences-reveals-pricing-of-upsized-public-offering-of-com-2741.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2741. Kodiak Sciences Reveals Pricing of Upsized Public Offering of Common Stock</a></li><li style="margin-bottom:5px;"><a href="wuxi-biologics-ireland-wins-partnership-alliance-of-the-year-at-t-2740.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2740. WuXi Biologics Ireland Wins Partnership Alliance of the Year at the 2026 Pharma Industry Awards</a></li><li style="margin-bottom:5px;"><a href="design-hierarchical-agent-networks-that-scale-2739.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2739. Design Hierarchical Agent Networks That Scale</a></li><li style="margin-bottom:5px;"><a href="albanesecormier-expands-texas-footprint-with-acquisition-of-the-f-2738.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2738. AlbaneseCormier Expands Texas Footprint with Acquisition of The Fountains at Farah, a 595,061 Square Foot Power-Lifestyle Center in El Paso</a></li><li style="margin-bottom:5px;"><a href="breaking-up-12-why-are-megaport-shares-jumping-higher-today-2737.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2737. Breaking: Up 12%: Why are Megaport shares jumping higher today?</a></li><li style="margin-bottom:5px;"><a href="what-sort-of-returns-can-you-expect-from-the-vhy-etf-next-year-2736.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2736. What sort of returns can you expect from the VHY ETF next year?</a></li><li style="margin-bottom:5px;"><a href="preview-boj-set-to-raise-rates-to-15-on-friday-but-can-it-stop-th-2735.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2735. Preview: BOJ set to raise rates to 1.5% on Friday, but can it stop the yen&#x27;s slide?</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-valuation-gap-in-global-shares-2734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2734. Industry News: The valuation gap in global shares</a></li><li style="margin-bottom:5px;"><a href="asx-wavers-after-jobs-data-santos-moves-on-216b-papua-lng-project-2733.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2733. ASX wavers after jobs data; Santos moves on $21.6b Papua LNG project</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
