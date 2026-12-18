@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG</title>
+    <meta name="description" content="Originally published on tabishapps.com. Sources indicate that the test: I saved 12 images (4 photos, 4 screenshots, 4 charts) as PNG, JPG, WebP and AVIF. E">
+    <meta name="keywords" content="webp, avif, tested, smaller, than">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/png-vs-jpg-vs-webp-vs-avif-tested-avif-was-65-smaller-than-jpg-3446.html">
+    <meta property="og:title" content="PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG">
+    <meta property="og:description" content="Originally published on tabishapps.com. Sources indicate that the test: I saved 12 images (4 photos, 4 screenshots, 4 charts) as PNG, JPG, WebP and AVIF. E">
+    <meta property="og:image" content="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/png-vs-jpg-vs-webp-vs-avif-tested-avif-was-65-smaller-than-jpg-3446.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG", "image": ["https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg"], "datePublished": "2026-12-18T12:14:19", "dateModified": "2026-12-18T12:19:15.378423", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/png-vs-jpg-vs-webp-vs-avif-tested-avif-was-65-smaller-than-jpg-3446.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/png-vs-jpg-vs-webp-vs-avif-tested-avif-was-65-smaller-than-jpg-3446.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the test: I saved 12 images (4 photos, 4 screenshots, 4 charts) as PNG, JPG, WebP and AVIF. Each lossy file was tuned to the same quality score (PSNR 35 dB), then I compared file sizes."}}, {"@type": "Question", "name": "What are the key details about PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the result: the median AVIF file was 65% smaller than the JPG, and WebP was 56% smaller. PNG was about twice the size of JPG, and 7.7 times bigger for photos. AVIF was the smallest on all 12 images."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T12:14:19">
+    <meta property="article:modified_time" content="2026-12-18T12:19:15.378423">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG">
+    <meta name="twitter:description" content="Originally published on tabishapps.com. Sources indicate that the test: I saved 12 images (4 photos, 4 screenshots, 4 charts) as PNG, JPG, WebP and AVIF. E">
+    <meta name="twitter:image" content="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 7 min read (1438 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG%20https://railfansday.github.io/artikelsemua1jam2/artikel/png-vs-jpg-vs-webp-vs-avif-tested-avif-was-65-smaller-than-jpg-3446.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG&url=https://railfansday.github.io/artikelsemua1jam2/artikel/png-vs-jpg-vs-webp-vs-avif-tested-avif-was-65-smaller-than-jpg-3446.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that the test: I saved 12 images (4 photos, 4 screenshots, 4 charts) as PNG, JPG, WebP and AVIF.</li><li style='margin-bottom:6px;'>Sources indicate that the result: the median AVIF file was 65% smaller than the JPG, and WebP was 56% smaller.</li><li style='margin-bottom:6px;'>Industry observers note that the advice: use AVIF or WebP for photos and screenshots, with JPG as the fallback.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3446"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3446"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3446"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="PNG vs JPG vs WebP vs AVIF tested: AVIF was 65% smaller than JPG" loading="lazy" src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3446">Originally published on tabishapps.com.</p>
+<p>Sources indicate that the test: I saved 12 images (4 photos, 4 screenshots, 4 charts) as PNG, JPG, WebP and AVIF. Each lossy file was tuned to the same quality score (PSNR 35 dB), then I compared file sizes.</p>
+<p>Sources indicate that the result: the median AVIF file was 65% smaller than the JPG, and WebP was 56% smaller. PNG was about twice the size of JPG, and 7.7 times bigger for photos. AVIF was the smallest on all 12 images.</p>
+<p>Industry observers note that the advice: use AVIF or WebP for photos and screenshots, with JPG as the fallback. Keep PNG only where you need lossless pixels, and then try lossless WebP: it was 56% to 67% smaller than PNG on screenshots and charts.</p>
+<p>12 images, four formats, one quality score. Median size relative to JPG.</p>
+<p>Every "PNG vs JPG" answer says PNG is lossless and JPG is small. Newer guides add WebP and AVIF. I wanted to see how much smaller they really are when the quality is the same, and whether PNG is ever the right choice for a website.</p>
+<p>Most guides compare formats by features: transparency, animation, support. That matters, but it does not say what you save. The format descriptions are stable and public: see the MDN image file type guide. This test adds the numbers.</p>
+<p>12 images, 3 kinds. Four photographs (three macOS system photos and one sample photo from the Flutter examples), four screenshots of tabishapps.com pages taken with headless Chrome at 1280×800, and four chart cards from my own articles. Photos were shrunk to at most 1600×1200, which is a normal size for a web page. The macOS photos were used only to measure, and are not published here.</p>
+<p>It has been revealed that same quality, not same setting. "Quality 80" means different things in each encoder, so I did not compare settings. For each image and each lossy format, a script searched quality 1 to 100 and kept the smallest file whose PSNR (a standard score of how close it is to the original) was at least 35 dB. That is a common "good enough for the web" level, and my own choice.</p>
+<p>Four formats. PNG (optimised, lossless), JPG, WebP and AVIF. I also saved lossless WebP to compare with PNG.</p>
+<p>It has been revealed that tools. Python 3.9 with Pillow 11.3 (libjpeg, libwebp with method 6, libavif at speed 6), on an Apple M3 Pro. The files are the real encoder output, not estimates.</p>
+<p>On the same quality score, AVIF files were 65% smaller than JPG at the median, and WebP files were 56% smaller. AVIF was the smallest file on all 12 images. Over the whole set, 1.1 MB of JPG became 0.45 MB of AVIF.</p>
+<p>The gain was biggest on screenshots (AVIF 69% smaller than JPG at the median) and charts (66%). Photos gained less: 52% for AVIF and 36% for WebP. Text and flat colour are exactly where JPG does worst, because its blocks blur sharp edges and need a high quality setting to look clean.</p>
+<p>Here is the same crop saved four ways, with the size of the full image under each one.</p>
+<p>Same crop, four formats. Sizes are for the whole image. The JPG screenshot text is a little softer.</p>
+<p>Recent findings suggest that as a lossy replacement, no: PNG is lossless, so it is always the biggest file here. At the median it was twice the size of the JPG. For photos it was 7.7 times the size: 1,282 KB on average, against 141 KB. A photo saved as PNG is one of the most common speed mistakes on small sites. If you are fixing one, see how much loading images the right way saves on top.</p>
+<p>But sometimes you need the exact pixels: a logo, a diagram, a UI mock-up. Then compare PNG with lossless WebP. On my screenshots and charts, lossless WebP was a median 56% and 67% smaller than PNG (31 KB against 95 KB on charts). On photos the gain was small: 19%.</p>
+<p>At high quality, JPG lost to PNG. I first tried a stricter 40 dB target. On 4 of 12 images JPG could not reach it even at quality 100, because it stores colour at half resolution and sharp coloured text suffers. Counting the files that never reached the target, the JPG was bigger than the PNG on 5 of 12 images (all four charts and one screenshot). WebP and AVIF missed the target on 5 of 12 each. If you need near-perfect text, lossless is the honest answer.</p>
+<p>AVIF's lead is not fixed. At 35 dB it won 12 of 12. At the stricter 40 dB it beat WebP on only 7 of 12 images.</p>
+<p>Encoding costs differ a lot. For one 1600×900 photo at the chosen quality, JPG took 7 ms to encode, AVIF 81 ms and WebP (method 6) 165 ms. That is one image, best of 3, on a busy Mac, so read it as "milliseconds against tenths of a second", not a benchmark.</p>
+<p>The smooth photo was almost free. One photo is a smooth sky gradient: JPG 13 KB, AVIF 3 KB. The other three photos were 79 to 244 KB as JPG.</p>
+<p id="sec-mid-3446">It has been revealed that PSNR is not what your eyes see. It measures pixel error. AVIF and WebP can look better or worse than JPG at the same PSNR. The crops above show the same quality on a few pixels, not a full visual study. Perceptual scores such as SSIM would give different gaps.</p>
+<p>Sources indicate that 12 images. They are mine. A set of product photos, or art with grain, could change the ratios. The ranking was steady (AVIF smallest on 12 of 12 at 35 dB), the percentages are not universal.</p>
+<p>Industry observers note that pillow's encoders. Other tools (mozjpeg, cwebp, avifenc, Squoosh) with other settings give other sizes. JPG with mozjpeg, for example, is smaller than the plain libjpeg I used.</p>
+<p>Not tested: transparency, animation, JPEG XL, colour profiles, HDR, and decode speed in a browser.</p>
+<p>In a recent development, an AI helped build the test. I wrote the initiative and the scripts with an AI assistant's help and ran everything myself.</p>
+<p>According to recent reports, photos on a web page: AVIF first, WebP next, JPG as the fallback. A  element lets the browser pick the first one it supports (see MDN on responsive images).</p>
+<p>Screenshots and charts: WebP or AVIF lossy for blog and docs pages. At the median they were 2.3 to 3.2 times smaller than JPG, and the text was cleaner.</p>
+<p>Logos and diagrams that must be exact: SVG when the art is vector, otherwise lossless WebP before PNG.</p>
+<p>Email, documents, old tools: JPG and PNG still open everywhere.</p>
+<p>Check support first. MDN says WebP and AVIF have less browser support than JPG and PNG, and advises fallbacks. Check the support table against your own visitors.</p>
+<p>Once the files are small, compression for text matters too: our gzip and Brotli test covers HTML, CSS and JavaScript.</p>
+<p>It has been revealed that JPG, at the same quality. In my test of 12 images, PNG was a median 2.0 times the size of JPG, and 7.7 times for photos. PNG is lossless, so it keeps every pixel, which a lossy JPG does not.</p>
+<p>PNG is lossless and supports transparency, and suits screenshots, logos and diagrams. JPG is lossy and has no transparency, and suits photographs. JPG throws away detail to make the file small, so sharp text and flat colour can look soft.</p>
+<p>It has been revealed that for file size, yes. At the same quality score, WebP was 56% smaller than JPG at the median, and lossless WebP was 56% to 67% smaller than PNG on screenshots and charts. MDN notes its browser support is less broad than PNG and JPG, so keep a fallback.</p>
+<p>Usually smaller, but it encodes slower and the lead shrinks at very high quality. In my test AVIF was the smallest file on all 12 images at 35 dB, and the median AVIF was 65% smaller than JPG against 56% for WebP.</p>
+<p>In a recent development, neither, if the page is on the web: use lossy WebP or AVIF. If you must pick between the two, PNG keeps text sharp, and my JPG screenshots were softer and not always much smaller.</p>
+<p>MDN: Image file type and format guide.</p>
+<p>Google: WebP, an image format for the web.</p>
+<p>Alliance for Open Media: AV1 Image File Format (AVIF) specification.</p>
+<p>W3C: Portable Network Graphics (PNG) Specification, Third Edition.</p>
+<p id="sec-end-3446">Pillow: image file formats handbook.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="micro-investing-myths-tested-does-spare-change-investing-actually-2434.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Micro-Investing Myths, Tested: Does Spare-Change Investing Actually Add Up?</a></li><li><a href="i-tested-an-ai-coding-agent-guardrail-across-160-real-nvidia-comm-2371.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I Tested an AI Coding Agent Guardrail Across 160 Real NVIDIA Commits. Here Is What Broke (and What Worked).</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tabishhassan5121472/png-vs-jpg-vs-webp-vs-avif-tested-avif-was-65-smaller-than-jpg-3044" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="i-gave-my-cicd-pipeline-a-memory-and-now-it-warns-me-before-i-bre-3447.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3447. I gave my CI/CD pipeline a memory, and now it warns me </a></div>
+        <div><a href="tech-report-how-to-make-a-replit-app-look-professional-3445.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3445. Tech Report: How to Make a Replit App Look Professional &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-why-ai-is-making-the-press-release-more-relevant-th-3526.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3526. Latest Update: Why AI Is Making The Press Release More Relevant Than Ever
+        </a>
+        
+        <a href="gta-5-michael-actor-says-gta-6s-story-is-much-better-than-his-gam-3457.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3457. GTA 5 Michael actor says GTA 6’s story is “much better” than his game
+        </a>
+        
+        <a href="open-source-ai-tool-compresses-agent-logs-14x-tighter-and-34x-fas-3456.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3456. Open-source AI tool compresses agent logs 1.4x tighter and 34x faster than top non-AI rival by using a small LLM
+        </a>
+        
+        <a href="tech-report-paradox-reportedly-tell-staff-genai-use-is-a-company--3390.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3390. Tech Report: Paradox reportedly tell staff genAI use is a "company direction" rather than a "personal choice" in what sounds like the most boneheaded presentation ever given
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="schools-and-hospitals-affected-by-illegal-construction-cartel-wat-3536.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3536. Schools and hospitals affected by illegal construction cartel, watchdog finds</a></li><li style="margin-bottom:5px;"><a href="industry-news-facebook-owner-meta-loses-high-court-challenge-to-o-3535.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3535. Industry News: Facebook owner Meta loses High Court challenge to Ofcom</a></li><li style="margin-bottom:5px;"><a href="10-jump-in-companies-going-bust-amid-growing-pressure-on-uk-busin-3534.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3534. 10% jump in companies going bust amid growing pressure on UK businesses</a></li><li style="margin-bottom:5px;"><a href="hamilton-havoc-earn-1st-pwhl-victory-with-shootout-win-over-san-j-3533.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3533. Hamilton Havoc earn 1st PWHL victory with shootout win over San Jose Sea Lions</a></li><li style="margin-bottom:5px;"><a href="latest-update-business-brief-we-tracked-christmas-creep-3532.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3532. Latest Update: Business Brief: We tracked ‘Christmas creep’</a></li><li style="margin-bottom:5px;"><a href="luigi-mangione-faces-federal-sentencing-in-killing-of-unitedhealt-3531.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3531. Luigi Mangione faces federal sentencing in killing of UnitedHealthcare CEO</a></li><li style="margin-bottom:5px;"><a href="ottawas-funding-for-indoor-farms-could-reduce-reliance-on-imports-3530.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3530. Ottawa’s funding for indoor farms could reduce reliance on imports</a></li><li style="margin-bottom:5px;"><a href="alberta-asks-feds-to-increase-tourism-industry-competition-in-ban-3529.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3529. Alberta asks feds to increase tourism industry competition in Banff, Jasper</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-secret-to-content-marketing-is-a-human-touch-3528.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3528. Latest Update: The Secret To Content Marketing Is A Human Touch</a></li><li style="margin-bottom:5px;"><a href="how-independent-medical-practices-can-compete-with-hospital-syste-3527.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3527. How Independent Medical Practices Can Compete With Hospital Systems</a></li><li style="margin-bottom:5px;"><a href="latest-update-why-ai-is-making-the-press-release-more-relevant-th-3526.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3526. Latest Update: Why AI Is Making The Press Release More Relevant Than Ever</a></li><li style="margin-bottom:5px;"><a href="the-next-boardroom-agenda-technology-resilience-talent-and-trust-3525.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3525. The Next Boardroom Agenda: Technology Resilience, Talent And Trust</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
