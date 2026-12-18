@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why we built a cloud computer around the agent loop</title>
+    <meta name="description" content="When pytest fails, the agent still has work to do. It needs to read the failure, inspect the diff and edit the code. Can we shut down the machine that ran ">
+    <meta name="keywords" content="built, cloud, computer, around, agent, loop">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/why-we-built-a-cloud-computer-around-the-agent-loop-3746.html">
+    <meta property="og:title" content="Why we built a cloud computer around the agent loop">
+    <meta property="og:description" content="When pytest fails, the agent still has work to do. It needs to read the failure, inspect the diff and edit the code. Can we shut down the machine that ran ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fh40w9yn4629r63p07296.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/why-we-built-a-cloud-computer-around-the-agent-loop-3746.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why we built a cloud computer around the agent loop", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fh40w9yn4629r63p07296.png"], "datePublished": "2026-12-18T17:29:03", "dateModified": "2026-12-18T17:37:49.865051", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/why-we-built-a-cloud-computer-around-the-agent-loop-3746.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam2/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Why we built a cloud computer around the agent loop", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/why-we-built-a-cloud-computer-around-the-agent-loop-3746.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why we built a cloud computer around the agent loop?", "acceptedAnswer": {"@type": "Answer", "text": "When pytest fails, the agent still has work to do. It needs to read the failure, inspect the diff and edit the code. Can we shut down the machine that ran the tests while the agent does all three?"}}, {"@type": "Question", "name": "What are the key details about Why we built a cloud computer around the agent loop?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, A VM per agent was an obvious place to start. Put the agent, its checkout and the project’s dependencies on the same machine and every tool sees the same files."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-18T17:29:03">
+    <meta property="article:modified_time" content="2026-12-18T17:37:49.865051">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why we built a cloud computer around the agent loop">
+    <meta name="twitter:description" content="When pytest fails, the agent still has work to do. It needs to read the failure, inspect the diff and edit the code. Can we shut down the machine that ran ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fh40w9yn4629r63p07296.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why we built a cloud computer around the agent loop</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 5 min read (1026 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Why we built a cloud computer around the agent loop%20https://railfansday.github.io/artikelsemua1jam2/artikel/why-we-built-a-cloud-computer-around-the-agent-loop-3746.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Why we built a cloud computer around the agent loop&url=https://railfansday.github.io/artikelsemua1jam2/artikel/why-we-built-a-cloud-computer-around-the-agent-loop-3746.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When pytest fails, the agent still has work to do.</li><li style='margin-bottom:6px;'>In a recent development, A VM per agent was an obvious place to start.</li><li style='margin-bottom:6px;'>A parallel test suite might need several gigabytes of memory.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3746"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3746"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3746"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why we built a cloud computer around the agent loop" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fh40w9yn4629r63p07296.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3746">When pytest fails, the agent still has work to do. It needs to read the failure, inspect the diff and edit the code. Can we shut down the machine that ran the tests while the agent does all three?</p>
+<p>In a recent development, A VM per agent was an obvious place to start. Put the agent, its checkout and the project’s dependencies on the same machine and every tool sees the same files.</p>
+<p>The problem was picking a size. A parallel test suite might need several gigabytes of memory. A few seconds later, all we’re running is a small program waiting for a model response. We’re still reserving enough memory for the tests.</p>
+<p>What if we suspend the VM as soon as pytest exits? We’ve also suspended the program that needs to read the failure. Move that program outside the VM and we still have to wake the machine to read a file if the checkout lives on its local disk.</p>
+<p>According to recent reports, we’d tied three things to the lifetime of one VM. The agent process needs to survive a model call. Its checkout needs to survive every turn. The test runner can go away as soon as we’ve saved its changes. We wanted developers to be able to keep the session and release the compute that ran the tests.</p>
+<p>We moved the agent loop onto Lite, a diskless worker. A separate workspace tracks edits on top of a base image. The agent can edit a test with sb.filesystem and run it with sb.exec. Floo decides when to attach a VM, so the developer can write both tools without keeping track of which machine is running.</p>
+<p>Sources indicate that we rapidly ran into a problem with that distinction. Agents use shell commands to read files.</p>
+<p>Sources indicate that we parse the whole pipeline. If the workspace has the file and supports both commands and their flags, it can return the matching line without starting a VM.</p>
+<p>Sources indicate that but a project can install its own grep earlier in PATH. Running our version would silently change the result. We check how the shell would resolve each command. If a project overrides one or we can’t handle a flag, the entire pipeline goes to the VM.</p>
+<p>Industry observers note that suppose a test rewrites a snapshot. If the next file read returns the old snapshot, the agent can spend another turn fixing a problem it already solved.</p>
+<p>Industry observers note that for the file API, we apply pending edits to the VM’s disk before pytest starts. While the VM is attached, file requests go to that disk. When the tests finish, we keep the VM around briefly so a quick retry avoids another boot.</p>
+<p>Industry observers note that by default, we keep the VM warm for five seconds after the last command exits. Reading or editing a file doesn’t reset that timer. A running background process keeps the VM attached.</p>
+<p id="sec-mid-3746">In a recent development, before shutdown, we have to find what changed. We used to reread and hash every small file the sandbox had written. Install a few thousand files once and you’d pay for that scan again after a one-line edit.</p>
+<p>On ext4, we now reuse a file’s saved contents if its inode, size, modification time and change time match the previous scan. Two writes can share a timestamp, so on the next pass we reread files modified within two seconds of the previous scan.</p>
+<p>According to recent reports, our own tools could call the file API. We also wanted to run git status on Lite after the VM stopped. Git expects to walk a directory, inspect file metadata and read its index.</p>
+<p>Industry observers note that on hosts with shared drives enabled, Lite and the VM can mount the same project folder through FUSE, a Linux filesystem interface. The VM boots once to populate the folder. Inside that folder, there’s no second copy to reconcile at shutdown. Lite keeps the mount until the project sandbox ends.</p>
+<p>In one integration test, we let the VM stop and ran git status twice on Lite to warm the caches. Then we changed x = 1 to x = 2 through the file API. Same path, same size. On Lite, git status --porcelain printed one line.</p>
+<p>The most notable assertion came last. assert child.boots == 1 checked that Git saw the change without waking the VM.</p>
+<p>Recent findings suggest that we measured the split on an OpenCode task that added duration parsing to Click, a Python command-line library. Across three turns, OpenCode passed all 34 hidden tests. It spent 13.1 of 395.5 seconds running commands. Including the two-second warm windows configured for that run, we estimate the project VM was attached for 27.3 seconds.</p>
+<p>It has been revealed that lite ran for the full session. We measured $0.00273 in sandbox charges, excluding model tokens. An always-on 2 GiB VM at its 0.5 vCPU floor would have cost $0.00577 at the same rates. That’s a 53% reduction against a modeled baseline.</p>
+<p>Industry observers note that but we’d given Lite 2 GiB too. If the whole task fit on a 512 MiB VM, the always-on estimate would fall to $0.00206. Our first configuration would lose.</p>
+<p>We sized Lite down to 512 MiB and ran the task again. OpenCode passed all 34 tests in 371.5 seconds. The measured sandbox charge was $0.00103. For that duration, the always-on 512 MiB estimate was $0.00194.</p>
+<p>Consider a product with 100 active agents. Suppose eight are running tests and the other 92 are waiting on models or editing files in the workspace. Once the warm timers expire, with no background processes, that’s 100 small workers and eight project VMs.</p>
+<p>Recent findings suggest that if tomorrow’s test suite needs twice as much memory, you can give it that memory without changing the allocation for the 92 other agents. That’s the property we wanted from a cloud computer for agents. The checkout stays with the session, and the capacity to execute code scales with the number of projects running it.</p>
+<p id="sec-end-3746">Inspect the timings and cost calculations or run the Agent Computer example.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="your-passion-may-not-pay-the-jobs-built-around-it-often-do-696.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Your Passion May Not Pay – The Jobs Built Around It Often Do</a></li><li><a href="eden-hills-home-built-around-silos-a-one-of-a-kind-338.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Eden Hills home built around silos a one-of-a-kind</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/pdonohoe/why-we-built-a-cloud-computer-around-the-agent-loop-1nk5" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="high-school-basketball-coach-suspended-after-annihilating-opponen-3747.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3747. High school basketball coach suspended after annihilati</a></div>
+        <div><a href="same-request-different-environment-engineering-portable-vcr-casse-3745.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3745. Same Request, Different Environment: Engineering Portab &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="your-passion-may-not-pay-the-jobs-built-around-it-often-do-696.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #696. Your Passion May Not Pay – The Jobs Built Around It Often Do
+        </a>
+        
+        <a href="eden-hills-home-built-around-silos-a-one-of-a-kind-338.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #338. Eden Hills home built around silos a one-of-a-kind
+        </a>
+        
+        <a href="latest-update-i-built-a-network-where-your-coding-agent-works-on--49.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #49. Latest Update: I built a network where your coding agent works on real projects — and every project has 90 days to make money
+        </a>
+        
+        <a href="looker-brings-governed-business-metrics-to-the-data-agent-in-chat-3795.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3795. Looker brings governed business metrics to the Data agent in ChatGPT Work
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="ftse-100-joins-global-stocks-in-end-of-week-rally-3828.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3828. FTSE 100 joins global stocks in end of week rally</a></li><li style="margin-bottom:5px;"><a href="arizona-state-staff-described-playing-dumb-planning-unapproved-wo-3827.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3827. Arizona State staff described &#x27;playing dumb&#x27; planning unapproved workout that led to Mayich&#x27;s collapse: report</a></li><li style="margin-bottom:5px;"><a href="wellington-altus-to-acquire-barrantagh-become-one-of-canadas-larg-3826.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3826. Wellington-Altus to acquire Barrantagh, become one of Canada’s largest independent wealth managers</a></li><li style="margin-bottom:5px;"><a href="mourners-gather-for-funeral-of-chinese-man-beaten-in-nyc-subway-s-3825.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3825. Mourners gather for funeral of Chinese man beaten in NYC subway station</a></li><li style="margin-bottom:5px;"><a href="tech-report-a-woman-buying-her-first-home-could-need-30000-more-t-3824.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3824. Tech Report: A woman buying her first home could need £30,000 more than a man for the exact same home - here’s why</a></li><li style="margin-bottom:5px;"><a href="short-seller-that-flagged-alice-huang-says-nvidia-may-be-financin-3823.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3823. Short Seller That Flagged Alice Huang Says Nvidia May Be Financing Its Own GPU Sales</a></li><li style="margin-bottom:5px;"><a href="sprott-is-about-to-corner-106-million-pounds-of-uranium-without-b-3822.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3822. Sprott Is About To Corner 106 Million Pounds Of Uranium Without Buying A Single One On The Open Market</a></li><li style="margin-bottom:5px;"><a href="tulsi-gabbard-goes-scorched-earth-on-trump-over-epstein-bill-veto-3821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3821. Tulsi Gabbard Goes Scorched Earth On Trump Over Epstein Bill Veto Firestorm</a></li><li style="margin-bottom:5px;"><a href="latest-update-wait-until-they-start-blaming-ai-for-market-crashes-3820.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3820. Latest Update: Wait Until They Start Blaming AI For Market Crashes</a></li><li style="margin-bottom:5px;"><a href="wheatons-gold-x2-deal-opens-door-to-500-million-stream-3819.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3819. Wheaton’s Gold X2 deal opens door to $500 million stream</a></li><li style="margin-bottom:5px;"><a href="alberta-proposes-two-year-lithium-royalty-holiday-3818.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3818. Alberta proposes two-year lithium royalty holiday</a></li><li style="margin-bottom:5px;"><a href="tesla-redesigns-model-y-and-model-3-product-pages-with-newly-intr-3817.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3817. Tesla redesigns Model Y and Model 3 product pages with newly introduced trim layouts</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

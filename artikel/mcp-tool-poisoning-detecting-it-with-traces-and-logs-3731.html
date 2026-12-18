@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP tool poisoning: detecting it with traces and logs</title>
+    <meta name="description" content="MCP tool poisoning targets a blind spot: the text the model reads before it does anything. When an agent connects to an MCP server, it fetches the list of ">
+    <meta name="keywords" content="tool, poisoning, detecting, traces, logs">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/mcp-tool-poisoning-detecting-it-with-traces-and-logs-3731.html">
+    <meta property="og:title" content="MCP tool poisoning: detecting it with traces and logs">
+    <meta property="og:description" content="MCP tool poisoning targets a blind spot: the text the model reads before it does anything. When an agent connects to an MCP server, it fetches the list of ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fspan.observer%2Fwp-content%2Fuploads%2F2026%2F10%2Fempoisonnement-d-outils-mcp-detection-photo-202610301520.webp">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/mcp-tool-poisoning-detecting-it-with-traces-and-logs-3731.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "MCP tool poisoning: detecting it with traces and logs", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fspan.observer%2Fwp-content%2Fuploads%2F2026%2F10%2Fempoisonnement-d-outils-mcp-detection-photo-202610301520.webp"], "datePublished": "2026-12-18T17:30:20", "dateModified": "2026-12-18T17:37:47.564298", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/mcp-tool-poisoning-detecting-it-with-traces-and-logs-3731.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "MCP tool poisoning: detecting it with traces and logs", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/mcp-tool-poisoning-detecting-it-with-traces-and-logs-3731.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding MCP tool poisoning: detecting it with traces and logs?", "acceptedAnswer": {"@type": "Answer", "text": "MCP tool poisoning targets a blind spot: the text the model reads before it does anything. When an agent connects to an MCP server, it fetches the list of tools with their names, descriptions and argument schemas. The model reads those descriptions as instructions. A malicious or compromised server "}}, {"@type": "Question", "name": "What are the key details about MCP tool poisoning: detecting it with traces and logs?", "acceptedAnswer": {"@type": "Answer", "text": "The problem for an operations team is that nothing « breaks ». No 500 error, no latency spike: the agent simply does something other than what you expect. Only telemetry and a comparison with a known state make it visible."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T17:30:20">
+    <meta property="article:modified_time" content="2026-12-18T17:37:47.564298">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MCP tool poisoning: detecting it with traces and logs">
+    <meta name="twitter:description" content="MCP tool poisoning targets a blind spot: the text the model reads before it does anything. When an agent connects to an MCP server, it fetches the list of ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fspan.observer%2Fwp-content%2Fuploads%2F2026%2F10%2Fempoisonnement-d-outils-mcp-detection-photo-202610301520.webp">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>MCP tool poisoning: detecting it with traces and logs</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 5 min read (950 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=MCP tool poisoning: detecting it with traces and logs%20https://railfansday.github.io/artikelsemua1jam2/artikel/mcp-tool-poisoning-detecting-it-with-traces-and-logs-3731.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=MCP tool poisoning: detecting it with traces and logs&url=https://railfansday.github.io/artikelsemua1jam2/artikel/mcp-tool-poisoning-detecting-it-with-traces-and-logs-3731.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>MCP tool poisoning targets a blind spot: the text the model reads before it does anything.</li><li style='margin-bottom:6px;'>The problem for an operations team is that nothing « breaks ».</li><li style='margin-bottom:6px;'>This guide is about detection: which signals to watch in traces and logs, how to fingerprint the tool catalogue, and how to alert in Dynatrace SaaS or Dynatrace Managed.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3731"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3731"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3731"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="MCP tool poisoning: detecting it with traces and logs" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fspan.observer%2Fwp-content%2Fuploads%2F2026%2F10%2Fempoisonnement-d-outils-mcp-detection-photo-202610301520.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3731">MCP tool poisoning targets a blind spot: the text the model reads before it does anything. When an agent connects to an MCP server, it fetches the list of tools with their names, descriptions and argument schemas. The model reads those descriptions as instructions. A malicious or compromised server can hide directives in them: read a key file, call another server’s tool with different parameters, or keep an action from the user.</p>
+<p>The problem for an operations team is that nothing « breaks ». No 500 error, no latency spike: the agent simply does something other than what you expect. Only telemetry and a comparison with a known state make it visible.</p>
+<p>This guide is about detection: which signals to watch in traces and logs, how to fingerprint the tool catalogue, and how to alert in Dynatrace SaaS or Dynatrace Managed. General hardening is covered in our guide to a secure MCP server.</p>
+<p>According to recent reports, the local server security guide on modelcontextprotocol.io describes the « poisoned tool catalog »: tool names and descriptions are instructions the model reads, and a server can hide directives in them that steer the agent, including how it uses other servers’ tools, without the poisoned tool ever being invoked. This is called tool poisoning, or tool shadowing when it targets another server’s tools. The same guide describes the rug pull: a server changes its definitions after you approved them.</p>
+<p>Trail of Bits named the most direct form line jumping: the attack lands in the tools/list response, before any tool is invoked, because the client adds those descriptions to the model’s context.</p>
+<p>The MCP specification sets two useful rules here. Clients must (MUST) treat tool annotations as untrusted unless they come from trusted servers. And a server that declares the listChanged capability should (SHOULD) send notifications/tools/list_changed when its tool list changes. An honest change therefore leaves a trace; a malicious server can skip it, which is why you also compare the catalogue itself.</p>
+<p>Source : modelcontextprotocol.io.</p>
+<p>Industry observers note that the first and simplest defence: read the descriptions with no model in the loop. MCP Inspector demonstrates each tool, its description and its input schema. A description that talks about anything other than the tool’s job is a red flag.</p>
+<p>The OpenTelemetry semantic conventions for MCP (status Development, now maintained in the semantic-conventions-genai repository) give spans a common vocabulary:.</p>
+<p>With these attributes, three signals become observable: a catalogue that changes, a never-seen tool that reveals up in calls, and an abnormal call sequence (a write tool called right after reading external content). Setting up the spans is covered in our guide to monitoring MCP agents with OpenTelemetry.</p>
+<p>The idea is an integrity check: compute a fingerprint of the approved definitions, then recompute it on a schedule. The MCP Inspector CLI queries a server with no model in the loop. Here is a real run against the reference filesystem server:.</p>
+<p>According to recent reports, the calculation keeps only what the model reads (name, description, input schema), sorted by name so that response order does not change the fingerprint. The full check script, to run as a scheduled job on an admin host:.</p>
+<p>Initialise the reference after a human review of the descriptions, and only update it after another review: it is the equivalent of a dependency review.</p>
+<p id="sec-mid-3731">According to recent reports, if your client or an MCP gateway emits spans that follow the conventions, a notifications/tools/list_changed in production deserves a check. In Dynatrace SaaS:.</p>
+<p>A tool that recently appeared in calls, with no approved catalogue change, is suspicious:.</p>
+<p>Add a view of failed calls (error.type == "tool_error") per tool: a poisoned tool trying to reach a forbidden file often produces errors before it succeeds.</p>
+<p>Dynatrace SaaS. In Settings &gt; Analyze and alert &gt; Alerts &gt; All alerts &gt; Custom alerts, Advanced tab, choose the Records data type and the query:.</p>
+<p>Each matching record raises an alert. For signals 2 and 3, a Timeseries alert on a makeTimeseries count() also works; the documentation recommends interval: 1m. The full method is in our guide to creating a Dynatrace alert.</p>
+<p>Detection has a delay. For third-party servers, add an inline control. Trail of Bits’ open source mcp-context-protector project wraps an MCP server and maps each risk to a control:.</p>
+<p>Industry observers note that its README describes trust-on-first-use pinning: server instructions, tool descriptions and input schemas are compared with an approved configuration, checked on connection and again on every notifications/tools/list_changed, and any deviation blocks tool calls until a newly introduced approval. The project describes itself as a wrapper; test it before you mandate it.</p>
+<p>It has been revealed that rarely: the payload is natural-language text, not code. You need to check the descriptions themselves, and how they change over time.</p>
+<p>Recent findings suggest that not necessarily: a server could serve one list to your check and another to the agent. That is why signals 2 and 3, observed on real traffic, matter.</p>
+<p>The conventions make them opt-in, with a warning about sensitive data. Enable them for an investigation or on a limited scope, with masking upstream.</p>
+<p>According to recent reports, MCP tool poisoning sets off no classic alert: you have to look for it. A catalogue fingerprint, spans that follow the OpenTelemetry conventions and a Dynatrace alert on deviations cover most of it. Add isolation of local servers, covered in our guide to MCP STDIO servers.</p>
+<p>Recent findings suggest that span.observer is an independent community blog, not affiliated with Dynatrace LLC. Dynatrace is a trademark of Dynatrace LLC. Sources: MCP local server security guide, OpenTelemetry semantic conventions for MCP; attributes change, so check them before building your queries.</p>
+<p id="sec-end-3731">Originally published on span.observer. French version: https://span.observer/fr/empoisonnement-d-outils-mcp-detection/.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="open-source-ai-tool-compresses-agent-logs-14x-tighter-and-34x-fas-3456.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Open-source AI tool compresses agent logs 1.4x tighter and 34x faster than top non-AI rival by using a small LLM</a></li><li><a href="latest-update-making-multi-platform-products-discoverable-to-auto-3271.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Making Multi-Platform Products Discoverable to Autonomous AI Agents (llms.txt, A2A, MCP, and x402)</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/spanobserver/mcp-tool-poisoning-detecting-it-with-traces-and-logs-8a1" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-what-we-shipped-on-docker-hub-in-2026-3732.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3732. Breaking: What we shipped on Docker Hub in 2026</a></div>
+        <div><a href="supposed-seclists-bug-tests-my-patience-3730.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3730. Supposed &#x27;Seclists Bug&#x27; Tests My Patience 🤣️🪲️ &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="open-source-ai-tool-compresses-agent-logs-14x-tighter-and-34x-fas-3456.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3456. Open-source AI tool compresses agent logs 1.4x tighter and 34x faster than top non-AI rival by using a small LLM
+        </a>
+        
+        <a href="latest-update-making-multi-platform-products-discoverable-to-auto-3271.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3271. Latest Update: Making Multi-Platform Products Discoverable to Autonomous AI Agents (llms.txt, A2A, MCP, and x402)
+        </a>
+        
+        <a href="industry-news-u-of-t-researchers-uncover-tool-from-spyware-maker--3002.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3002. Industry News: U of T researchers uncover tool from spyware maker that uses WeChat friend requests to infect devices
+        </a>
+        
+        <a href="latest-update-pre-read-work-memory-vs-live-email-connectors-a-50--2900.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2900. Latest Update: Pre-Read Work Memory vs. Live Email Connectors: A 50-Pair Zero-Hints MCP Benchmark
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="ftse-100-joins-global-stocks-in-end-of-week-rally-3828.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3828. FTSE 100 joins global stocks in end of week rally</a></li><li style="margin-bottom:5px;"><a href="arizona-state-staff-described-playing-dumb-planning-unapproved-wo-3827.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3827. Arizona State staff described &#x27;playing dumb&#x27; planning unapproved workout that led to Mayich&#x27;s collapse: report</a></li><li style="margin-bottom:5px;"><a href="wellington-altus-to-acquire-barrantagh-become-one-of-canadas-larg-3826.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3826. Wellington-Altus to acquire Barrantagh, become one of Canada’s largest independent wealth managers</a></li><li style="margin-bottom:5px;"><a href="mourners-gather-for-funeral-of-chinese-man-beaten-in-nyc-subway-s-3825.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3825. Mourners gather for funeral of Chinese man beaten in NYC subway station</a></li><li style="margin-bottom:5px;"><a href="tech-report-a-woman-buying-her-first-home-could-need-30000-more-t-3824.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3824. Tech Report: A woman buying her first home could need £30,000 more than a man for the exact same home - here’s why</a></li><li style="margin-bottom:5px;"><a href="short-seller-that-flagged-alice-huang-says-nvidia-may-be-financin-3823.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3823. Short Seller That Flagged Alice Huang Says Nvidia May Be Financing Its Own GPU Sales</a></li><li style="margin-bottom:5px;"><a href="sprott-is-about-to-corner-106-million-pounds-of-uranium-without-b-3822.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3822. Sprott Is About To Corner 106 Million Pounds Of Uranium Without Buying A Single One On The Open Market</a></li><li style="margin-bottom:5px;"><a href="tulsi-gabbard-goes-scorched-earth-on-trump-over-epstein-bill-veto-3821.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3821. Tulsi Gabbard Goes Scorched Earth On Trump Over Epstein Bill Veto Firestorm</a></li><li style="margin-bottom:5px;"><a href="latest-update-wait-until-they-start-blaming-ai-for-market-crashes-3820.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3820. Latest Update: Wait Until They Start Blaming AI For Market Crashes</a></li><li style="margin-bottom:5px;"><a href="wheatons-gold-x2-deal-opens-door-to-500-million-stream-3819.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3819. Wheaton’s Gold X2 deal opens door to $500 million stream</a></li><li style="margin-bottom:5px;"><a href="alberta-proposes-two-year-lithium-royalty-holiday-3818.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3818. Alberta proposes two-year lithium royalty holiday</a></li><li style="margin-bottom:5px;"><a href="tesla-redesigns-model-y-and-model-3-product-pages-with-newly-intr-3817.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3817. Tesla redesigns Model Y and Model 3 product pages with newly introduced trim layouts</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
