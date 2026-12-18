@@ -4,8 +4,14 @@
     <title>Portal Berita - Gadgets</title>
     <link>https://railfansday.github.io/artikelsemua1jam2/</link>
     <description>Curated news feed for Gadgets.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 22:32:26 -0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 04:01:15 -0000</lastBuildDate>
     
+            <item>
+                <title>Why your re-encoded photo rotates 90 or shifts colour on Android: EXIF orientation, ICC profiles and the downscale-first rule</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/why-your-re-encoded-photo-rotates-90-or-shifts-colour-on-android--3277.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/why-your-re-encoded-photo-rotates-90-or-shifts-colour-on-android--3277.html</guid>
+                <description>Sources indicate that A form asks for a photo "under 500 KB, 413 × 531 px". The phone gives you a 5 MB, 4032 × 3024 JPEG. You decode it, scale it, compress it, write it back — and the result is sideways, or the skin tones look grey-green. Neither bug is in the compression. They c...</description>
+            </item>
             <item>
                 <title>Apple TV’s Overlooked 7-Part Conspiracy Thriller Is the Perfect Weekend Binge</title>
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/apple-tvs-overlooked-7-part-conspiracy-thriller-is-the-perfect-we-3121.html</link>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/dua-lipa-can-sue-samsung-for-putting-her-face-on-millions-of-tv-b-2464.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/dua-lipa-can-sue-samsung-for-putting-her-face-on-millions-of-tv-b-2464.html</guid>
                 <description>A federal judge ruled that Dua Lipa can move ahead with a lawsuit accusing Samsung of plastering her face on millions of TV boxes without permission. The superstar filed the case in May, claiming Samsung had violated her likeness and infringed her intellectual property by using h...</description>
-            </item>
-            <item>
-                <title>Breaking: Apple may stop selling the Vision Pro for good, report indicates.</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-apple-may-stop-selling-the-vision-pro-for-good-report-in-2449.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-apple-may-stop-selling-the-vision-pro-for-good-report-in-2449.html</guid>
-                <description>According to recent reports, the Apple Vision Pro never really found its customer base. The futuristic VR headset originally released in February 2024, and Apple released an upgraded version with its M5 chip in October 2025. The manufacturer's operating system was recently update...</description>
             </item>
 </channel>
 </rss>

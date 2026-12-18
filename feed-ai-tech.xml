@@ -4,8 +4,38 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemua1jam2/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Thu, 17 Dec 2026 22:32:26 -0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 04:01:15 -0000</lastBuildDate>
     
+            <item>
+                <title>Old timber, newly introduced technology: How a furniture maker is using AI to give recycled hardwood a new life</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/old-timber-newly-introduced-technology-how-a-furniture-maker-is-u-3293.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/old-timber-newly-introduced-technology-how-a-furniture-maker-is-u-3293.html</guid>
+                <description>If you like this article, share it with your friends. Our homes carry memories, whether that’s the sound of kids running down the hallway after school, the chatter of friends over dinner or leaning against the kitchen countertop while waiting for your morning coffee to brew. Pres...</description>
+            </item>
+            <item>
+                <title>A spend guard for prepaid AI capacity: what I built with the CoinGecko API and Solana, and what it taught me</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/a-spend-guard-for-prepaid-ai-capacity-what-i-built-with-the-coing-3279.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/a-spend-guard-for-prepaid-ai-capacity-what-i-built-with-the-coing-3279.html</guid>
+                <description>I am a second-year IT student in Da Nang, and for the last two months I have been building Tributary alone: a self-hosted gateway that gives a team one AI key each, and prepaid AI capacity held in a USDC escrow on Solana and paid to suppliers by rule. This article is about the sm...</description>
+            </item>
+            <item>
+                <title>Gemini API Error 429 RESOURCE_EXHAUSTED, 503 and 400: Fixes</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/gemini-api-error-429-resourceexhausted-503-and-400-fixes-3272.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/gemini-api-error-429-resourceexhausted-503-and-400-fixes-3272.html</guid>
+                <description>Quick answer: A Gemini API error 429 RESOURCE_EXHAUSTED means you crossed a rate limit or quota, so wait and retry with exponential backoff, or lower your request rate. A 503 means Google's side is overloaded, so retry the same way. A 400 means your request is wrong, so fix it an...</description>
+            </item>
+            <item>
+                <title>Latest Update: Making Multi-Platform Products Discoverable to Autonomous AI Agents (llms.txt, A2A, MCP, and x402)</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-making-multi-platform-products-discoverable-to-auto-3271.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-making-multi-platform-products-discoverable-to-auto-3271.html</guid>
+                <description>Most websites are still built as if the only visitors are humans clicking through HTML pages or classic search crawlers indexing sitemap.xml. In 2026, a growing share of product discovery, vendor evaluation, and API integration happens through autonomous AI agents—and most sites ...</description>
+            </item>
+            <item>
+                <title>Latest Update: OpenAI rolls out its first ChatGPT app for Apple Watch with Dots support</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-openai-rolls-out-its-first-chatgpt-app-for-apple-wa-3253.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-openai-rolls-out-its-first-chatgpt-app-for-apple-wa-3253.html</guid>
+                <description>Sources indicate that openAI is rolling out its first ChatGPT app for Apple Watch. You can now reach your Dot from your watch face or your Mac’s menu bar. Recent findings suggest that openAI brought Dots to ChatGPT Plus earlier this month. Your Dot is a personal AI agent that can...</description>
+            </item>
             <item>
                 <title>Breaking: AI borrowing boom may be near its peak in 2027, Morgan Stanley debt chief states</title>
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-ai-borrowing-boom-may-be-near-its-peak-in-2027-morgan-st-3218.html</link>
@@ -71,36 +101,6 @@ Report Status: Preliminary – Independent Human...</description>
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/coinbase-and-anthropic-ditch-human-employees-for-ai-agents-en-mas-3135.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/coinbase-and-anthropic-ditch-human-employees-for-ai-agents-en-mas-3135.html</guid>
                 <description>Anthropic, the AI safety firm responsible for developing Claude AI models, has disclosed that its AI agents have now surpassed its human employees by a large margin. According to recent reports, anthropic revealed in a December 15, 2026 report from its Anthropic Institute, titled...</description>
-            </item>
-            <item>
-                <title>Epic COO who stated AI could make a game like GTA doubles down, states it would take "3 to 4 months"</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/epic-coo-who-stated-ai-could-make-a-game-like-gta-doubles-down-st-3131.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/epic-coo-who-stated-ai-could-make-a-game-like-gta-doubles-down-st-3131.html</guid>
-                <description>Epic Games chief operating officer Daniel Vogel, who stoked headlines and controversy with recent claims that generative AI tools could produce a game like GTA 6, has now posted a near-2,000-word argument doubling down. "My recent remarks have gotten quite a bit of attention, and...</description>
-            </item>
-            <item>
-                <title>AI companies said the quiet part out loud</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/ai-companies-said-the-quiet-part-out-loud-3091.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/ai-companies-said-the-quiet-part-out-loud-3091.html</guid>
-                <description>At Davos in January, Elon Musk remarked, “I think we may have AI smarter than any human by the end of this year or next year at the latest.”. This is the kind of hyperbole tech CEOs have been using almost every day. When I first started hearing it, I believed it. I was concerned ...</description>
-            </item>
-            <item>
-                <title>There’s Only 1 Way Nvidia Gets Back to $5 Trillion. It Has Little to Do With AI.</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/theres-only-1-way-nvidia-gets-back-to-5-trillion-it-has-little-to-3087.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/theres-only-1-way-nvidia-gets-back-to-5-trillion-it-has-little-to-3087.html</guid>
-                <description>By Steven Porrello – Dec 17, 2026 at 4:55PM EST. 10 stocks we like better than Nvidia ›. It's been one thing after another for Nvidia (NVDA +11.75%) lately, as anyone who owns or follows the stock can probably tell you. According to recent reports, so it wasn't much of a surprise...</description>
-            </item>
-            <item>
-                <title>Industry News: Anthropic Adds New Voice, Writing and Task Execution Tools to Claude</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/industry-news-anthropic-adds-new-voice-writing-and-task-execution-3082.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/industry-news-anthropic-adds-new-voice-writing-and-task-execution-3082.html</guid>
-                <description>Anthropic dropped a series of new features for Claude on Thursday, allowing you to write with your voice, use live translation and assign tasks to Claude in voice mode, as well as expanded language support for dictation and voice. Recent findings suggest that some features are av...</description>
-            </item>
-            <item>
-                <title>Stock Market Today, Dec. 17: SpaceX Rises as CEO Elon Musk Denies AI Chip Report</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/stock-market-today-dec-17-spacex-rises-as-ceo-elon-musk-denies-ai-3076.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/stock-market-today-dec-17-spacex-rises-as-ceo-elon-musk-denies-ai-3076.html</guid>
-                <description>By Robert Izquierdo – Dec 17, 2026 at 5:10PM EST. NASDAQ · As of 4:00 PM ET 12/17/26. Space Exploration Technologies (SPCX +3.53%), a reusable rockets, AI, and satellite broadband services provider better known as SpaceX, closed at $152.41, up 3.53%. On Thursday, shares rose amid...</description>
             </item>
 </channel>
 </rss>

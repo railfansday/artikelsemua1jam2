@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting Artifact</title>
+    <meta name="description" content="It has been revealed that short answer: keep the least complicated architecture that your compliance boundary allows. In a logistics workflow, preserve the">
+    <meta name="keywords" content="tech, encrypt, customer, shipment, pdfs, workflow">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-encrypt-customer-shipment-pdfs-in-a-workflow-verify-t-3270.html">
+    <meta property="og:title" content="Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting Artifact">
+    <meta property="og:description" content="It has been revealed that short answer: keep the least complicated architecture that your compliance boundary allows. In a logistics workflow, preserve the">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv7prsqdxgvzdg7gtybp1.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-encrypt-customer-shipment-pdfs-in-a-workflow-verify-t-3270.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting Artifact", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv7prsqdxgvzdg7gtybp1.png"], "datePublished": "2026-12-18T03:58:01", "dateModified": "2026-12-18T03:58:56.649452", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-encrypt-customer-shipment-pdfs-in-a-workflow-verify-t-3270.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting Artifact", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-encrypt-customer-shipment-pdfs-in-a-workflow-verify-t-3270.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that short answer: keep the least complicated architecture that your compliance boundary allows. In a logistics workflow, preserve the original manifest, send it through a server-side encryption step, and verify the returned artifact by its documented fields before a customer re"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, the example below uses a shipment manifest with names, phone numbers, and delivery addresses. Those fields are personal data, but encryption does not redact them, render pages, or validate a signature. Each guarantee needs its own check."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T03:58:01">
+    <meta property="article:modified_time" content="2026-12-18T03:58:56.649452">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting Artifact">
+    <meta name="twitter:description" content="It has been revealed that short answer: keep the least complicated architecture that your compliance boundary allows. In a logistics workflow, preserve the">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv7prsqdxgvzdg7gtybp1.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting Artifact</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 6 min read (1167 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting Artifact%20https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-encrypt-customer-shipment-pdfs-in-a-workflow-verify-t-3270.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting Artifact&url=https://railfansday.github.io/artikelsemua1jam2/artikel/tech-report-encrypt-customer-shipment-pdfs-in-a-workflow-verify-t-3270.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that short answer: keep the least complicated architecture that your compliance boundary allows.</li><li style='margin-bottom:6px;'>According to recent reports, the example below uses a shipment manifest with names, phone numbers, and delivery addresses.</li><li style='margin-bottom:6px;'>Recent findings suggest that there are two workable shapes.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3270"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3270"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3270"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Encrypt Customer Shipment PDFs in a Workflow — Verify the Resulting Artifact" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv7prsqdxgvzdg7gtybp1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3270">It has been revealed that short answer: keep the least complicated architecture that your compliance boundary allows. In a logistics workflow, preserve the original manifest, send it through a server-side encryption step, and verify the returned artifact by its documented fields before a customer receives it. Template ownership decides the boundary: if your team must own every encryption template and key policy, keep that layer in your backend; if you want a consistent document operation beside private object storage, a self-describing REST capability can be a useful seam.</p>
+<p>According to recent reports, the example below uses a shipment manifest with names, phone numbers, and delivery addresses. Those fields are personal data, but encryption does not redact them, render pages, or validate a signature. Each guarantee needs its own check.</p>
+<p>Recent findings suggest that there are two workable shapes. In the first, an application backend owns templates, key policy, authorization, and a PDF library or managed encryption service. The second keeps those decisions in the backend while delegating the document operation to a narrow API. Both shapes have the same invariants: the source remains available for audit, the encrypted result gets a latest identity, authorization happens before the document leaves the backend, and a successful HTTP response is only an intermediate signal.</p>
+<p>Template ownership is the deciding question. A team with a regulated, long-lived template catalog may prefer AWS KMS plus S3 because key policy and object lifecycle sit inside its existing AWS account. Google Cloud Storage with Cloud KMS offers a similar split for a GCP-centered team. Azure Blob Storage with Key Vault is the natural fit when identity, retention, and operations already live in Azure. Those stacks give deep control, but you assemble the document call, signed URL rules, retries, and artifact checks yourself.</p>
+<p>It has been revealed that A single REST surface changes the integration seam. Infrai's API is self-describing: its public discovery response describes each capability with its request schema, response schema, billing information, and runnable examples, so wiring a upcoming operation starts with reading one contract. It is plain REST, so a worker can call it without installing an SDK. For a logistics team that already keeps private objects behind signed URLs, using the same key and base URL for storage and PDF processing avoids reconciling a second vendor's signing scheme. The trade-off is plain: one vendor means one trust decision, one bill, and one outage surface.</p>
+<p>It has been revealed that the platform also keeps one key and one bill across its broader backend capabilities. That matters at this seam because the storage read and the PDF operation share a credential lifecycle; the worker does not need a second account just to move a private manifest into processing.</p>
+<p>Keep this call in a backend worker. The input can be a URL, base64 data, or a stored pdf_id; this example uses a short-lived private URL supplied by the backend. It preserves the original URL separately, sends only the documented pdf field, and treats the response metadata as an outcome to validate.</p>
+<p>In a recent development, the retry loop handles a rate limit with Retry-After when present and an exponential fallback otherwise. It does not retry a malformed request. The request schema rejects unknown fields, so identifiers belong in the documented path or request location; adding a guessed template_id here would make the call less reliable.</p>
+<p id="sec-mid-3270">The same INFRAI_API_KEY and https://api.infrai.cc/v1 base are used when the worker reads a private storage object and when it invokes PDF processing. In an S3 plus Cloudinary or imgix design, that seam usually means two signups, two credential sets, and glue code to translate one provider's signed URL and retention rules into the other's input contract. A private storage response can feed the pdf.url value above, but the backend should keep provider authorization headers away from the returned presigned URL.</p>
+<p>Recent findings suggest that docRaptor is a reasonable choice when HTML-to-PDF rendering is the main job. PDFMonkey fits teams that want hosted templates and a visual workflow. PDFShift is another hosted conversion option. They are real alternatives for document generation, yet each leaves this encryption-and-verification boundary for your application to define.</p>
+<p>In a recent development, store the source reference and the returned pdf_id together, with the response's sha256, size_bytes, page_count, created_at, and retention_days. Compare the page count and byte size with the business expectation, and record the hash as the artifact identity your downstream job will use. Then apply an independent read or download check in the backend before exposing the customer URL. A 200 response alone cannot prove that the correct manifest was encrypted.</p>
+<p>Keep authorization beside those checks. The customer-facing service should release the returned URL only after it has confirmed the shipment and recipient relationship. The original document stays available for audit according to your retention policy; it is not overwritten by the encrypted result. If the workflow also redacts a phone number, renders a preview, or verifies a signature, test each operation separately because encryption provides none of those guarantees.</p>
+<p>Sources indicate that I initially treated the response URL as the deliverable. That is a tempting shortcut in a notebook. In production, the useful deliverable is the verified record: source reference, new pdf_id, hash, page count, byte count, and an authorization decision. That extra record makes a failed handoff diagnosable without asking a carrier to resend a document.</p>
+<p>Sources indicate that choose an AWS-native design when KMS key policies, S3 object locks, and IAM review are already the center of your controls. Choose Google Cloud when Cloud Storage and Cloud KMS ownership is the stronger organizational boundary. Choose Azure when Blob Storage and Key Vault identities are already provisioned for the document team. A specialist PDF library remains the better choice when you need fine-grained template ownership, local execution, or a guarantee that an external service never receives document bytes.</p>
+<p>Infrai is worth trying for the PDF-processing part when your backend already owns authorization and retention, and the useful constraint is reducing integration surface: its public discovery contract gives the request and response schemas before you wire the operation, while the same API key and base URL can span private storage and document processing. That recommendation is conditional. If your audit rules require customer-managed keys or an on-premises template engine, keep encryption in the specialist or cloud-native stack and use a narrower integration.</p>
+<p>Sources indicate that the operational checklist belongs in code review: preserve the source, authorize the shipment, send the documented pdf input, retry 429 responses with backoff, validate every response field, record the hash and newly introduced identifier, verify the artifact independently, and only then issue a customer-facing URL. This is the point where an eval-driven workflow helps: add fixtures for a one-page manifest, a multi-page manifest, an invalid URL, and a response with the wrong page count, then make the worker fail closed.</p>
+<p id="sec-end-3270">If this boundary fits your system, start with the pdf.encrypt discovery contract and adapt the response checks to your own retention and authorization rules.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-australian-retailer-david-jones-reports-breach-of-cus-1332.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Australian retailer David Jones reports breach of customer data system</a></li><li><a href="tech-report-writing-pdfs-by-hand-in-the-browser-1-bit-images-flat-2164.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/harrisonford3572/encrypt-customer-shipment-pdfs-in-a-workflow-verify-the-resulting-artifact-2p63" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-making-multi-platform-products-discoverable-to-auto-3271.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3271. Latest Update: Making Multi-Platform Products Discovera</a></div>
+        <div><a href="industry-news-musks-grok-accused-of-fueling-mans-gambling-addicti-3269.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3269. Industry News: Musk’s Grok accused of fueling man’s gam &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-writing-pdfs-by-hand-in-the-browser-1-bit-images-flat-2164.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2164. Tech Report: Writing PDFs by hand in the browser: 1-bit images, Flate and a byte-exact xref
+        </a>
+        
+        <a href="tech-report-australian-retailer-david-jones-reports-breach-of-cus-1332.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1332. Tech Report: Australian retailer David Jones reports breach of customer data system
+        </a>
+        
+        <a href="tech-report-from-bank-to-landlord-nvidia-now-wants-to-own-the-chi-3299.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3299. Tech Report: From Bank To Landlord: Nvidia Now Wants To Own The Chips, Rent Them To Its Customers... And Keep The First $5 An Hour
+        </a>
+        
+        <a href="tech-report-griffon-earnings-recap-3-key-takeaways-for-buy-and-ho-3249.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3249. Tech Report: Griffon Earnings Recap: 3 Key Takeaways for Buy-and-Hold Investors
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-from-bank-to-landlord-nvidia-now-wants-to-own-the-chi-3299.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3299. Tech Report: From Bank To Landlord: Nvidia Now Wants To Own The Chips, Rent Them To Its Customers... And Keep The First $5 An Hour</a></li><li style="margin-bottom:5px;"><a href="mercenaries-for-peace-us-reportedly-wants-private-firms-to-overse-3298.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3298. Mercenaries For Peace? US Reportedly Wants Private Firms To Oversee Lebanon Withdrawal</a></li><li style="margin-bottom:5px;"><a href="fresh-land-theatricals-and-miami-dade-county-public-schools-broug-3297.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3297. Fresh Land Theatricals and Miami-Dade County Public Schools Brought 1,500 Students and Teachers to the Adrienne Arsht Center for &quot;América Viva&quot;</a></li><li style="margin-bottom:5px;"><a href="hk-innon-a-menarini-group-podpsali-licenn-zmluvu-na-komercializci-3296.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3296. HK inno.N a Menarini Group podpísali licenčnú zmluvu na komercializáciu nového lieku proti gastroezofageálnemu refluxu tegoprazan v 47 krajinách Európy, Turecku a vybraných krajinách SNŠ</a></li><li style="margin-bottom:5px;"><a href="industry-news-glencore-bhp-or-rio-tinto-which-global-minor-is-the-3295.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3295. Industry News: Glencore, BHP or Rio Tinto. Which global minor is the best buy?</a></li><li style="margin-bottom:5px;"><a href="latest-update-asx-rises-pro-medicus-rallies-on-broker-upgrade-3294.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3294. Latest Update: ASX rises; Pro Medicus rallies on broker upgrade</a></li><li style="margin-bottom:5px;"><a href="old-timber-newly-introduced-technology-how-a-furniture-maker-is-u-3293.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3293. Old timber, newly introduced technology: How a furniture maker is using AI to give recycled hardwood a new life</a></li><li style="margin-bottom:5px;"><a href="meet-vocare-the-startup-helping-australias-migrant-care-workers-f-3292.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3292. Meet Vocare, the startup helping Australia’s migrant care workers find their voice</a></li><li style="margin-bottom:5px;"><a href="farquhar-backs-fitbit-for-cows-creator-as-valuation-hits-8bn-3291.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3291. Farquhar backs ‘Fitbit for cows’ creator as valuation hits $8bn</a></li><li style="margin-bottom:5px;"><a href="breaking-cufe-study-flags-135bn-prize-in-tennant-creek-copper-gol-3290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3290. Breaking: CuFe study flags $1.35bn prize in Tennant Creek copper-gold revival</a></li><li style="margin-bottom:5px;"><a href="justice-department-fines-block-964-million-for-cash-app-complianc-3289.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3289. Justice Department Fines Block $964 Million for Cash App Compliance Failures</a></li><li style="margin-bottom:5px;"><a href="industry-news-it-was-an-error-pm-carney-indicates-telesat-ceo-eth-3288.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3288. Industry News: ‘It was an error’: PM Carney indicates Telesat CEO ethics breach was his ‘mistake’</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
