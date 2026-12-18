@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.</title>
+    <meta name="description" content="According to recent reports, this week I published a guide on authentication for small apps. Its first section is titled &quot;Do not build auth yourself.&quot; Use ">
+    <meta name="keywords" content="wrote, build, auth, yourself, sign, lines">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/i-wrote-do-not-build-auth-yourself-my-own-apps-sign-in-is-157-lin-3975.html">
+    <meta property="og:title" content="I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.">
+    <meta property="og:description" content="According to recent reports, this week I published a guide on authentication for small apps. Its first section is titled &quot;Do not build auth yourself.&quot; Use ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvegz578ch0t5dqogld8x.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/i-wrote-do-not-build-auth-yourself-my-own-apps-sign-in-is-157-lin-3975.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvegz578ch0t5dqogld8x.png"], "datePublished": "2026-12-18T21:35:48", "dateModified": "2026-12-18T21:52:06.789027", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/i-wrote-do-not-build-auth-yourself-my-own-apps-sign-in-is-157-lin-3975.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/i-wrote-do-not-build-auth-yourself-my-own-apps-sign-in-is-157-lin-3975.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, this week I published a guide on authentication for small apps. Its first section is titled \"Do not build auth yourself.\" Use a managed provider, it indicates, and spend your effort on the edges: account deletion, sessions you can revoke, the user who cannot get in."}}, {"@type": "Question", "name": "What are the key details about I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-?", "acceptedAnswer": {"@type": "Answer", "text": "Then I opened Upwork Scout, my AI-matched Upwork job alert app, and read its sign-in code. It is a hand-rolled email magic link. Four files, 157 lines, built on jose and Firestore. I wrote every one of them."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T21:35:48">
+    <meta property="article:modified_time" content="2026-12-18T21:52:06.789027">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.">
+    <meta name="twitter:description" content="According to recent reports, this week I published a guide on authentication for small apps. Its first section is titled &quot;Do not build auth yourself.&quot; Use ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvegz578ch0t5dqogld8x.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 4 min read (751 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.%20https://railfansday.github.io/artikelsemua1jam2/artikel/i-wrote-do-not-build-auth-yourself-my-own-apps-sign-in-is-157-lin-3975.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.&url=https://railfansday.github.io/artikelsemua1jam2/artikel/i-wrote-do-not-build-auth-yourself-my-own-apps-sign-in-is-157-lin-3975.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, this week I published a guide on authentication for small apps.</li><li style='margin-bottom:6px;'>Then I opened Upwork Scout, my AI-matched Upwork job alert app, and read its sign-in code.</li><li style='margin-bottom:6px;'>Sources indicate that so this post holds my own code up to my own guide.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3975"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3975"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3975"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT." loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fvegz578ch0t5dqogld8x.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3975">According to recent reports, this week I published a guide on authentication for small apps. Its first section is titled "Do not build auth yourself." Use a managed provider, it indicates, and spend your effort on the edges: account deletion, sessions you can revoke, the user who cannot get in.</p>
+<p>Then I opened Upwork Scout, my AI-matched Upwork job alert app, and read its sign-in code. It is a hand-rolled email magic link. Four files, 157 lines, built on jose and Firestore. I wrote every one of them.</p>
+<p>Sources indicate that so this post holds my own code up to my own guide. Some of it holds. One part is a bug I would flag in a client review in thirty seconds.</p>
+<p>All three token types are HS256, signed with one AUTH_SECRET.</p>
+<p>Sources indicate that I skipped Firebase Authentication even though the app already uses Firestore. One sign-in method, no mobile client: a magic link felt like fifty lines of work. The flow was. The edges were not.</p>
+<p>Credit where due, mostly to past me being paranoid:.</p>
+<p>This is the line that made me laugh, then wince:.</p>
+<p>Sources indicate that my guide notes account deletion is "a requirement, not a nice-to-have" and should be one backend function that support and the user both call. Upwork Scout is a web app, so the App Store and Play rules that force the issue do not apply. That explains why I skipped it. It does not make skipping it right. Anyone who asks me to delete their data today gets a manual Firestore session.</p>
+<p>verifyToken checks the signature, expiry and purpose. Nothing records that the link was used. For 15 minutes, every click on it, from any device, gets a fresh 30 day session. A forwarded email is a forwarded login.</p>
+<p id="sec-mid-3975">There is an honest counterpoint, which is why I am not calling this a pure bug. Corporate mail scanners sometimes fetch links before the human clicks. A strictly single-use link that is consumed by a scanner's GET leaves the real user staring at "expired." Reusable-for-15-minutes is accidentally scanner-proof.</p>
+<p>This is the one I would flag in a client review:.</p>
+<p>Base64 turns 3 bytes into 4 characters, so 60 characters covers the first 45 characters of the email. Two addresses that share their first 45 characters get the same user ID, and request-link happily signs in the second person to the first person's document, filters, profile and all. It takes long addresses with an identical start, so it is rare. But "rare" is not a property I want in an identity function, and the request route never checks that the stored email matches the one that just asked.</p>
+<p>It has a second cost. Because the ID is derived from the address, a user cannot change their email. The newly introduced address is a new user. And since the ID sits inside the document keys of matches and deliveries, migrating to random IDs later means rewriting those collections, not one field.</p>
+<p>Industry observers note that request-link writes the user document before the address is verified. The 60 second throttle is per address, so a script cycling through addresses creates one unverified document and one outgoing email per address, with no per-IP limit. Nothing cleans up documents that never verify. It is still a form anyone can point at someone else's inbox.</p>
+<p>Industry observers note that none of this is shipped yet. In order:.</p>
+<p>Sources indicate that I am leaving the 15 minute reusable link as it is for now, because of the scanner tradeoff. If I change it, the verify page will show a "Sign in" button that does a POST, so a scanner's GET cannot consume it.</p>
+<p>My guide was right, and I am the evidence. The flow itself was quick to build. The parts my guide lists as "where the real work is" (deletion, revocation, recovery) are exactly the parts I never got to. A managed provider would have handed me revocation and a delete-user call for free, and it would not have let me derive an identity from a truncated string.</p>
+<p>Industry observers note that I also reviewed my own SaaS's delete button last week and found it deleted less than it promised. This time the delete button does not exist at all. I am not sure which is worse.</p>
+<p id="sec-end-3975">If you rolled your own magic link for a small app, did you make the link single-use, and how did you deal with mail scanners clicking it first?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-living-single-costs-more-split-housing-then-build-y-40.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Living Single Costs More – Split Housing, Then Build Your Own Safety Net</a></li><li><a href="our-expo-apps-web-build-loaded-fine-then-we-tapped-things-7-silen-1194.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Our Expo app&#x27;s web build loaded fine. Then we tapped things: 7 silent failures in react-native-web</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/nabeelbaghoor/i-wrote-do-not-build-auth-yourself-my-own-apps-sign-in-is-157-lines-of-hand-rolled-jwt-2dab" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="list-a-background-work-queue-in-a-worker-workflow-choose-replayab-3976.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3976. List a Background Work Queue in a Worker Workflow — Cho</a></div>
+        <div><a href="speed-up-a-video-in-the-browser-with-ffmpegwasm-no-server-upload-3974.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3974. Speed Up a Video in the Browser with ffmpeg.wasm (No Se &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="our-expo-apps-web-build-loaded-fine-then-we-tapped-things-7-silen-1194.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1194. Our Expo app's web build loaded fine. Then we tapped things: 7 silent failures in react-native-web
+        </a>
+        
+        <a href="auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #716. Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for
+        </a>
+        
+        <a href="industry-news-living-single-costs-more-split-housing-then-build-y-40.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #40. Industry News: Living Single Costs More – Split Housing, Then Build Your Own Safety Net
+        </a>
+        
+        <a href="tech-report-apple-totally-overhauled-your-iphones-health-app-to-f-3913.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3913. Tech Report: Apple Totally Overhauled Your iPhone’s Health App to Focus on Longevity
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="that-figure-skating-show-hill-gillies-laud-aymoz-following-grand--4015.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4015. That Figure Skating Show: Hill, Gillies laud Aymoz following Grand Prix controversy</a></li><li style="margin-bottom:5px;"><a href="tech-report-trumps-year-of-bust-and-destruction-the-president-get-4014.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4014. Tech Report: Trump’s year of bust and destruction: The President gets poorer as he flails</a></li><li style="margin-bottom:5px;"><a href="break-to-pipe-supplying-sole-water-source-to-alberta-town-prompts-4013.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4013. Break to pipe supplying sole water source to Alberta town prompts alert</a></li><li style="margin-bottom:5px;"><a href="macklem-indicates-payment-systems-could-go-down-for-days-be-prepa-4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Macklem indicates payment systems could go down for days: ‘Be prepared’</a></li><li style="margin-bottom:5px;"><a href="former-dri-healthcare-trust-ceo-agrees-to-pay-12-million-to-settl-4011.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4011. Former DRI Healthcare Trust CEO agrees to pay $1.2-million to settle OSC allegations</a></li><li style="margin-bottom:5px;"><a href="museums-association-can-review-art-in-risley-firm-insolvency-for--4010.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4010. Museums association can review art in Risley firm insolvency for Indigenous items</a></li><li style="margin-bottom:5px;"><a href="very-bad-and-getting-worse-why-the-legal-saga-keeps-swirling-arou-4009.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4009. &#x27;Very bad and getting worse&#x27;: Why the legal saga keeps swirling around Andrew Mountbatten-Windsor</a></li><li style="margin-bottom:5px;"><a href="latest-update-luigi-mangione-sentenced-to-more-than-35-years-in-p-4008.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4008. Latest Update: Luigi Mangione sentenced to more than 35 years in prison in killing of UnitedHealthcare CEO</a></li><li style="margin-bottom:5px;"><a href="oh-dear-condo-prices-dropped-by-16-to-34-in-32-bigger-markets-alr-4007.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4007. Oh Dear, Condo Prices Dropped by 16% to 34% in 32 Bigger Markets Already, and by 8% to 15% in another 31 Markets</a></li><li style="margin-bottom:5px;"><a href="small-church-makes-sure-nursing-home-residents-arent-forgotten-4006.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4006. Small church makes sure nursing home residents aren’t forgotten</a></li><li style="margin-bottom:5px;"><a href="paris-baguette-expands-their-growing-footprint-with-a-grand-openi-4005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4005. Paris Baguette Expands Their Growing Footprint with a Grand Opening in Silver Spring, Maryland on December 22</a></li><li style="margin-bottom:5px;"><a href="tech-report-peninsula-papagayo-hosts-carlos-alcaraz-for-exclusive-4004.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4004. Tech Report: Peninsula Papagayo Hosts Carlos Alcaraz for Exclusive Tennis Experience</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

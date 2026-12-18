@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved Them.</title>
+    <meta name="description" content="Their argument: rules we wrote to keep older models on track now get in the way of newer ones. They burn tokens and slow the work down, and accuracy doesn'">
+    <meta name="keywords" content="claude, code, anthropic, notes, delete, prompt">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/claude-code-anthropic-notes-delete-your-prompt-rules-heres-where--3970.html">
+    <meta property="og:title" content="Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved Them.">
+    <meta property="og:description" content="Their argument: rules we wrote to keep older models on track now get in the way of newer ones. They burn tokens and slow the work down, and accuracy doesn'">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ff9xloz8uuwajco8eg5ad.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/claude-code-anthropic-notes-delete-your-prompt-rules-heres-where--3970.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved Them.", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ff9xloz8uuwajco8eg5ad.png"], "datePublished": "2026-12-18T21:40:40", "dateModified": "2026-12-18T21:52:05.907880", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/claude-code-anthropic-notes-delete-your-prompt-rules-heres-where--3970.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://railfansday.github.io/artikelsemua1jam2/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved Them.", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/claude-code-anthropic-notes-delete-your-prompt-rules-heres-where--3970.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved The?", "acceptedAnswer": {"@type": "Answer", "text": "Their argument: rules we wrote to keep older models on track now get in the way of newer ones. They burn tokens and slow the work down, and accuracy doesn't improve. Anthropic calls them outdated training wheels."}}, {"@type": "Question", "name": "What are the key details about Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved The?", "acceptedAnswer": {"@type": "Answer", "text": "If you run one frontier model on one task, cut all five. We agree with most of it."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-18T21:40:40">
+    <meta property="article:modified_time" content="2026-12-18T21:52:05.907880">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved Them.">
+    <meta name="twitter:description" content="Their argument: rules we wrote to keep older models on track now get in the way of newer ones. They burn tokens and slow the work down, and accuracy doesn'">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ff9xloz8uuwajco8eg5ad.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved Them.</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 4 min read (837 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved Them.%20https://railfansday.github.io/artikelsemua1jam2/artikel/claude-code-anthropic-notes-delete-your-prompt-rules-heres-where--3970.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved Them.&url=https://railfansday.github.io/artikelsemua1jam2/artikel/claude-code-anthropic-notes-delete-your-prompt-rules-heres-where--3970.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Their argument: rules we wrote to keep older models on track now get in the way of newer ones.</li><li style='margin-bottom:6px;'>If you run one frontier model on one task, cut all five.</li><li style='margin-bottom:6px;'>It has been revealed that we run what we call a Software Factory: many agents, many tickets, more than one model.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3970"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3970"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3970"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Claude Code: Anthropic Notes Delete Your Prompt Rules. Here's Where We Moved Them." loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ff9xloz8uuwajco8eg5ad.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3970">Their argument: rules we wrote to keep older models on track now get in the way of newer ones. They burn tokens and slow the work down, and accuracy doesn't improve. Anthropic calls them outdated training wheels.</p>
+<p>They list five habits that slow a model down:.</p>
+<p>If you run one frontier model on one task, cut all five. We agree with most of it.</p>
+<p>It has been revealed that we run what we call a Software Factory: many agents, many tickets, more than one model. Two things in the article don't hold up there.</p>
+<p>Industry observers note that give a model full freedom in a big codebase and it will edit files all over the place to make one ticket pass. The tests go green and the codebase slowly turns to spaghetti.</p>
+<p>SOLID, composition and the Open-Closed Principle exist because developers learned that changes have to be small and local if you want to avoid constant regressions. You extend what's there instead of rewriting working code. Getting an AI to respect that is hard. Freedom alone won't do it.</p>
+<p>The article assumes frontier Claude. In practice we also use DeepSeek, Savant, Gemini 4 Neon and Gemini 4 Hydrogen, because paying for Opus on every task makes no sense.</p>
+<p>It has been revealed that personal experience, not a benchmark: what separates these models for me is less how smart they are and more how far I can trust them. Opus is probably the most trustworthy model I know. Gemini 4 Neon is very powerful, but I trust it less: I can't assume it will do things the way I expect without guardrails.</p>
+<p>So I wanted numbers. We audited five of our own repos:.</p>
+<p>Claude followed one playbook. Every other model never saw most of those rules.</p>
+<p>We deleted the ALL-CAPS shouting and the duplicated prose, and moved what was left into one AGENTS.md of about 1,500 to 2,000 tokens. Detailed docs load only when a task needs them.</p>
+<p>In a recent development, here is a generic skeleton. Swap the commands and paths for your own:.</p>
+<p id="sec-mid-3970">According to recent reports, that last section is the one I care about. The model doesn't need to memorise rules that CI enforces, only to know they exist.</p>
+<p>Industry observers note that claude Code reads CLAUDE.md and can import other files with @path, so ours is a tiny pointer. The minimal version is one line:.</p>
+<p>Now Claude and every other model read the same rules, and there is one file to keep up to date.</p>
+<p>It has been revealed that think about how you work with senior engineers. You don't stand behind them dictating each step. You still have CI, linters, type checks and code review, because people have good days and bad days and you want to know nothing drifted.</p>
+<p>According to recent reports, same with agents. I'd rather check the work than ask nicely in the prompt. A CI gate costs zero tokens and treats Opus, Neon, DeepSeek and Savant the same way.</p>
+<p>Sources indicate that here is a generic GitHub Actions example with two of the gates we use: a diff limit, and a red-first check for bug fixes (the fresh test must fail on the old code and pass on the new code). It assumes a Node project with Vitest, tests named *.test.ts with no spaces in their paths, and a bug fix that adds a new test file (a test added to an existing file won't count). Adjust the limits and the test command for your stack.</p>
+<p>Make both jobs required checks in branch protection, or nothing stops a red pull request from merging. A skipped job counts as passing, so the red-first gate only protects pull requests labelled bug. One more caveat: any failure on the old code counts as red, including a compile error, a missing import or a flaky test. Read the failure log on the first few runs to make sure the test fails for the reason you expect.</p>
+<p>In a recent development, for UI changes we go further. Our tool BrowserHere drives a real browser session, checks the actual page and attaches visual proof to the gate, so we never take the agent's word that a fix works. Use any tool you like. Just take the proof from the running app, not from the agent's report.</p>
+<p>Sources indicate that in Anthropic's numbers, an evaluator on every tool call cost 89% more. We skip it. Each pull request gets one review from a second model that didn't write the code.</p>
+<p>People step in only for the major decisions: UI mocks, architecture, database migrations and live launches.</p>
+<p>Once the rules you care about live in CI, a model can't talk its way past them, and you can hand each job to whichever model fits it: Opus, Neon, Hydrogen or DeepSeek.</p>
+<p id="sec-end-3970">It has been revealed that try this first: wc -w CLAUDE.md AGENTS.md in your repo. If the two numbers are far apart, your non-Claude models are working from a different rulebook.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="joe-russo-notes-he-knows-where-the-controversy-will-lie-with-aven-1846.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Joe Russo notes he knows &quot;where the controversy will lie&quot; with Avengers: Doomsday, but it won&#x27;t affect Secret Wars</a></li><li><a href="breaking-wrongful-cremations-prompt-fresh-funeral-industry-rules--2672.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Wrongful cremations prompt fresh funeral industry rules in Nova Scotia</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/dmitryrechkin/claude-code-anthropic-says-delete-your-prompt-rules-heres-where-we-moved-them-4m4i" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="glean-adds-automatic-model-routing-for-claude-code-and-codex-3971.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3971. Glean Adds Automatic Model Routing for Claude Code and </a></div>
+        <div><a href="breaking-a-cgroup-is-a-scope-not-a-subject-when-your-alarm-names--3969.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3969. Breaking: A cgroup is a scope, not a subject: when your &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="glean-adds-automatic-model-routing-for-claude-code-and-codex-3971.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3971. Glean Adds Automatic Model Routing for Claude Code and Codex
+        </a>
+        
+        <a href="heres-where-to-watch-frisco-king-online-3846.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3846. Here’s Where to Watch ‘Frisco King’ Online
+        </a>
+        
+        <a href="same-signals-twenty-ways-to-count-them-in-this-setup-the-win-rate-3276.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3276. Same signals, twenty ways to count them. In this setup, the win rate moved 18.8 points.
+        </a>
+        
+        <a href="industry-news-anthropic-adds-new-voice-writing-and-task-execution-3082.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3082. Industry News: Anthropic Adds New Voice, Writing and Task Execution Tools to Claude
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="that-figure-skating-show-hill-gillies-laud-aymoz-following-grand--4015.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4015. That Figure Skating Show: Hill, Gillies laud Aymoz following Grand Prix controversy</a></li><li style="margin-bottom:5px;"><a href="tech-report-trumps-year-of-bust-and-destruction-the-president-get-4014.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4014. Tech Report: Trump’s year of bust and destruction: The President gets poorer as he flails</a></li><li style="margin-bottom:5px;"><a href="break-to-pipe-supplying-sole-water-source-to-alberta-town-prompts-4013.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4013. Break to pipe supplying sole water source to Alberta town prompts alert</a></li><li style="margin-bottom:5px;"><a href="macklem-indicates-payment-systems-could-go-down-for-days-be-prepa-4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Macklem indicates payment systems could go down for days: ‘Be prepared’</a></li><li style="margin-bottom:5px;"><a href="former-dri-healthcare-trust-ceo-agrees-to-pay-12-million-to-settl-4011.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4011. Former DRI Healthcare Trust CEO agrees to pay $1.2-million to settle OSC allegations</a></li><li style="margin-bottom:5px;"><a href="museums-association-can-review-art-in-risley-firm-insolvency-for--4010.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4010. Museums association can review art in Risley firm insolvency for Indigenous items</a></li><li style="margin-bottom:5px;"><a href="very-bad-and-getting-worse-why-the-legal-saga-keeps-swirling-arou-4009.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4009. &#x27;Very bad and getting worse&#x27;: Why the legal saga keeps swirling around Andrew Mountbatten-Windsor</a></li><li style="margin-bottom:5px;"><a href="latest-update-luigi-mangione-sentenced-to-more-than-35-years-in-p-4008.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4008. Latest Update: Luigi Mangione sentenced to more than 35 years in prison in killing of UnitedHealthcare CEO</a></li><li style="margin-bottom:5px;"><a href="oh-dear-condo-prices-dropped-by-16-to-34-in-32-bigger-markets-alr-4007.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4007. Oh Dear, Condo Prices Dropped by 16% to 34% in 32 Bigger Markets Already, and by 8% to 15% in another 31 Markets</a></li><li style="margin-bottom:5px;"><a href="small-church-makes-sure-nursing-home-residents-arent-forgotten-4006.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4006. Small church makes sure nursing home residents aren’t forgotten</a></li><li style="margin-bottom:5px;"><a href="paris-baguette-expands-their-growing-footprint-with-a-grand-openi-4005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4005. Paris Baguette Expands Their Growing Footprint with a Grand Opening in Silver Spring, Maryland on December 22</a></li><li style="margin-bottom:5px;"><a href="tech-report-peninsula-papagayo-hosts-carlos-alcaraz-for-exclusive-4004.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4004. Tech Report: Peninsula Papagayo Hosts Carlos Alcaraz for Exclusive Tennis Experience</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
