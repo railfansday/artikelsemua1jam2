@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden</title>
+    <meta name="description" content="Industry observers note that during the macOS 27.3 beta cycle, I shared two Terminal workarounds for hiding the new menu bar indicator. Unfortunately, neit">
+    <meta name="keywords" content="here, keeping, macos, menu, indicator, hidden">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/heres-how-im-keeping-the-new-macos-273-menu-bar-indicator-hidden-4218.html">
+    <meta property="og:title" content="Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden">
+    <meta property="og:description" content="Industry observers note that during the macOS 27.3 beta cycle, I shared two Terminal workarounds for hiding the new menu bar indicator. Unfortunately, neit">
+    <meta property="og:image" content="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/disbar.webp?resize=1200,628">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/heres-how-im-keeping-the-new-macos-273-menu-bar-indicator-hidden-4218.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden", "image": ["https://9to5mac.com/wp-content/uploads/sites/6/2026/12/disbar.webp?resize=1200,628"], "datePublished": "2026-12-19T16:30:57+00:00", "dateModified": "2026-12-19T16:33:49.480478", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/heres-how-im-keeping-the-new-macos-273-menu-bar-indicator-hidden-4218.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/heres-how-im-keeping-the-new-macos-273-menu-bar-indicator-hidden-4218.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that during the macOS 27.3 beta cycle, I shared two Terminal workarounds for hiding the new menu bar indicator. Unfortunately, neither survived Monday’s macOS 27.3 release."}}, {"@type": "Question", "name": "What are the key details about Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, the good news is that a free Mac app called Disbar has proved reliable. So far, the indicator has stayed hidden, and the latest update addresses my biggest reservation about using Disbar."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T16:30:57+00:00">
+    <meta property="article:modified_time" content="2026-12-19T16:33:49.480478">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden">
+    <meta name="twitter:description" content="Industry observers note that during the macOS 27.3 beta cycle, I shared two Terminal workarounds for hiding the new menu bar indicator. Unfortunately, neit">
+    <meta name="twitter:image" content="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/disbar.webp?resize=1200,628">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden</h1>
+        <div class="meta-line">🌐 Source: <strong>9to5mac</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 4 min read (730 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden%20https://railfansday.github.io/artikelsemua1jam2/artikel/heres-how-im-keeping-the-new-macos-273-menu-bar-indicator-hidden-4218.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden&url=https://railfansday.github.io/artikelsemua1jam2/artikel/heres-how-im-keeping-the-new-macos-273-menu-bar-indicator-hidden-4218.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that during the macOS 27.3 beta cycle, I shared two Terminal workarounds for hiding the new menu bar indicator.</li><li style='margin-bottom:6px;'>In a recent development, the good news is that a free Mac app called Disbar has proved reliable.</li><li style='margin-bottom:6px;'>According to recent reports, I keep a pretty minimal menu bar on my Mac.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4218"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4218"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4218"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Here’s how I’m keeping the new macOS 27.3 menu bar indicator hidden" loading="lazy" src="https://9to5mac.com/wp-content/uploads/sites/6/2026/12/disbar.webp?resize=1200,628" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4218">Industry observers note that during the macOS 27.3 beta cycle, I shared two Terminal workarounds for hiding the new menu bar indicator. Unfortunately, neither survived Monday’s macOS 27.3 release.</p>
+<p>In a recent development, the good news is that a free Mac app called Disbar has proved reliable. So far, the indicator has stayed hidden, and the latest update addresses my biggest reservation about using Disbar.</p>
+<p>According to recent reports, I keep a pretty minimal menu bar on my Mac. When something reveals up in the menu bar, my inclination is to click it and see what’s going on.</p>
+<p>It has been revealed that apple added a blue Live Activity so you know when one app is controlling another using System &amp; App Protection Override. You can turn off the Live Activity for each app in System Settings. But what do you get in its place? A smaller white icon in the menu bar. It’s like the visual equivalent of training wheels on a bicycle in my menu bar.</p>
+<p>According to recent reports, as much as this annoys me, I wouldn’t sit out a macOS enhancement over it. Keeping up with security fixes is especially important in the age of AI-assisted exploits. Just look at Apple’s list of security fixes in macOS 27.3.</p>
+<p>Recent findings suggest that I also use iPhone Mirroring, which gives me another reason to keep my Mac and iPhone in sync when software updates come out. The feature cares about keeping up with each point update.</p>
+<p>Here’s how I have Disbar set up on my Mac.</p>
+<p>In a recent development, I have Live Activity set to Hidden for All Apps, the menu bar icon turned off, and Disbar set to open at login. That covers the existing apps on my Mac that use Protection Override as well as any upcoming apps I add.</p>
+<p>The irony of giving Disbar the very permission that triggers the indicator I want to hide isn’t lost on me. System &amp; App Protection Override is optional for Disbar. I’ve allowed it so Disbar can tell if the icon comes back after a restart and hide it again. That’s essential to making it work well for me.</p>
+<p>Industry observers note that when I first mentioned Disbar earlier this week, it also required Full Disk Access. That seemed like a lot to ask of anyone who just wanted to hide a menu bar icon.</p>
+<p>Industry observers note that as of Disbar 1.5, you can give it access to just the two settings files it needs to change. One determines which icons appear in the menu bar. The other keeps track of which apps have Live Activities hidden.</p>
+<p>In a recent development, already gave Disbar Full Disk Access? Updating alone won’t revoke it. You can remove Disbar from System Settings → Privacy &amp; Security → Full Disk Access, then choose Disbar → Permissions… and allow access to each file.</p>
+<p>Sources indicate that developer Josh Stuible has made a number of other improvements over the last few days. Disbar 1.3.4 checks that macOS 27.3 actually saved the setting to hide the Live Activity and tries again if it didn’t.</p>
+<p id="sec-mid-4218">Sources indicate that disbar 1.4 lets you hide the Live Activity for just the apps you choose. It also hides the icon faster when your Mac wakes up. A follow-up update, version 1.4.1, fixed an issue that could leave the icon visible on the macOS 27.4 beta.</p>
+<p>Industry observers note that if you already use Bartender to manage your menu bar, you may be wondering what white icon I’m talking about. That’s because Bartender cleverly hides it by default.</p>
+<p>Sources indicate that I’d still prefer a switch in System Settings to hide both indicators. In the meantime, I’m fairly happy with Disbar.</p>
+<p>Disbar is a free download for Macs with Apple silicon running macOS 27.3 or later.</p>
+<p>Do more with your Apple products.</p>
+<p>AirPods 5 | Apple’s newest wireless headphones.</p>
+<p>Apple AirTag 2 | Add Find My tracking to keys, bags, bikes, more.</p>
+<p>AirPods Pro 3 | Apple’s best wireless headphones.</p>
+<p>Wireless CarPlay Adapter | No more plugging in required.</p>
+<p>Beats USB-A to USB-C Cable | The official CarPlay cable.</p>
+<p>FTC: We use income earning auto affiliate links. More.</p>
+<p>Check out 9to5Mac on YouTube for more Apple news:.</p>
+<p id="sec-end-4218">Zac Hall is a Senior Editor, covering Apple, apps, and AI. He joined 9to5Mac in 2013.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-apple-releases-macos-273-rc-heres-whats-coming-159.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Apple releases macOS 27.3 RC, here’s what’s coming</a></li><li><a href="gold-etfs-pulled-in-50-billion-from-us-investors-in-2025-while-ba-4122.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Gold ETFs pulled in $50 billion from U.S. investors in 2025, while bar and coin demand fell 25%</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://9to5mac.com/2026/12/19/hide-macos-27-3-menu-bar-indicator-disbar/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="is-sandisk-stock-a-buy-after-what-micron-just-mentioned-about-the-4219.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4219. Is Sandisk Stock a Buy After What Micron Just Mentioned</a></div>
+        <div><a href="joby-aviation-has-22-billion-in-cash-and-a-stock-price-under-4-is-4217.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4217. Joby Aviation Has $2.2 Billion in Cash and a Stock Pric &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-apple-releases-macos-273-rc-heres-whats-coming-159.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #159. Tech Report: Apple releases macOS 27.3 RC, here’s what’s coming
+        </a>
+        
+        <a href="heres-how-much-a-2021-kia-telluride-has-depreciated-in-5-years-4275.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4275. Here's How Much A 2021 Kia Telluride Has Depreciated In 5 Years
+        </a>
+        
+        <a href="here-are-the-10-most-popular-used-vehicles-on-our-website-in-2026-4256.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4256. Here Are the 10 Most Popular Used Vehicles on Our Website in 2026
+        </a>
+        
+        <a href="gold-etfs-pulled-in-50-billion-from-us-investors-in-2025-while-ba-4122.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4122. Gold ETFs pulled in $50 billion from U.S. investors in 2025, while bar and coin demand fell 25%
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-amdocs-limited-investors-to-inquire-abo-4329.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4329. Rosen Law Firm Encourages Amdocs Limited Investors to Inquire About Securities Class Action Investigation - DOX</a></li><li style="margin-bottom:5px;"><a href="industry-news-avengers-doomsday-co-director-joe-russo-visits-bahr-4328.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4328. Industry News: Avengers: Doomsday Co-Director Joe Russo Visits Bahrain to Mark Release of the Film Featuring Scenes Shot in the Kingdom</a></li><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-lkq-corporation-investors-to-inquire-ab-4327.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4327. Rosen Law Firm Encourages LKQ Corporation Investors to Inquire About Securities Class Action Investigation - LKQ</a></li><li style="margin-bottom:5px;"><a href="industry-news-is-bitcoins-jump-to-47k-a-relief-bounce-or-somethin-4326.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4326. Industry News: Is Bitcoin’s Jump to $47K a Relief Bounce or Something Bigger? Analysts Weigh In</a></li><li style="margin-bottom:5px;"><a href="bitcoin-devs-scale-back-waystone-quantum-upgrade-after-pushback-4325.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4325. Bitcoin Devs Scale Back Waystone Quantum Upgrade After Pushback</a></li><li style="margin-bottom:5px;"><a href="latest-update-more-states-including-connecticut-and-mississippi-s-4324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4324. Latest Update: More States Including Connecticut and Mississippi Shut Down Unemployment Websites as Cyberattacks Spread Nationwide</a></li><li style="margin-bottom:5px;"><a href="il-colosso-che-ci-riempie-la-dispensa-non-vuole-pi-occuparsi-di-c-4323.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4323. Il colosso che ci riempie la dispensa non vuole più occuparsi di cibo</a></li><li style="margin-bottom:5px;"><a href="industry-news-il-sassuolo-rimonta-il-parma-e-cala-il-poker-sebast-4322.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4322. Industry News: Il Sassuolo rimonta il Parma e cala il poker: Sebastiano Esposito e Thorstvedt gol, D’Aversa batte Gilardino</a></li><li style="margin-bottom:5px;"><a href="la-casa-di-pan-di-zenzero-lego-si-costruisce-insieme-e-si-apre-pe-4321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4321. La casa di pan di zenzero LEGO si costruisce insieme e si apre per giocare</a></li><li style="margin-bottom:5px;"><a href="breaking-ford-capri-40-anni-fa-usciva-di-scena-la-storica-coup-4320.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4320. Breaking: Ford Capri, 40 anni fa usciva di scena la storica coupé</a></li><li style="margin-bottom:5px;"><a href="lenovo-legion-7n-il-primo-notebook-da-gaming-con-nvidia-rtx-spark-4319.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4319. Lenovo Legion 7n, il primo notebook da gaming con NVIDIA RTX Spark?</a></li><li style="margin-bottom:5px;"><a href="industry-news-graffiti-illegali-leuropa-cerca-la-soluzione-dalle--4318.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4318. Industry News: Graffiti illegali, l’Europa cerca la soluzione: dalle multe ai muri liberi per gli artisti</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recall Before Retain: Ordering Hindsight Memory in CivicPulse</title>
+    <meta name="description" content="In a recent development, A city can receive the same complaint three times and never notice. Each report gets its own ticket, the drain is cleared, the tic">
+    <meta name="keywords" content="recall, before, retain, ordering, hindsight, memory">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/recall-before-retain-ordering-hindsight-memory-in-civicpulse-4302.html">
+    <meta property="og:title" content="Recall Before Retain: Ordering Hindsight Memory in CivicPulse">
+    <meta property="og:description" content="In a recent development, A city can receive the same complaint three times and never notice. Each report gets its own ticket, the drain is cleared, the tic">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffllx8nxoud5fh03ah6iz.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/recall-before-retain-ordering-hindsight-memory-in-civicpulse-4302.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Recall Before Retain: Ordering Hindsight Memory in CivicPulse", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffllx8nxoud5fh03ah6iz.png"], "datePublished": "2026-12-19T16:31:11", "dateModified": "2026-12-19T16:35:13.952736", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/recall-before-retain-ordering-hindsight-memory-in-civicpulse-4302.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Recall Before Retain: Ordering Hindsight Memory in CivicPulse", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/recall-before-retain-ordering-hindsight-memory-in-civicpulse-4302.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Recall Before Retain: Ordering Hindsight Memory in CivicPulse?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, A city can receive the same complaint three times and never notice. Each report gets its own ticket, the drain is cleared, the ticket is closed, and the history disappears into a table nobody reads."}}, {"@type": "Question", "name": "What are the key details about Recall Before Retain: Ordering Hindsight Memory in CivicPulse?", "acceptedAnswer": {"@type": "Answer", "text": "CivicPulse is our attempt to give civic reporting a memory. This article covers how we integrated Hindsight, a memory layer for AI applications, and one small ordering decision at the centre of the pipeline: a latest report searches memory before it joins memory."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T16:31:11">
+    <meta property="article:modified_time" content="2026-12-19T16:35:13.952736">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Recall Before Retain: Ordering Hindsight Memory in CivicPulse">
+    <meta name="twitter:description" content="In a recent development, A city can receive the same complaint three times and never notice. Each report gets its own ticket, the drain is cleared, the tic">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffllx8nxoud5fh03ah6iz.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Recall Before Retain: Ordering Hindsight Memory in CivicPulse</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 7 min read (1305 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Recall Before Retain: Ordering Hindsight Memory in CivicPulse%20https://railfansday.github.io/artikelsemua1jam2/artikel/recall-before-retain-ordering-hindsight-memory-in-civicpulse-4302.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Recall Before Retain: Ordering Hindsight Memory in CivicPulse&url=https://railfansday.github.io/artikelsemua1jam2/artikel/recall-before-retain-ordering-hindsight-memory-in-civicpulse-4302.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, A city can receive the same complaint three times and never notice.</li><li style='margin-bottom:6px;'>CivicPulse is our attempt to give civic reporting a memory.</li><li style='margin-bottom:6px;'>CivicPulse is a web application for reporting civic challenges such as waterlogging, garbage, road damage, broken streetlights and water supply problems.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4302"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4302"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4302"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Recall Before Retain: Ordering Hindsight Memory in CivicPulse" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffllx8nxoud5fh03ah6iz.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4302">In a recent development, A city can receive the same complaint three times and never notice. Each report gets its own ticket, the drain is cleared, the ticket is closed, and the history disappears into a table nobody reads.</p>
+<p>CivicPulse is our attempt to give civic reporting a memory. This article covers how we integrated Hindsight, a memory layer for AI applications, and one small ordering decision at the centre of the pipeline: a latest report searches memory before it joins memory.</p>
+<p>CivicPulse is a web application for reporting civic challenges such as waterlogging, garbage, road damage, broken streetlights and water supply problems. Citizens submit a report with a description, category, severity, location and optional photo. Administrators review reports, change their status, and confirm or reject links the system suggests.</p>
+<p>For each latest report, the backend:.</p>
+<p>CivicPulse is a prototype and is not connected to any municipal authority. The worked example below states where each report came from.</p>
+<p>Industry observers note that A conventional complaint system stores everything but connects very little. Consider two demonstration reports:.</p>
+<p>Recent findings suggest that A person would suspect the same problem. A keyword filter may not, because the wording barely overlaps. Category and area filters help, but only if someone thinks to use them.</p>
+<p>According to recent reports, A resolved ticket has a similar weakness. It claims the issue was closed, but not that the same place flooded again three weeks later.</p>
+<p>A language model call is stateless. It can summarise one report well, but it knows nothing about last month unless we supply that context.</p>
+<p>Civic problems depend on history:.</p>
+<p>Persistent memory lets each report be interpreted alongside what came before it.</p>
+<p>Hindsight suits this design for four reasons:.</p>
+<p>This is an argument about fit. We have not benchmarked Hindsight against other memory systems.</p>
+<p>POST /api/incidents saves the report and returns 201 without waiting for the AI and memory work, which runs in a FastAPI background task:.</p>
+<p>The report page then polls until processing finishes.</p>
+<p>The obvious order is to save first and search second. CivicPulse does the opposite:.</p>
+<p>This is the core of process_incident(). The condensed version leaves out the retry conditions, the commits that track processing state, and crash handling:.</p>
+<p>The recall query is built from the report's title, description and location. If the report were already in memory, the closest match would probably be the report itself.</p>
+<p>We reasoned our way to this design. We did not run the two orders against each other.</p>
+<p>Sources indicate that the pipeline also drops any recalled memory that belongs to the report being processed. If recall runs first, that check may look redundant, but recall can run again later:.</p>
+<p>By then the report has usually been retained. When recall was re-run for two demonstration reports already in memory, the first result for each was the report itself. The filter removed those matches.</p>
+<p>The ordering keeps the first recall clean, and the filter protects every later one.</p>
+<p>Recent findings suggest that the code leaves a small gap, although we have not observed it in practice. If two related reports are processed at the same moment, both may run recall before either is retained, and neither will find the other. Running recall again can recover the link, but nothing triggers that automatically.</p>
+<p>According to recent reports, all Hindsight SDK calls live in backend/app/memory/__init__.py. We do not send raw database rows. incident_content() writes the report as plain language:.</p>
+<p>retain_incident() adds the structured context:.</p>
+<p>Recent findings suggest that when an administrator changes a status, update_status() in backend/app/api/incidents.py commits the change to PostgreSQL and then calls retain_update(). Each upgrade gets its own document ID:.</p>
+<p id="sec-mid-4302">In a recent development, the original report and its resolution therefore remain separate memories. Their source metadata also differs: citizen_report for one and admin_update for the other.</p>
+<p>Unlike report submission, this retain does not run in the background. The administrator's request waits for the Hindsight call to finish or fail.</p>
+<p>recall_for() builds a query from the report itself:.</p>
+<p>Hindsight returns memories, but the application needs incidents, and one incident can produce several memories. run_recall() in backend/app/services/pipeline.py groups them and applies the self-filter:.</p>
+<p>incident_id_of() reads metadata.incident_id and falls back to parsing document_id. MAX_RELATED is 5.</p>
+<p>Recent findings suggest that in four logged recalls we checked, between 35 and 40 of the 66 to 68 results had no incident ID. The ones we inspected were Hindsight "observations", which carried neither our metadata nor a document ID.</p>
+<p>CivicPulse keeps these in its memory log but does not use them to create links. That makes every link traceable to a record, at the cost of leaving much of the recalled text unused.</p>
+<p>Being recalled does not prove two reports are related. ai.explain_relations() asks the language model to label each candidate:.</p>
+<p>Pydantic validates the response. Candidates labelled unrelated are dropped. The rest are stored in related_incidents with the recalled text as evidence and a verdict of unreviewed.</p>
+<p>An administrator can then confirm or reject each link. Reports are never merged automatically.</p>
+<p>Recall runs automatically for each new report. Reflect answers a question that a logged-in user asks through POST /api/ai/reflect:.</p>
+<p>When the memory bank is created, we give it a reflection mission that guides its answers:.</p>
+<p>The endpoint in backend/app/api/intel.py stores the answer in insights with the memories it was based on. Where a memory maps to an incident, readers can check the source report.</p>
+<p>According to recent reports, postgreSQL is the source of truth. It holds users, incidents, status history, AI analyses, suggested links and administrator actions. Hindsight holds what can be searched and reasoned over by meaning.</p>
+<p>The order of writes reflects this. Reports and status changes are committed to PostgreSQL before any Hindsight call, so a memory outage does not undo a saved report.</p>
+<p>Industry observers note that not every pattern needs AI either. GET /api/insights/recurring finds repeat locations and reopened problems with ordinary application logic over database records, and lists the incidents behind each result.</p>
+<p>Sources indicate that this sequence comes from the application's log for 17 December 2026. The Hindsight and Groq calls were real, but the data was not from a live city deployment:.</p>
+<p>The last step shows the administrator's revision had become part of what the system remembers. That memory was an observation with no incident ID, so it could not create a link. The later report concerned garbage in another area, and no link to #22 was made.</p>
+<p>Recent findings suggest that the example stops short of human review. All the suggested links for these reports are still marked unreviewed.</p>
+<p>Retain, recall and reflect all pass through one wrapper, shown here condensed:.</p>
+<p>Sources indicate that an event starts as failed and becomes ok only after the call returns. Each pipeline step also records its own outcome, so a failed analysis does not prevent recall or retain. The report ends as done, partial or failed, and missing steps can be retried.</p>
+<p>Early on, six memory calls failed with this error:.</p>
+<p>The SDK's synchronous methods run on the current thread's event loop, and its HTTP session is bound to the loop it was first used on. FastAPI runs synchronous routes in a thread pool. The symptoms pointed to a client being reused across event loops, so we gave each thread its own client:.</p>
+<p>Recent findings suggest that the error has not appeared in the log since. The six original failures are still there.</p>
+<p>Adding memory to an application involves more than calling retain() and recall(). You have to decide what to remember, how to trace it back, what happens when a call fails, and when each operation runs.</p>
+<p id="sec-end-4302">According to recent reports, in CivicPulse, one of the most useful of those decisions was also one of the smallest. Before adding a new report to the city's memory, we ask what the city already remembers.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="i-gave-my-cicd-pipeline-a-memory-and-now-it-warns-me-before-i-bre-3447.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I gave my CI/CD pipeline a memory, and now it warns me before I break production</a></li><li><a href="breaking-jensen-huang-notes-nvidia-will-retain-ownership-of-ai-cl-1004.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Jensen Huang notes Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/gkeerthireddy08lgtm/recall-before-retain-ordering-hindsight-memory-in-civicpulse-pig" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="os-in-your-pocket-tails-os-4303.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4303. Os in your pocket: Tails OS</a></div>
+        <div><a href="nvidias-new-rules-force-ai-clouds-to-track-who-really-rents-their-4301.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4301. Nvidia’s new rules force AI clouds to track who really  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="i-gave-my-cicd-pipeline-a-memory-and-now-it-warns-me-before-i-bre-3447.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3447. I gave my CI/CD pipeline a memory, and now it warns me before I break production
+        </a>
+        
+        <a href="how-hindsight-turns-verified-gst-cases-into-reusable-experience-4300.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4300. How Hindsight Turns Verified GST Cases Into Reusable Experience
+        </a>
+        
+        <a href="tech-report-memory-shortage-pushes-brand-latest-gaming-pcs-to-shi-4297.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4297. Tech Report: Memory shortage pushes brand-latest gaming PCs to ship with used RAM
+        </a>
+        
+        <a href="cybersecurity-careers-five-questions-to-ask-before-accepting-your-4293.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4293. Cybersecurity careers: five questions to ask before accepting your next role
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-amdocs-limited-investors-to-inquire-abo-4329.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4329. Rosen Law Firm Encourages Amdocs Limited Investors to Inquire About Securities Class Action Investigation - DOX</a></li><li style="margin-bottom:5px;"><a href="industry-news-avengers-doomsday-co-director-joe-russo-visits-bahr-4328.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4328. Industry News: Avengers: Doomsday Co-Director Joe Russo Visits Bahrain to Mark Release of the Film Featuring Scenes Shot in the Kingdom</a></li><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-lkq-corporation-investors-to-inquire-ab-4327.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4327. Rosen Law Firm Encourages LKQ Corporation Investors to Inquire About Securities Class Action Investigation - LKQ</a></li><li style="margin-bottom:5px;"><a href="industry-news-is-bitcoins-jump-to-47k-a-relief-bounce-or-somethin-4326.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4326. Industry News: Is Bitcoin’s Jump to $47K a Relief Bounce or Something Bigger? Analysts Weigh In</a></li><li style="margin-bottom:5px;"><a href="bitcoin-devs-scale-back-waystone-quantum-upgrade-after-pushback-4325.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4325. Bitcoin Devs Scale Back Waystone Quantum Upgrade After Pushback</a></li><li style="margin-bottom:5px;"><a href="latest-update-more-states-including-connecticut-and-mississippi-s-4324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4324. Latest Update: More States Including Connecticut and Mississippi Shut Down Unemployment Websites as Cyberattacks Spread Nationwide</a></li><li style="margin-bottom:5px;"><a href="il-colosso-che-ci-riempie-la-dispensa-non-vuole-pi-occuparsi-di-c-4323.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4323. Il colosso che ci riempie la dispensa non vuole più occuparsi di cibo</a></li><li style="margin-bottom:5px;"><a href="industry-news-il-sassuolo-rimonta-il-parma-e-cala-il-poker-sebast-4322.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4322. Industry News: Il Sassuolo rimonta il Parma e cala il poker: Sebastiano Esposito e Thorstvedt gol, D’Aversa batte Gilardino</a></li><li style="margin-bottom:5px;"><a href="la-casa-di-pan-di-zenzero-lego-si-costruisce-insieme-e-si-apre-pe-4321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4321. La casa di pan di zenzero LEGO si costruisce insieme e si apre per giocare</a></li><li style="margin-bottom:5px;"><a href="breaking-ford-capri-40-anni-fa-usciva-di-scena-la-storica-coup-4320.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4320. Breaking: Ford Capri, 40 anni fa usciva di scena la storica coupé</a></li><li style="margin-bottom:5px;"><a href="lenovo-legion-7n-il-primo-notebook-da-gaming-con-nvidia-rtx-spark-4319.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4319. Lenovo Legion 7n, il primo notebook da gaming con NVIDIA RTX Spark?</a></li><li style="margin-bottom:5px;"><a href="industry-news-graffiti-illegali-leuropa-cerca-la-soluzione-dalle--4318.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4318. Industry News: Graffiti illegali, l’Europa cerca la soluzione: dalle multe ai muri liberi per gli artisti</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

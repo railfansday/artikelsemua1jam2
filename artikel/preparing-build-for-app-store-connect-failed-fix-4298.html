@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preparing build for App Store Connect failed: fix</title>
+    <meta name="description" content="Sources indicate that xcode Cloud runs Archive, runs Export, then stops at &quot;Preparing build for App Store Connect failed&quot;. Log view demonstrates no file, n">
+    <meta name="keywords" content="preparing, build, store, connect, failed">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/preparing-build-for-app-store-connect-failed-fix-4298.html">
+    <meta property="og:title" content="Preparing build for App Store Connect failed: fix">
+    <meta property="og:description" content="Sources indicate that xcode Cloud runs Archive, runs Export, then stops at &quot;Preparing build for App Store Connect failed&quot;. Log view demonstrates no file, n">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffnz3a75v62l39bzfwp7u.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/preparing-build-for-app-store-connect-failed-fix-4298.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Preparing build for App Store Connect failed: fix", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffnz3a75v62l39bzfwp7u.png"], "datePublished": "2026-12-19T16:31:33", "dateModified": "2026-12-19T16:35:13.368399", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/preparing-build-for-app-store-connect-failed-fix-4298.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Preparing build for App Store Connect failed: fix", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/preparing-build-for-app-store-connect-failed-fix-4298.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Preparing build for App Store Connect failed: fix?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that xcode Cloud runs Archive, runs Export, then stops at \"Preparing build for App Store Connect failed\". Log view demonstrates no file, no line, no ITMS code. The build usually is not the problem. That step is the upload and validation handoff to App Store Connect, and the reason l"}}, {"@type": "Question", "name": "What are the key details about Preparing build for App Store Connect failed: fix?", "acceptedAnswer": {"@type": "Answer", "text": "Apple's Configuring your Xcode Cloud workflow's actions page notes an archive action runs xcodebuild archive to create an exported app archive, and the Deployment Preparation setting decides whether that archive is eligible for TestFlight or App Store distribution. The exported archive is the produc"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T16:31:33">
+    <meta property="article:modified_time" content="2026-12-19T16:35:13.368399">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Preparing build for App Store Connect failed: fix">
+    <meta name="twitter:description" content="Sources indicate that xcode Cloud runs Archive, runs Export, then stops at &quot;Preparing build for App Store Connect failed&quot;. Log view demonstrates no file, n">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffnz3a75v62l39bzfwp7u.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Preparing build for App Store Connect failed: fix</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 8 min read (1513 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Preparing build for App Store Connect failed: fix%20https://railfansday.github.io/artikelsemua1jam2/artikel/preparing-build-for-app-store-connect-failed-fix-4298.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Preparing build for App Store Connect failed: fix&url=https://railfansday.github.io/artikelsemua1jam2/artikel/preparing-build-for-app-store-connect-failed-fix-4298.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that xcode Cloud runs Archive, runs Export, then stops at "Preparing build for App Store Connect failed".</li><li style='margin-bottom:6px;'>Apple's Configuring your Xcode Cloud workflow's actions page notes an archive action runs xcodebuild archive to create an exported app archive, and the Deployment Preparation setting decides whether that archive is eligible for TestFlight or App Store distribution.</li><li style='margin-bottom:6px;'>Upload builds explains what App Store Connect checks at that handoff: it uses the bundle ID and the version number stored inside the app bundle to match an upload to an existing app and version record, then relies on the build string to tell one build apart from another.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4298"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4298"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4298"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Preparing build for App Store Connect failed: fix" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffnz3a75v62l39bzfwp7u.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4298">Sources indicate that xcode Cloud runs Archive, runs Export, then stops at "Preparing build for App Store Connect failed". Log view demonstrates no file, no line, no ITMS code. The build usually is not the problem. That step is the upload and validation handoff to App Store Connect, and the reason lands in your email or in a local altool run.</p>
+<p>Apple's Configuring your Xcode Cloud workflow's actions page notes an archive action runs xcodebuild archive to create an exported app archive, and the Deployment Preparation setting decides whether that archive is eligible for TestFlight or App Store distribution. The exported archive is the product. Preparing it for App Store Connect is the next handoff.</p>
+<p>Upload builds explains what App Store Connect checks at that handoff: it uses the bundle ID and the version number stored inside the app bundle to match an upload to an existing app and version record, then relies on the build string to tell one build apart from another. Xcode Cloud can create and upload builds the same way Xcode or Transporter does.</p>
+<p>Sources indicate that developer reports follow the same shape. In thread 810604, a developer downloaded the archive from the failed run and submitted it locally, which exposed the real error. toshi0383's write-up highlights the same pattern: the CI log bundle ends with EXPORT SUCCEEDED, the result bundle reports errorCount: 0, and then the preparing step fails. A local run of xcrun altool --validate-app on the exported .ipa returned three errors with code 90349, an invalid NSExtensionPointIdentifier in three app extensions. Archive and export worked. App Store Connect validation rejected the archive's contents.</p>
+<p>Recent findings suggest that app Store Connect sends a delivery email when a build has problems. Developers in thread 803238 received these codes behind the generic preparing error:.</p>
+<p>Recent findings suggest that apple's Requesting access to protected resources page documents ITMS-90683 and the two triggers: your code references APIs that access sensitive data, or an entitlement permits that access. The page also warns that external libraries and SDKs can reference those APIs, so a purpose string is required even if your own code never asks for permission. Add the key named in the email, or remove the access. For the icon codes, the repairs are in App Store Connect missing app icon.</p>
+<p>It has been revealed that log bundles from these failures contain two alarming lines: Unable to authenticate with App Store Connect and Failed to find an account with App Store Connect access for team . They look like the answer. They are not. Kevin McMahon compared the log bundle from a successful build with one from a failed build on mcmizzle.com: the first line appeared twice in each bundle, the second once in each, and the normalized archive logs were both 2,301 lines. The author of the Omacho write-up checked the same lines against earlier successful builds and found them there too. The preparing step runs after export and its output is not in the bundle you download, so the bundle only describes the steps that worked.</p>
+<p>Before editing code, find out whether the build reached App Store Connect at all. List all builds of an app documents GET https://api.appstoreconnect.apple.com/v1/apps/{id}/builds, with a maximum limit of 200. Read the version and processingState fields for each build. Follow links.next through every page before concluding a build is missing; the newest builds may sit on a later page.</p>
+<p>McMahon found that builds 45 through 48 never appeared in that list. Also note a quirk he hit: adding sort to that endpoint returned PARAMETER_ERROR.ILLEGAL, so sort the records client-side. Remember that Apple's Upload builds help claims a build must be processed before it appears in App Store Connect, so give a recent upload time before calling it lost. An absent build means validation refused the upload. A present build with a bad state points at processing or a binary concern, covered in App Store Connect Invalid Binary.</p>
+<p>When you release version 1.0, App Store Connect closes the 1.0 pre-release train. Further builds under 1.0 are refused with ITMS-90186 and ITMS-90062, and the project did not change at all. McMahon hit this right after his 1.0 release: build 44 uploaded the day before, then builds 45 to 48 failed with the same 1.0 in the project. Changing MARKETING_VERSION to 1.0.1 made build 49 upload.</p>
+<p>The repair is per target. In Xcode, select the app target, open General &gt; Identity, and raise Version. Repeat for extensions and a watch app; they carry their own version strings. Raising only Build does not clear the error, because the closed value is CFBundleShortVersionString, the version field, not the build string. Commit and push. If one repo ships on two platforms, each platform has its own train: McMahon saw Archive - iOS FAILED beside Archive - tvOS SUCCEEDED in the same run when iOS 1.0.1 was live and tvOS 1.0.1 was still waiting for review.</p>
+<p id="sec-mid-4298">It has been revealed that other fixes reported in thread 803238 are less consistent. One developer found an unaccepted document under Business &gt; Agreements; another reported the error continued after clearing every agreement. A Stack Overflow answer reported success after setting both Xcode and macOS to Latest Release in the workflow's Environment section. Treat both as user reports, not documented causes.</p>
+<p>Industry observers note that the CI failure hides the message; a local validation does not. Download the exported .ipa from the failed run's artifacts and run the same style of check App Store Connect runs. Apple's Upload builds page gives the username form, xcrun altool --validate-app -f file -t platform -u username [-p password] [--output-format xml]. An App Store Connect API key also works: xcrun altool --validate-app -f MyApp.ipa -t ios --apiKey KEYID --apiIssuer ISSUERID.</p>
+<p>Place AuthKey_.p8 where altool looks for it. Apple's altool help lists ./private_keys, ~/private_keys, ~/.private_keys and ~/.appstoreconnect/private_keys. The Omacho author used the last folder and got the real verdict: VERIFY FAILED with 3 errors, each naming NSExtensionPointIdentifier inside PlugIns/StrictModeMonitor.appex. The three Screen Time extension identifiers in that project had wrong values; corrected identifiers made validation pass and the Xcode Cloud upload succeed. Distributing a local archive through Xcode's Organizer is the other route; developers in thread 810604 and on Stack Overflow mentioned it exposed errors Xcode Cloud hid.</p>
+<p>Industry observers note that if no code appears anywhere and the version is clearly open, file feedback. Apple's Reporting feedback for Xcode Cloud doc explains Control-clicking the build in the Report navigator and choosing Send Feedback, which attaches build logs and artifacts. In thread 803238, an Apple DTS engineer asked for the Feedback Assistant number, team ID and a link to the build.</p>
+<p>It has been revealed that work through the checks in order. Search mail for the App Store Connect delivery message and copy its ITMS codes. If the current version is live or approved, raise Version in every app and extension target, and raise Build as well so the upload carries a fresh build string. Fix each code: purpose strings from Apple's protected resources page, icon files from the missing app icon repair guide, or extension identifiers caught with altool. Validate the exported .ipa locally before the next run. Push, then confirm the new build number appears in App Store Connect or through the builds API with a processing state. Keep Unable to authenticate lines out of the diagnosis unless a local run proves they matter.</p>
+<p>It has been revealed that if validation passes but App Store Connect rejects the binary later for signing or missing files, Invalid Binary covers that stage. If an upload API call returns a conflict instead, see App Store Connect error 409.</p>
+<p>Recent findings suggest that it is the step after Archive and Export that validates and uploads the exported app archive to App Store Connect. The build and export finished; validation or upload refused the result. The detail goes to the delivery email or to a local validation, not to the Xcode Cloud log bundle.</p>
+<p>Reports in Apple Developer Forums thread 803238 list ITMS-90186 (closed pre-release train), ITMS-90062 (CFBundleShortVersionString must be higher than the approved version), ITMS-90683 (missing purpose string), ITMS-90022 and ITMS-90023 (missing required icon file) and ITMS-90713 (missing Info.plist value). Local altool validation also surfaced error 90349 for an invalid NSExtensionPointIdentifier.</p>
+<p>Sources indicate that because a released version closes its version train. The 1.0 train refuses new builds even when the build number rises. Raise Version (CFBundleShortVersionString, or MARKETING_VERSION) on the app and every extension target, then push a new run.</p>
+<p>Sources indicate that run xcrun altool --validate-app -f MyApp.ipa -t ios --apiKey KEYID --apiIssuer ISSUERID with the p8 key in ~/.appstoreconnect/private_keys, or use the -u username form Apple documents on its Upload builds help page. The command prints the same ITMS and 90xxx errors that App Store Connect returns.</p>
+<p>Usually not. They appeared with identical counts in log bundles from successful builds as well as failed ones in reports on Apple Developer Forums and in two independent write-ups. Compare against a bundle from a build that uploaded before treating those lines as the failure.</p>
+<p id="sec-end-4298">Originally published at appscreendesign.com/blog/preparing-build-for-app-store-connect-failed/.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="app-store-connect-missing-app-icon-fix-the-build-4304.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">App Store Connect missing app icon: fix the build</a></li><li><a href="auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/keymaker_technologies/preparing-build-for-app-store-connect-failed-fix-104" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="asus-rog-strix-xg259qwpg-ace-25-inch-oled-esports-gaming-monitor--4299.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4299. Asus ROG Strix XG259QWPG Ace 25-inch OLED eSports gamin</a></div>
+        <div><a href="tech-report-memory-shortage-pushes-brand-latest-gaming-pcs-to-shi-4297.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4297. Tech Report: Memory shortage pushes brand-latest gaming &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="app-store-connect-missing-app-icon-fix-the-build-4304.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4304. App Store Connect missing app icon: fix the build
+        </a>
+        
+        <a href="auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #716. Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for
+        </a>
+        
+        <a href="i-wrote-do-not-build-auth-yourself-my-own-apps-sign-in-is-157-lin-3975.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3975. I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.
+        </a>
+        
+        <a href="why-i-store-failed-fixes-not-just-answers-in-hindsight-2895.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2895. Why I Store Failed Fixes, Not Just Answers, in Hindsight
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-amdocs-limited-investors-to-inquire-abo-4329.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4329. Rosen Law Firm Encourages Amdocs Limited Investors to Inquire About Securities Class Action Investigation - DOX</a></li><li style="margin-bottom:5px;"><a href="industry-news-avengers-doomsday-co-director-joe-russo-visits-bahr-4328.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4328. Industry News: Avengers: Doomsday Co-Director Joe Russo Visits Bahrain to Mark Release of the Film Featuring Scenes Shot in the Kingdom</a></li><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-lkq-corporation-investors-to-inquire-ab-4327.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4327. Rosen Law Firm Encourages LKQ Corporation Investors to Inquire About Securities Class Action Investigation - LKQ</a></li><li style="margin-bottom:5px;"><a href="industry-news-is-bitcoins-jump-to-47k-a-relief-bounce-or-somethin-4326.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4326. Industry News: Is Bitcoin’s Jump to $47K a Relief Bounce or Something Bigger? Analysts Weigh In</a></li><li style="margin-bottom:5px;"><a href="bitcoin-devs-scale-back-waystone-quantum-upgrade-after-pushback-4325.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4325. Bitcoin Devs Scale Back Waystone Quantum Upgrade After Pushback</a></li><li style="margin-bottom:5px;"><a href="latest-update-more-states-including-connecticut-and-mississippi-s-4324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4324. Latest Update: More States Including Connecticut and Mississippi Shut Down Unemployment Websites as Cyberattacks Spread Nationwide</a></li><li style="margin-bottom:5px;"><a href="il-colosso-che-ci-riempie-la-dispensa-non-vuole-pi-occuparsi-di-c-4323.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4323. Il colosso che ci riempie la dispensa non vuole più occuparsi di cibo</a></li><li style="margin-bottom:5px;"><a href="industry-news-il-sassuolo-rimonta-il-parma-e-cala-il-poker-sebast-4322.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4322. Industry News: Il Sassuolo rimonta il Parma e cala il poker: Sebastiano Esposito e Thorstvedt gol, D’Aversa batte Gilardino</a></li><li style="margin-bottom:5px;"><a href="la-casa-di-pan-di-zenzero-lego-si-costruisce-insieme-e-si-apre-pe-4321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4321. La casa di pan di zenzero LEGO si costruisce insieme e si apre per giocare</a></li><li style="margin-bottom:5px;"><a href="breaking-ford-capri-40-anni-fa-usciva-di-scena-la-storica-coup-4320.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4320. Breaking: Ford Capri, 40 anni fa usciva di scena la storica coupé</a></li><li style="margin-bottom:5px;"><a href="lenovo-legion-7n-il-primo-notebook-da-gaming-con-nvidia-rtx-spark-4319.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4319. Lenovo Legion 7n, il primo notebook da gaming con NVIDIA RTX Spark?</a></li><li style="margin-bottom:5px;"><a href="industry-news-graffiti-illegali-leuropa-cerca-la-soluzione-dalle--4318.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4318. Industry News: Graffiti illegali, l’Europa cerca la soluzione: dalle multe ai muri liberi per gli artisti</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

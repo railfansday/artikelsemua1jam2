@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Store Connect missing app icon: fix the build</title>
+    <meta name="description" content="It has been revealed that app Store Connect highlights a blank icon or a placeholder where the app icon should be, and the page offers nowhere to upload on">
+    <meta name="keywords" content="store, connect, missing, icon, build">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/app-store-connect-missing-app-icon-fix-the-build-4304.html">
+    <meta property="og:title" content="App Store Connect missing app icon: fix the build">
+    <meta property="og:description" content="It has been revealed that app Store Connect highlights a blank icon or a placeholder where the app icon should be, and the page offers nowhere to upload on">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fp769t1u10z29kjcezw5c.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/app-store-connect-missing-app-icon-fix-the-build-4304.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "App Store Connect missing app icon: fix the build", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fp769t1u10z29kjcezw5c.png"], "datePublished": "2026-12-19T16:30:53", "dateModified": "2026-12-19T16:35:14.267527", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/app-store-connect-missing-app-icon-fix-the-build-4304.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "App Store Connect missing app icon: fix the build", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/app-store-connect-missing-app-icon-fix-the-build-4304.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding App Store Connect missing app icon: fix the build?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that app Store Connect highlights a blank icon or a placeholder where the app icon should be, and the page offers nowhere to upload one. That is the current design, not a broken session. Apple’s help for adding an app icon sends you to Icon Composer or the Xcode asset catalog, t"}}, {"@type": "Question", "name": "What are the key details about App Store Connect missing app icon: fix the build?", "acceptedAnswer": {"@type": "Answer", "text": "That explains the blank icon on a new app. Add a new app leaves the record at Prepare for Submission, and Upload builds notes that the first upload creates a beta version which only appears once Apple finishes processing it. Until then the console has no binary, so it has no icon to draw. Attach the"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T16:30:53">
+    <meta property="article:modified_time" content="2026-12-19T16:35:14.267527">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="App Store Connect missing app icon: fix the build">
+    <meta name="twitter:description" content="It has been revealed that app Store Connect highlights a blank icon or a placeholder where the app icon should be, and the page offers nowhere to upload on">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fp769t1u10z29kjcezw5c.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>App Store Connect missing app icon: fix the build</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 9 min read (1826 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=App Store Connect missing app icon: fix the build%20https://railfansday.github.io/artikelsemua1jam2/artikel/app-store-connect-missing-app-icon-fix-the-build-4304.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=App Store Connect missing app icon: fix the build&url=https://railfansday.github.io/artikelsemua1jam2/artikel/app-store-connect-missing-app-icon-fix-the-build-4304.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that app Store Connect highlights a blank icon or a placeholder where the app icon should be, and the page offers nowhere to upload one.</li><li style='margin-bottom:6px;'>That explains the blank icon on a new app.</li><li style='margin-bottom:6px;'>In a recent development, changing the icon later follows the same route.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4304"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4304"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4304"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="App Store Connect missing app icon: fix the build" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fp769t1u10z29kjcezw5c.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4304">It has been revealed that app Store Connect highlights a blank icon or a placeholder where the app icon should be, and the page offers nowhere to upload one. That is the current design, not a broken session. Apple’s help for adding an app icon sends you to Icon Composer or the Xcode asset catalog, then to the uploaded build. Find where the 1024 × 1024 PNG actually comes from, and each error has one repair.</p>
+<p>That explains the blank icon on a new app. Add a new app leaves the record at Prepare for Submission, and Upload builds notes that the first upload creates a beta version which only appears once Apple finishes processing it. Until then the console has no binary, so it has no icon to draw. Attach the processed build on the version page and the icon from that binary fills the record.</p>
+<p>In a recent development, changing the icon later follows the same route. The help page says that to change an app icon after publishing you create and upload a new version, then submit it for review. Alternate icons and Product Page Optimization use 1024 × 1024 assets that are already inside the binary; the Configure test treatments page asks for icons from the app version presently on the App Store. App Store Connect displays what the binary carries here.</p>
+<p>Three upload messages mention a missing or invalid icon, and they point at different things. Read the code from the delivery email or from the Xcode, Transporter or altool log, then pick the matching repair.</p>
+<p>In a recent development, ITMS-90704 and ITMS-91111 mean the large icon is absent from the asset catalog. The current wording quoted in thread 794028 is: “Missing app icon - Include a large app icon as a 1024 by 1024 pixel PNG for the ‘Any Appearance’ image well in the asset catalog of apps built for iOS or iPadOS. Without this icon, apps can’t be submitted for review.” The older ITMS-90704 text in thread 90543 describes the same requirement for iOS, iPadOS and watchOS apps.</p>
+<p>Sources indicate that ITMS-90022 and ITMS-90023 name a smaller file: an app icon for iPhone or iPod touch of “exactly ‘120x120’ pixels” or for iPad of “exactly ‘152x152’ pixels”, in PNG format. These are the legacy slots. Thread 794028 shows both codes arriving beside 91111 when an Xcode 26 beta project stored only an Icon Composer asset.</p>
+<p>Apple’s Human Interface Guidelines give one layout canvas per platform: 1024 × 1024 px for iOS, iPadOS and macOS, 1024 × 1024 px for visionOS, 1088 × 1088 px for watchOS and 800 × 480 px for tvOS. The system scales the smaller sizes it needs from that artwork. Accepted colour spaces are sRGB, Gray Gamma 2.2 and, on iOS, iPadOS, macOS, tvOS and watchOS, Display P3.</p>
+<p>Configuring your app icon using an asset catalog covers the file layout. In Assets.xcassets, select the AppIcon set, open the Attributes inspector, and pick Single Size or All Sizes per platform. iOS, iPadOS, tvOS and watchOS can auto-generate every variation from one 1024 × 1024 image; macOS and tvOS need an asset for each size. The App Store location for iOS is the iOS 1,024 pt image well inside that set; for visionOS it is the layers of the visionOS App Icon stack.</p>
+<p>Then check which set the target actually compiles. The same document points at the App Icons Source pop-up in the target’s General pane and the Include all app icon assets option: without that option Xcode ships only the set named in App Icons Source. Alternate icon sets must be listed under Alternate App Icon Sets. A project with an app target and an extension target has two places to look.</p>
+<p>Icon Composer is the second route. Creating your app icon using Icon Composer describes one multilayer .icon file for Liquid Glass across iOS, iPadOS, macOS, watchOS and the App Store; open the tool from Xcode &gt; Open Developer Tool &gt; Icon Composer. On thread 794028, DTS engineer Ed Ford answered a developer who kept both files: Icon Composer also outputs icons compatible with prior iOS versions, so the old asset catalog icon does not need to stay for backwards support.</p>
+<p>The file on disk and the file inside the archive are different things. During a build the asset catalog is compiled into Assets.car; a stale build folder, an unselected icon set or a script that rewrites resources can leave the archive without the 1024 px entry. In thread 676977, the advice was to run an Option-clean build folder and to remove hand-written icon keys from Info.plist, including CFBundleIcon, CFBundleIcon~ipad and CFBundleIconFile, because Xcode writes the correct keys itself. Alternate icons declared through the alternate app icons API are the exception that must stay declared.</p>
+<p>According to recent reports, the same thread flags two other wiring problems: build scripts from dependency managers that modify resources or the asset catalog during the build, and explicit tooling keys such as DTPlatformVersion and DTXcode left over from an old Xcode. Both can desync the Info.plist from the archive that actually ships. Thread 801488 covers the related case of an empty Icon Files / Icon names entry breaking the Mac App Store icon; deleting that empty entry brought the icon back.</p>
+<p>Toolchains outside Xcode add their own layer. A .NET MAUI developer in thread 762592 resized the PNG to 1024 × 1024 and still failed with 90704 because the MauiIcon item did not produce a usable AppIcon set; Apple’s reply sent the issue to Microsoft support. React Native, Flutter, Unity and Capacitor projects have to emit the same asset catalog Xcode expects. Validate the exported archive before guessing: Apple’s Upload builds page documents the xcrun altool command-line check for a local build.</p>
+<p id="sec-mid-4304">If Xcode 26 is involved, check the point release. Thread 788102 reported “Missing app icon” on Xcode 26 beta 1 with an Icon Composer asset, and participants confirmed the failure was gone in beta 4. The App Store Connect release notes list current known issues, which is worth checking before rebuilding the same archive twice.</p>
+<p>One more case is not an upload failure. Developers in thread 801484 reported an app icon visible on the device but missing in TestFlight and in the App Store Connect overview, mostly with Icon Composer icons on iPad-only apps. A DTS engineer replied in September 2025 that Apple was still looking into it. One participant later reported that removing the Icon Composer icon and using a traditional asset folder icon brought the store icon back after a few days. Treat that as a user report, not an official fix, and keep it separate from an upload error.</p>
+<p>The icon file must be a PNG at 1024 × 1024 px with no alpha channel. Transparency is the usual cause of ITMS-90717, and an opaque-looking PNG can still store an alpha channel. On macOS, sips reports all three properties in one call: sips -g pixelWidth -g pixelHeight -g hasAlpha AppIcon.png. A clean file prints hasAlpha: no.</p>
+<p>According to recent reports, if the channel is present, flatten the image onto an opaque background and export again. Apple’s HIG says an imported background layer must be full-bleed and opaque, and the App Store icon well expects the same flattened result. Splitting or masking artwork at the edge of a 1024 canvas leaves semi-transparent pixels that fail validation; the same production mistake on screenshots is covered in App Store Connect screenshot upload errors. For a finished file whose only defect is the alpha channel, the alpha remover rewrites the PNG locally.</p>
+<p>Icon Composer projects deserve a second look for the same message. In thread 795411, developers with Icon Composer icons hit ITMS-90717 because layers with blur enabled compiled into a PNG carrying an alpha channel. Turning off blur on the affected layer group worked for several people in that thread. Check the exported archive, not the preview inside Icon Composer, because the preview looks right either way.</p>
+<p>It has been revealed that work through these in order, because each step feeds the next. First, open the 1024 px file and run the sips check, flattening it if an alpha channel exists. Second, place it in the AppIcon set’s iOS 1,024 pt well or use the Icon Composer .icon file, then confirm the target’s App Icons Source matches that set. Third, clean the build folder (Product &gt; Clean Build Folder) so the compiled asset catalog is rebuilt. Fourth, raise the build number and archive again; Apple’s Upload builds page explains that the build string identifies each upload, so reusing the old number accomplishes nothing.</p>
+<p>Sources indicate that fifth, validate the archive with xcrun altool --validate-app before uploading, then send it with Xcode Distribute, Transporter or altool. Watch the delivery log for ITMS codes; a second code often appears once the first is gone. When the build reaches the processed state, select it in the Build section on the version page and check the icon in App Store Connect.</p>
+<p>In a recent development, for a live app, the help page states an icon change needs a fresh version, and the console exposes no separate icon well. For the neighbouring failures on the same screen, Invalid Binary explains a rejected build and error 409 explains API conflicts; neither one means the icon is wrong.</p>
+<p>Sources indicate that A new app record starts at Prepare for Submission with no build attached. App Store Connect can only show an icon after a build with a valid 1024 × 1024 px icon has been uploaded, processed by Apple, and selected on the version page.</p>
+<p>Industry observers note that 1024 × 1024 px in PNG format for iOS, iPadOS and macOS, matching the canvas in the Human Interface Guidelines specification table. visionOS uses 1024 × 1024 px, watchOS 1088 × 1088 px and tvOS 800 × 480 px. The PNG must not contain an alpha channel or transparency.</p>
+<p>Industry observers note that app Store Connect did not find the large icon in the asset catalog of the uploaded build. The quoted wording asks for a 1024 by 1024 pixel PNG in the “Any Appearance” image well. Check that the AppIcon set contains the file, that the target points to that set, clean the build folder and upload a new build.</p>
+<p>It has been revealed that the 1024 px PNG contains an alpha channel or transparency. Flatten the artwork onto an opaque background, export again and confirm with sips -g hasAlpha. Icon Composer consumers reported the same error when blur was enabled on a layer group; disabling blur cleared the export.</p>
+<p>Developers reported this in 2025 with Icon Composer icons, mostly on iPad-only apps, and an Apple DTS engineer mentioned the issue was still being investigated. One developer in the thread returned to a traditional asset catalog icon and the store icon came back after a few days. Re-uploading alone did not change it in that thread.</p>
+<p id="sec-end-4304">Originally published at appscreendesign.com/blog/app-store-connect-missing-app-icon/.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="preparing-build-for-app-store-connect-failed-fix-4298.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Preparing build for App Store Connect failed: fix</a></li><li><a href="auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/keymaker_technologies/app-store-connect-missing-app-icon-fix-the-build-28m0" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="cs2-streamer-makes-his-own-operation-with-its-own-battle-pass-whi-4305.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4305. CS2 streamer makes his own Operation with it’s own batt</a></div>
+        <div><a href="os-in-your-pocket-tails-os-4303.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4303. Os in your pocket: Tails OS &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="preparing-build-for-app-store-connect-failed-fix-4298.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4298. Preparing build for App Store Connect failed: fix
+        </a>
+        
+        <a href="auto-updates-for-a-mac-app-shipped-outside-the-app-store-how-to-b-716.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #716. Auto-updates for a Mac app shipped outside the App Store: how to build them and what to watch for
+        </a>
+        
+        <a href="i-wrote-do-not-build-auth-yourself-my-own-apps-sign-in-is-157-lin-3975.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3975. I Wrote 'Do Not Build Auth Yourself.' My Own App's Sign-In Is 157 Lines of Hand-Rolled JWT.
+        </a>
+        
+        <a href="tech-report-brazil-signs-upcoming-digital-services-tax-into-law-t-2500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2500. Tech Report: Brazil signs upcoming digital services tax into law, targeting App Store revenue
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-amdocs-limited-investors-to-inquire-abo-4329.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4329. Rosen Law Firm Encourages Amdocs Limited Investors to Inquire About Securities Class Action Investigation - DOX</a></li><li style="margin-bottom:5px;"><a href="industry-news-avengers-doomsday-co-director-joe-russo-visits-bahr-4328.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4328. Industry News: Avengers: Doomsday Co-Director Joe Russo Visits Bahrain to Mark Release of the Film Featuring Scenes Shot in the Kingdom</a></li><li style="margin-bottom:5px;"><a href="rosen-law-firm-encourages-lkq-corporation-investors-to-inquire-ab-4327.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4327. Rosen Law Firm Encourages LKQ Corporation Investors to Inquire About Securities Class Action Investigation - LKQ</a></li><li style="margin-bottom:5px;"><a href="industry-news-is-bitcoins-jump-to-47k-a-relief-bounce-or-somethin-4326.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4326. Industry News: Is Bitcoin’s Jump to $47K a Relief Bounce or Something Bigger? Analysts Weigh In</a></li><li style="margin-bottom:5px;"><a href="bitcoin-devs-scale-back-waystone-quantum-upgrade-after-pushback-4325.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4325. Bitcoin Devs Scale Back Waystone Quantum Upgrade After Pushback</a></li><li style="margin-bottom:5px;"><a href="latest-update-more-states-including-connecticut-and-mississippi-s-4324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4324. Latest Update: More States Including Connecticut and Mississippi Shut Down Unemployment Websites as Cyberattacks Spread Nationwide</a></li><li style="margin-bottom:5px;"><a href="il-colosso-che-ci-riempie-la-dispensa-non-vuole-pi-occuparsi-di-c-4323.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4323. Il colosso che ci riempie la dispensa non vuole più occuparsi di cibo</a></li><li style="margin-bottom:5px;"><a href="industry-news-il-sassuolo-rimonta-il-parma-e-cala-il-poker-sebast-4322.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4322. Industry News: Il Sassuolo rimonta il Parma e cala il poker: Sebastiano Esposito e Thorstvedt gol, D’Aversa batte Gilardino</a></li><li style="margin-bottom:5px;"><a href="la-casa-di-pan-di-zenzero-lego-si-costruisce-insieme-e-si-apre-pe-4321.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4321. La casa di pan di zenzero LEGO si costruisce insieme e si apre per giocare</a></li><li style="margin-bottom:5px;"><a href="breaking-ford-capri-40-anni-fa-usciva-di-scena-la-storica-coup-4320.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4320. Breaking: Ford Capri, 40 anni fa usciva di scena la storica coupé</a></li><li style="margin-bottom:5px;"><a href="lenovo-legion-7n-il-primo-notebook-da-gaming-con-nvidia-rtx-spark-4319.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4319. Lenovo Legion 7n, il primo notebook da gaming con NVIDIA RTX Spark?</a></li><li style="margin-bottom:5px;"><a href="industry-news-graffiti-illegali-leuropa-cerca-la-soluzione-dalle--4318.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4318. Industry News: Graffiti illegali, l’Europa cerca la soluzione: dalle multe ai muri liberi per gli artisti</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
