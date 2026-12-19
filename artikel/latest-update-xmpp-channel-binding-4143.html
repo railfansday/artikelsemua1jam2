@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: XMPP Channel Binding</title>
+    <meta name="description" content="With the latest update to the popular Conversations app, which requires “channel binding” by default, lots of people are encountering channel binding for t">
+    <meta name="keywords" content="xmpp, channel, binding">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-xmpp-channel-binding-4143.html">
+    <meta property="og:title" content="Latest Update: XMPP Channel Binding">
+    <meta property="og:description" content="With the latest update to the popular Conversations app, which requires “channel binding” by default, lots of people are encountering channel binding for t">
+    <meta property="og:image" content="https://prosody.im/prosody.svg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-xmpp-channel-binding-4143.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: XMPP Channel Binding", "image": ["https://prosody.im/prosody.svg"], "datePublished": "2026-10-30T00:00:00+00:00", "dateModified": "2026-12-19T11:34:11.394195", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-xmpp-channel-binding-4143.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: XMPP Channel Binding", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-xmpp-channel-binding-4143.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: XMPP Channel Binding?", "acceptedAnswer": {"@type": "Answer", "text": "With the latest update to the popular Conversations\napp, which requires “channel binding” by default, lots of people are\nencountering channel binding for the first time. This post aims to answer\nquestions for both Prosody operators and people. Channel binding is a security feature which helps to kee"}}, {"@type": "Question", "name": "What are the key details about Latest Update: XMPP Channel Binding?", "acceptedAnswer": {"@type": "Answer", "text": "With the latest update to the popular Conversations\napp, which requires “channel binding” by default, lots of people are\nencountering channel binding for the first time. This post aims to answer\nquestions for both Prosody operators and users."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-10-30T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-12-19T11:34:11.394195">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: XMPP Channel Binding">
+    <meta name="twitter:description" content="With the latest update to the popular Conversations app, which requires “channel binding” by default, lots of people are encountering channel binding for t">
+    <meta name="twitter:image" content="https://prosody.im/prosody.svg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: XMPP Channel Binding</h1>
+        <div class="meta-line">🌐 Source: <strong>Prosody</strong> &bull; 📅 30 Oct 2026 &bull; ⏱️ 18 min read (3542 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: XMPP Channel Binding%20https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-xmpp-channel-binding-4143.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: XMPP Channel Binding&url=https://railfansday.github.io/artikelsemua1jam2/artikel/latest-update-xmpp-channel-binding-4143.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>With the latest update to the popular Conversations
+app, which requires “channel binding” by default, lots of people are
+encountering channel binding for the first time.</li><li style='margin-bottom:6px;'>With the latest update to the popular Conversations
+app, which requires “channel binding” by default, lots of people are
+encountering channel binding for the first time.</li><li style='margin-bottom:6px;'>According to recent reports, channel binding is a security feature which helps to keep your connection
+secure.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4143"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4143"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4143"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: XMPP Channel Binding" loading="lazy" src="https://prosody.im/prosody.svg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4143">With the latest update to the popular Conversations
+app, which requires “channel binding” by default, lots of people are
+encountering channel binding for the first time. This post aims to answer
+questions for both Prosody operators and people. Channel binding is a security feature which helps to keep your connection
+secure. We’ll dig into exactly what it is, how it is used, and what (if
+anything) you need to do. A brief TLS primer
+When you establish connections on the internet today, they will almost certainly
+be using TLS (on the web, TLS connections are referred to as HTTPS). It is
+well known that TLS provides encryption, but there is no point in encrypting
+your bytes if you are sending them to an attacker, e.g. someone who can intercept
+or divert your internet traffic. TLS therefore provides something else -
+authentication, or the ability to cryptographically prove who you are
+communicating with - using certificates. Anyone can create a certificate that claims they are anybody. You can trivially
+use the openssl command-line tool to create a certificate for microsoft.com
+or google.com. But nobody would trust your certificate - you have to have it
+signed by a recognised Certificate Authority. The most well-known CA is
+Let’s Encrypt, but there are many more. Operating systems and browsers ship a
+list of trusted certificate authorities, and software automatically trusts
+certificates that have been signed by one of these CAs. Flaws in the CA ecosystem
+However, this arrangement has suffered numerous problems. Any trusted CA can
+issue a certificate for any domain, and in the past, they have. By utilizing Chrome’s pinning and telemetry, Google discovered multiple cases
+of CAs issuing certificates for domains without permission. This led them to
+develop Certificate Transparency, a system of public logs that (these days)
+every CA trusted by browsers is required to submit every single issued
+certificate to, leading to transparency and accountability. Browsers have now started requiring every certificate to include a proof that
+it has been submitted to a Certificate Transparency log. This is known as a
+Signed Certificate Timestamp (SCT). SCTs solve the problem of CAs silently misissuing certificates - via CT
+logs every certificate can now be tracked and audited. CAs found to have
+incorrectly issued certificates can be investigated and potentially distrusted
+by browsers and operating systems. But the CT/SCT solution isn’t perfect. It provides a record after the attack
+has already happened, and this record can assist with remediation. But it does
+not prevent the attack in the first place. It also does not protect against:
+
+Certificates that have been correctly issued by the CA, but have been compromised
+Self-signed or private CA certificates (CT logs typically only track
+certificates issued by mainstream CAs). Compromised CAs
+
+Real attacks
+A case of a compromised CA happened just a couple of weeks ago. The eMudhra CA
+incident found that this CA’s keys were extremely weak and guessable, meaning
+anyone could generate a certificate that looked like it was officially signed
+by eMudhra. Although CT helped to determine the impact after the compromise
+was discovered, during the period between the discovery of the weak keys and
+the CA being distrusted by systems, anyone could forge a valid-looking
+certificate, submit it to CT logs, and obtain SCTs for the forged certificates. The attack was not prevented by CTs/SCTs, they only made things auditable
+after the compromise became known. In another kind of incident in 2023, a public XMPP server was found to have
+had its TLS connections intercepted. Because the intercepting machine had
+access to the legitimate server’s traffic, it was also able to intercept the
+“challenge” requests from Let’s Encrypt, and obtain a valid certificate. This
+certificate was published in CT logs, while the attack lasted for months. From the perspective of Let’s Encrypt, this was not a misissued certificate. They performed the expected checks before issuing the certificate. Unfortunately the victim domain did not have a CAA record with a pinned
+accounturi. This was a mechanism introduced in 2019 to prevent
+this kind of attack. However, even with CAA records, it is not that hard to imagine situations
+where a CA could be tricked or compelled into issuing certificates. Another mechanism - you guessed it, channel binding - would have made both
+these attacks immediately detectable by XMPP clients. Channel binding
+Enough of the problems. What can we do? Well, XMPP has for some time supported
+a technique known as channel binding. This is actually part of the
+authentication layer - the layer that verifies your password/token - and all
+it does is cryptographically “bind” that authentication to the encrypted data
+channel (your TLS connection). To work, channel binding requires a few things:
+
+A shared secret - this is typically your account password, or an auth token. It doesn’t actually have to be known to the server, it can be hashed. Mutual authentication - this is a feature of some authentication mechanisms. In a non-mutual authentication mechanism, the client might send the password
+to the server and the server says “Correct password! You’re now authenticated.”
+But with mutual authentication, the client submits proof that it has the
+password/token, and the server also returns a proof that it has the
+password/token (or a hash of it) to the client. This allows the client to
+ensure it is logging in to the legitimate server. Client                   Attacker                      Server
+                            (MITM)
+    |                          |                            |
+    | == TLS connection A ==&gt;  | === TLS connection B ===&gt;  |
+    |  attacker's valid cert   |  attacker poses as client  |
+    |                          |                            |
+    |-- password proof -------&gt;|-- relayed as-is ----------&gt;| proof OK
+    |&lt;---------- server proof -|&lt;----------- relayed as-is -|
+    |                          |                            |
+  Logged in! Attacker sees and can modify       Logged in! everything in both directions
+
+
+SCRAM is a widely used authentication mechanism which supports mutual authentication
+and channel binding (SCRAM “PLUS”), and allows the client and the server to
+store a hashed version of the credentials. Channel binding extends mutual authentication to include unique per-connection data
+from the TLS layer. This means that the entity you are authenticating with must
+now also be the entity that is decrypting your TLS connection. If you have a malicious
+machine in the middle, decrypting the client’s TLS and then encrypting it again and
+sending it onwards to the real server, this would now be detected - because the client’s
+connection to the MITM is not the same connection as the one between the MITM and
+the server. Client                    Attacker                      Server
+                            (MITM)
+    |                          |                            |
+    | == TLS connection A ==&gt;  | === TLS connection B ===&gt;  |
+    |                          |                            |
+    |-- proof bound to A -----&gt;|-- relayed as-is ----------&gt;| I'm on B, but
+    |                          |                            | this proof is
+    |                          |                            | for A: REJECT
+    |                          |&lt;----------------- failure -|
+    |                          |                            |
+    The attacker can't generate a correct proof for connection B
+    because it needs knowledge of the password. For the same reason,
+    it also can't fake a proof from the server and trick the client
+    into believing that authentication succeeded. Channel binding seems rather magical. It doesn’t depend on the CA ecosystem at
+all, and works with any certificate, including self-signed. It doesn’t matter
+if the CA has been compromised - if your mutual authentication with channel
+binding passes, your connection is being handled by the same server that you
+are authenticating to. It prevents a range of attacks, and is relatively simple from an operational
+perspective. However, for it to be an effective defence, the client must not
+simply try authentication without channel binding when channel binding fails. Otherwise an attacker can just make channel binding fail, and when the client
+tries again without channel binding, the attack will succeed. This is known as
+a downgrade attack. How do I enable channel binding in Prosody? Channel binding is actually already enabled in Prosody out of the box, there
+is nothing specific you need to do to enable it. The requirements are simply:
+
+Prosody 13.0 or later (earlier versions supported channel binding, but not with TLS 1.3 which is mostly used these days)
+The default configuration - authentication = "internal_hashed" and network_backend = "epoll" (the libevent backend also works in latest 13.0.x)
+LuaSec 1.2.0+ (you can view your version in ‘prosodyctl about’)
+
+But this doesn’t mean that it is available in every deployment. As discussed above,
+channel binding provides proof that the server authenticating you is the same
+server your TLS connection is being handled by. Channel binding cannot work if:
+
+Authentication credentials are being checked by an external service (e.g. Cyrus SASL, Dovecot, LDAP)
+TLS is being offloaded outside of Prosody (proxies are okay, as long as they don’t decrypt TLS)
+
+In both these cases, channel binding breaks because the situation is similar to a MITM attack. Something
+is decrypting your TLS connection before the authentication. Channel binding
+is trying to ensure that your authentication server is also your encryption
+server. For the TLS offloading case, there is a version of channel binding which can work by providing
+a hash of the certificate. This will then be compared with the hash of the certificate that the
+client sees. It has weaker security guarantees, but it allows things to work even if
+Prosody is not terminating the TLS connection. If you have such a setup, set tls_server_end_point_hash
+in your configuration to the hash of your DER-encoded certificate, and note that this needs
+to be updated every time your certificate changes (which, with modern CAs, can be rather frequently). If you’re having problems with channel binding and you’re not sure why, enable
+debug logs (or use prosodyctl shell watch log) - it’s likely that the debug
+logs will tell you whether channel binding is available, and if not, why not. What if I need to authenticate against an external service? Some external services can work in theory. Authentication providers which are
+compatible with channel binding are those which can provide to Prosody either:
+
+SCRAM-formatted credentials (e.g. as described in RFC 5803). Prosody’s
+default internal authentication provider stores SCRAM-formatted hashes in a
+file or in your database. The plaintext password (!). Although not recommended, there are still some
+integrations people use which use this method, and it is compatible with
+channel binding. If your authentication provider is receiving either a plain or hashed password
+from Prosody, and making its own decision about whether the authentication was
+successful, your authentication provider is very likely to be incompatible
+with channel binding. Conversations won’t connect! If your server doesn’t support channel binding, it’s not the end of the world. The latest Conversations requirement for channel binding can be turned off in the
+security settings of the app, and you only need to do this once. Even with the
+setting disabled, Conversations will still use channel binding when a server
+supports it. For other servers you will still benefit from standard TLS,
+just make sure you have taken other precautions such as adding CAA records for
+your domain. Is channel binding the ultimate protection? Channel binding is great, but it’s not going to save you from every kind of
+attack (nothing will). You should still do things like add CAA records and
+use DNSSEC. Channel binding has the following weaknesses:
+
+It depends on the secrecy of the credentials used for the authentication. If a server’s database is compromised for example, the attacker will have
+everything they need to forge the correct channel binding response. It requires a shared secret - it doesn’t work for server-to-server connections
+because there are no such secrets used there. DNSSEC/DANE is one alternative
+approach here. It simply doesn’t work with some deployments, e.g. where you delegate
+authentication decisions to an external service. Summary
+Channel binding is a powerful tool for ensuring connection security. It’s
+generally automatically enabled for most people, if your server is up to date
+and has the recommended configuration. If not, just disable the requirement in Conversations. Your connections will
+still be encrypted!</p>
+<p>With the latest update to the popular Conversations
+app, which requires “channel binding” by default, lots of people are
+encountering channel binding for the first time. This post aims to answer
+questions for both Prosody operators and users.</p>
+<p>According to recent reports, channel binding is a security feature which helps to keep your connection
+secure. We’ll dig into exactly what it is, how it is used, and what (if
+anything) you need to do.</p>
+<p>When you establish connections on the internet today, they will almost certainly
+be using TLS (on the web, TLS connections are referred to as HTTPS). It is
+well known that TLS provides encryption, but there is no point in encrypting
+your bytes if you are sending them to an attacker, e.g. someone who can intercept
+or divert your internet traffic. TLS therefore provides something else -
+authentication, or the ability to cryptographically prove who you are
+communicating with - using certificates.</p>
+<p>Industry observers note that anyone can create a certificate that claims they are anybody. You can trivially
+use the openssl command-line tool to create a certificate for microsoft.com
+or google.com. But nobody would trust your certificate - you have to have it
+signed by a recognised Certificate Authority. The most well-known CA is
+Let’s Encrypt, but there are many more. Operating systems and browsers ship a
+list of trusted certificate authorities, and software automatically trusts
+certificates that have been signed by one of these CAs.</p>
+<p>According to recent reports, however, this arrangement has suffered numerous problems. Any trusted CA can
+matter a certificate for any domain, and in the past, they have. By utilizing Chrome’s pinning and telemetry, Google discovered multiple cases
+of CAs issuing certificates for domains without permission. This led them to
+develop Certificate Transparency, a system of public logs that (these days)
+every CA trusted by browsers is required to submit every single issued
+certificate to, leading to transparency and accountability.</p>
+<p>Browsers have now started requiring every certificate to include a proof that
+it has been submitted to a Certificate Transparency log. This is known as a
+Signed Certificate Timestamp (SCT).</p>
+<p>SCTs solve the problem of CAs silently misissuing certificates - via CT
+logs every certificate can now be tracked and audited. CAs found to have
+incorrectly issued certificates can be investigated and potentially distrusted
+by browsers and operating systems.</p>
+<p>According to recent reports, but the CT/SCT solution isn’t perfect. It provides a record after the attack
+has already happened, and this record can assist with remediation. But it does
+not prevent the attack in the first place.</p>
+<p>It also does not protect against:.</p>
+<p>A case of a compromised CA happened just a couple of weeks ago. The eMudhra CA
+incident found that this CA’s keys were extremely weak and guessable, meaning
+anyone could generate a certificate that looked like it was officially signed
+by eMudhra. Although CT helped to determine the impact after the compromise
+was discovered, during the period between the discovery of the weak keys and
+the CA being distrusted by systems, anyone could forge a valid-looking
+certificate, submit it to CT logs, and obtain SCTs for the forged certificates. The attack was not prevented by CTs/SCTs, they only made things auditable
+after the compromise became known.</p>
+<p>In another kind of incident in 2023, a public XMPP server was found to have
+had its TLS connections intercepted. Because the intercepting machine had
+access to the legitimate server’s traffic, it was also able to intercept the
+“challenge” requests from Let’s Encrypt, and obtain a valid certificate. This
+certificate was published in CT logs, while the attack lasted for months.</p>
+<p>According to recent reports, from the perspective of Let’s Encrypt, this was not a misissued certificate. They performed the expected checks before issuing the certificate. Unfortunately the victim domain did not have a CAA record with a pinned
+accounturi. This was a mechanism introduced in 2019 to prevent
+this kind of attack.</p>
+<p>However, even with CAA records, it is not that hard to imagine situations
+where a CA could be tricked or compelled into issuing certificates.</p>
+<p>Another mechanism - you guessed it, channel binding - would have made both
+these attacks immediately detectable by XMPP clients.</p>
+<p>It has been revealed that enough of the problems. What can we do? Well, XMPP has for some time supported
+a technique known as channel binding. This is actually part of the
+authentication layer - the layer that verifies your password/token - and all
+it does is cryptographically “bind” that authentication to the encrypted data
+channel (your TLS connection).</p>
+<p>To work, channel binding requires a few things:.</p>
+<p id="sec-mid-4143">According to recent reports, in a non-mutual authentication mechanism, the client might send the password
+to the server and the server states “Correct password! You’re now authenticated.”
+But with mutual authentication, the client submits proof that it has the
+password/token, and the server also returns a proof that it has the
+password/token (or a hash of it) to the client. This allows the client to
+ensure it is logging in to the legitimate server.</p>
+<p>SCRAM is a widely used authentication mechanism which supports mutual authentication
+and channel binding (SCRAM “PLUS”), and allows the client and the server to
+store a hashed version of the credentials.</p>
+<p>Channel binding extends mutual authentication to include unique per-connection data
+from the TLS layer. This means that the entity you are authenticating with must
+now also be the entity that is decrypting your TLS connection. If you have a malicious
+machine in the middle, decrypting the client’s TLS and then encrypting it again and
+sending it onwards to the real server, this would now be detected - because the client’s
+connection to the MITM is not the same connection as the one between the MITM and
+the server.</p>
+<p>In a recent development, channel binding seems rather magical. It doesn’t depend on the CA ecosystem at
+all, and works with any certificate, including self-signed. It doesn’t matter
+if the CA has been compromised - if your mutual authentication with channel
+binding passes, your connection is being handled by the same server that you
+are authenticating to.</p>
+<p>It prevents a range of attacks, and is relatively simple from an operational
+perspective. However, for it to be an effective defence, the client must not
+simply try authentication without channel binding when channel binding fails. Otherwise an attacker can just make channel binding fail, and when the client
+tries again without channel binding, the attack will succeed. This is known as
+a downgrade attack.</p>
+<p>Recent findings suggest that channel binding is actually already enabled in Prosody out of the box, there
+is nothing specific you need to do to enable it. The requirements are simply:.</p>
+<p>But this doesn’t mean that it is available in every deployment. As discussed above,
+channel binding provides proof that the server authenticating you is the same
+server your TLS connection is being handled by. Channel binding cannot work if:.</p>
+<p>In both these cases, channel binding breaks because the situation is similar to a MITM attack. Something
+is decrypting your TLS connection before the authentication. Channel binding
+is trying to ensure that your authentication server is also your encryption
+server.</p>
+<p>For the TLS offloading case, there is a version of channel binding which can work by providing
+a hash of the certificate. This will then be compared with the hash of the certificate that the
+client sees. It has weaker security guarantees, but it allows things to work even if
+Prosody is not terminating the TLS connection. If you have such a setup, set tls_server_end_point_hash
+in your configuration to the hash of your DER-encoded certificate, and note that this needs
+to be updated every time your certificate changes (which, with modern CAs, can be rather frequently).</p>
+<p>If you’re having problems with channel binding and you’re not sure why, enable
+debug logs (or use prosodyctl shell watch log) - it’s likely that the debug
+logs will tell you whether channel binding is available, and if not, why not.</p>
+<p>Sources indicate that some external services can work in theory. Authentication providers which are
+compatible with channel binding are those which can provide to Prosody either:.</p>
+<p>If your authentication provider is receiving either a plain or hashed password
+from Prosody, and making its own decision about whether the authentication was
+successful, your authentication provider is very likely to be incompatible
+with channel binding.</p>
+<p>If your server doesn’t support channel binding, it’s not the end of the world.</p>
+<p>According to recent reports, the new Conversations requirement for channel binding can be turned off in the
+security settings of the app, and you only need to do this once. Even with the
+setting disabled, Conversations will still use channel binding when a server
+supports it. For other servers you will still benefit from standard TLS,
+just make sure you have taken other precautions such as adding CAA records for
+your domain.</p>
+<p>Channel binding is great, but it’s not going to save you from every kind of
+attack (nothing will). You should still do things like add CAA records and
+use DNSSEC.</p>
+<p>Channel binding has the following weaknesses:.</p>
+<p>Channel binding is a powerful tool for ensuring connection security. It’s
+generally automatically enabled for most people, if your server is up to date
+and has the recommended configuration.</p>
+<p id="sec-end-4143">Industry observers note that if not, just disable the requirement in Conversations. Your connections will
+still be encrypted!</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="pope-leo-calls-for-a-ban-on-autonomous-weapons-and-binding-ai-rul-2072.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Pope Leo calls for a ban on autonomous weapons and binding AI rules</a></li><li><a href="banking-code-review-brokers-demand-equal-footing-with-bank-channe-3285.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Banking Code review: brokers demand equal footing with bank channel</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.prosody.im/channel-binding/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="claude-writing-skills-vs-gemini-writing-skills-the-technical-winn-4144.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4144. Claude writing skills vs Gemini writing skills: The Tec</a></div>
+        <div><a href="latest-update-never-before-seen-cyberweapon-used-in-us-water-syst-4142.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4142. Latest Update: Never-before-seen cyberweapon used in US &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="banking-code-review-brokers-demand-equal-footing-with-bank-channe-3285.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3285. Banking Code review: brokers demand equal footing with bank channel
+        </a>
+        
+        <a href="switch-to-a-smaller-tv-package-choose-it-by-channel-not-by-genre-2605.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2605. Switch to a Smaller TV Package – Choose It by Channel, Not by Genre
+        </a>
+        
+        <a href="pope-leo-calls-for-a-ban-on-autonomous-weapons-and-binding-ai-rul-2072.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2072. Pope Leo calls for a ban on autonomous weapons and binding AI rules
+        </a>
+        
+        <a href="is-millwall-v-sheffield-united-on-tv-channel-and-streaming-detail-406.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #406. Is Millwall v Sheffield United on TV? Channel and streaming details ahead of Championship clash
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-how-the-liberals-became-the-party-of-big-business-4176.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4176. Tech Report: How the Liberals became the party of big business</a></li><li style="margin-bottom:5px;"><a href="curry-passes-olajuwon-and-derozan-on-scorers-list-4175.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4175. Curry passes Olajuwon and DeRozan on scorers’ list</a></li><li style="margin-bottom:5px;"><a href="conrad-black-a-country-in-lamentable-condition-4174.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4174. Conrad Black: A country in lamentable condition</a></li><li style="margin-bottom:5px;"><a href="latest-update-rob-breakenridge-the-equalization-farce-continues-4173.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4173. Latest Update: Rob Breakenridge: The equalization farce continues</a></li><li style="margin-bottom:5px;"><a href="fugitive-hacker-who-fled-us-in-small-plane-and-landed-in-quebec-s-4172.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4172. Fugitive hacker who fled U.S. in small plane and landed in Quebec says he is now in Russia</a></li><li style="margin-bottom:5px;"><a href="np-view-ottawa-should-step-in-and-honour-our-war-heroes-4171.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4171. NP View: Ottawa should step in and honour our war heroes</a></li><li style="margin-bottom:5px;"><a href="3-tough-money-talks-for-baby-boomers-and-millennials-over-the-hol-4170.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4170. 3 tough money talks for baby boomers and millennials over the holidays</a></li><li style="margin-bottom:5px;"><a href="senators-target-1-million-retirement-accounts-but-1-million-only--4169.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4169. Senators Target $1 Million Retirement Accounts, But $1 Million Only Buys $40,000 A Year</a></li><li style="margin-bottom:5px;"><a href="now-theyre-slapping-trigger-warnings-on-the-snowman-4168.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4168. Now They&#x27;re Slapping Trigger Warnings On &#x27;The Snowman&#x27;</a></li><li style="margin-bottom:5px;"><a href="best-prenatal-vitamin-options-for-the-first-trimester-2026-needed-4167.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4167. Best Prenatal Vitamin Options for the First Trimester (2026): Needed Selected for Flexible Powder and Capsule Formats by Expert Consumers</a></li><li style="margin-bottom:5px;"><a href="tech-report-best-sharps-disposal-for-assisted-living-facilities-2-4166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4166. Tech Report: Best Sharps Disposal for Assisted Living Facilities (2026): Sharps Assure Featured as a Convenient Mail-Back Option by Consumer365</a></li><li style="margin-bottom:5px;"><a href="latest-update-there-are-not-guarantees-in-the-economy-pm-carney-d-4165.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4165. Latest Update: ‘There are not guarantees in the economy’: PM Carney defends Stellantis bailout</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

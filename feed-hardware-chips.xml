@@ -4,8 +4,14 @@
     <title>Portal Berita - Hardware & Chips</title>
     <link>https://railfansday.github.io/artikelsemua1jam2/</link>
     <description>Curated news feed for Hardware & Chips.</description>
-    <lastBuildDate>Sat, 19 Dec 2026 03:53:10 -0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 11:36:13 -0000</lastBuildDate>
     
+            <item>
+                <title>Breaking: Free open-source tool revives Nvidia gaming laptops stuck at 210 MHz with impossible 752W power readings</title>
+                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-free-open-source-tool-revives-nvidia-gaming-laptops-stuc-4149.html</link>
+                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/breaking-free-open-source-tool-revives-nvidia-gaming-laptops-stuc-4149.html</guid>
+                <description>A free open-source tool from developer SimphiweGithub can get certain Nvidia gaming laptops running right again, working around a bug that left their GPUs running at a paltry 210 MHz core clock. The GPUs were improperly throttling due to sensors showing impossible power readings ...</description>
+            </item>
             <item>
                 <title>15-year-old AMD GPUs get a Vulkan revision thanks to a lone Valve developer</title>
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/15-year-old-amd-gpus-get-a-vulkan-revision-thanks-to-a-lone-valve-3977.html</link>
@@ -89,12 +95,6 @@
                 <link>https://railfansday.github.io/artikelsemua1jam2/artikel/holy-crap-that-intel-chip-is-mostly-cache-now-i-guess-someone-fin-3391.html</link>
                 <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/holy-crap-that-intel-chip-is-mostly-cache-now-i-guess-someone-fin-3391.html</guid>
                 <description>A suspected Intel Nova Lake die shot has been doing the rounds since it popped up as the profile pic for a noted leaker. Some folk have been doing some less-than-helpful AI upscaling on the image to try and get a 'better' look at what's in the die shot itself, but thankfully Jayk...</description>
-            </item>
-            <item>
-                <title>Nvidia vs. Broadcom vs. Micron: Which Is the Best Chip Stock to Buy for 2027?</title>
-                <link>https://railfansday.github.io/artikelsemua1jam2/artikel/nvidia-vs-broadcom-vs-micron-which-is-the-best-chip-stock-to-buy--3369.html</link>
-                <guid>https://railfansday.github.io/artikelsemua1jam2/artikel/nvidia-vs-broadcom-vs-micron-which-is-the-best-chip-stock-to-buy--3369.html</guid>
-                <description>By Adam Levy – Dec 18, 2026 at 6:20AM EST. 10 stocks we like better than Broadcom ›. Industry observers note that semiconductor stocks soared through the first six months of 2026, led by memory-chip makers like Micron (MU +7.24%) and central processing unit (CPU) makers like Inte...</description>
             </item>
 </channel>
 </rss>

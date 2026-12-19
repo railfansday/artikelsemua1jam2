@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest</title>
+    <meta name="description" content="Disclosure: This post is published by the team behind Infinite Wardle, the game linked below. The code here is illustrative teaching material, not a produc">
+    <meta name="keywords" content="building, word, game, scorer, pass, rule">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/building-a-word-game-scorer-the-two-pass-rule-and-the-tests-that--4137.html">
+    <meta property="og:title" content="Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest">
+    <meta property="og:description" content="Disclosure: This post is published by the team behind Infinite Wardle, the game linked below. The code here is illustrative teaching material, not a produc">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl3eshsltdikyy6l91iqm.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/building-a-word-game-scorer-the-two-pass-rule-and-the-tests-that--4137.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl3eshsltdikyy6l91iqm.png"], "datePublished": "2026-12-19T11:25:04", "dateModified": "2026-12-19T11:34:09.949728", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/building-a-word-game-scorer-the-two-pass-rule-and-the-tests-that--4137.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/building-a-word-game-scorer-the-two-pass-rule-and-the-tests-that--4137.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest?", "acceptedAnswer": {"@type": "Answer", "text": "Disclosure: This post is published by the team behind Infinite Wardle, the game linked below. The code here is illustrative teaching material, not a product announcement."}}, {"@type": "Question", "name": "What are the key details about Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, ask a room of developers to score a five-letter guess — green for right letter in the right place, yellow for right letter in the wrong place, grey for absent — and most will write the obvious loop: for each guessed letter, if it matches the answer at that index, green; "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T11:25:04">
+    <meta property="article:modified_time" content="2026-12-19T11:34:09.949728">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest">
+    <meta name="twitter:description" content="Disclosure: This post is published by the team behind Infinite Wardle, the game linked below. The code here is illustrative teaching material, not a produc">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl3eshsltdikyy6l91iqm.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 3 min read (572 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest%20https://railfansday.github.io/artikelsemua1jam2/artikel/building-a-word-game-scorer-the-two-pass-rule-and-the-tests-that--4137.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest&url=https://railfansday.github.io/artikelsemua1jam2/artikel/building-a-word-game-scorer-the-two-pass-rule-and-the-tests-that--4137.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Disclosure: This post is published by the team behind Infinite Wardle, the game linked below.</li><li style='margin-bottom:6px;'>According to recent reports, ask a room of developers to score a five-letter guess — green for right letter in the right place, yellow for right letter in the wrong place, grey for absent — and most will write the obvious loop: for each guessed letter, if it matches the answer at that index, green; else if the answer contains it anywhere, yellow; else grey.</li><li style='margin-bottom:6px;'>Start by counting the answer's letters into a small map.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4137"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4137"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4137"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Building a Word-Game Scorer: The Two-Pass Rule and the Tests That Keep It Honest" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl3eshsltdikyy6l91iqm.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4137">Disclosure: This post is published by the team behind Infinite Wardle, the game linked below. The code here is illustrative teaching material, not a product announcement.</p>
+<p>According to recent reports, ask a room of developers to score a five-letter guess — green for right letter in the right place, yellow for right letter in the wrong place, grey for absent — and most will write the obvious loop: for each guessed letter, if it matches the answer at that index, green; else if the answer contains it anywhere, yellow; else grey. That code passes casual testing and fails exactly where players notice: duplicate letters. Guess EERIE against an answer containing a single E, and the naive scorer happily paints multiple yellows for one real letter. Players then deduce the answer has two or three Es, build guesses on that false premise, and lose rounds they should have won. Few bugs generate more "your game is broken" feedback than this one.</p>
+<p>Start by counting the answer's letters into a small map. Walk the guess once, marking exact-position matches green and decrementing the tally for each. After this pass, the tally represents exactly the letters still available to justify yellows.</p>
+<p>Industry observers note that walk the unmarked positions again. If the tally for that letter is above zero, mark yellow and decrement; otherwise mark grey. That is the whole algorithm — a dozen lines in most languages — and it guarantees the invariant players rely on: the number of green-plus-yellow tiles for any letter never exceeds how many times that letter appears in the answer.</p>
+<p id="sec-mid-4137">In a recent development, write these before you touch UI polish. They take minutes and they protect the one promise your game makes: the clues never lie. If you want a behavioural reference while writing them, try the feedback rules for yourself with a deliberate double-letter opener and compare the tiles against your implementation's output.</p>
+<p>Once scoring is trustworthy, the rest of the game is state management. Classic mode accepts any dictionary word. Hard mode validates that each new guess reuses revealed letters, which means your validator needs the clue history, not just the current guess. Ultra Hard style rules also pin green letters to their positions and ban reusing a yellow letter in the position already excluded. A Custom Word mode adds a sharing flow: one player sets the answer, the other plays it, and the answer must travel in the link without being readable at a glance. None of this is algorithmically hard, but each mode is a chance to reintroduce inconsistency, so keep one source of truth for clue state and derive validation from it.</p>
+<p>Sources indicate that players love a stats panel — games played, win rate, current streak, guess distribution — and it is mostly bookkeeping. Record each finished game once, guard against double-counting on refresh, and decide early how abandoned rounds are treated. A streak that resets because of a page reload feels like a bug even if the code is "correct," so persist state carefully and test the refresh path.</p>
+<p id="sec-end-4137">Industry observers note that word games are a lovely weekend project precisely because the core is small and the edge cases are instructive. Get the two-pass scorer right, pin it down with duplicate-letter tests, derive mode validation from a single clue history, and your version will feel fair — which, for a deduction game, is the entire product.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="i-dont-have-a-laptop-i-have-a-reason-to-keep-building-3973.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I Don’t Have a Laptop. I Have a Reason to Keep Building. 🇾🇪</a></li><li><a href="claude-code-noted-all-tests-pass-then-i-threw-20000-random-bills--1640.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Claude Code noted &quot;all tests pass.&quot; Then I threw 20,000 random bills at it.</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/infinitewardle/building-a-word-game-scorer-the-two-pass-rule-and-the-tests-that-keep-it-honest-l50" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-cve-2026-150577-why-rejecting-repeated-chunked-framing-m-4138.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4138. Breaking: CVE-2026-150577: Why Rejecting Repeated Chunk</a></div>
+        <div><a href="breaking-street-bisects-limestone-clad-conference-centre-in-nmes--4136.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4136. Breaking: Street bisects limestone-clad conference cent &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="i-dont-have-a-laptop-i-have-a-reason-to-keep-building-3973.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3973. I Don’t Have a Laptop. I Have a Reason to Keep Building. 🇾🇪
+        </a>
+        
+        <a href="claude-code-noted-all-tests-pass-then-i-threw-20000-random-bills--1640.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1640. Claude Code noted "all tests pass." Then I threw 20,000 random bills at it.
+        </a>
+        
+        <a href="vampire-survivors-dev-surprise-launches-a-party-game-where-you-th-4108.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4108. Vampire Survivors dev surprise launches a party game where you throw rocks as each other, and it's free until Sunday
+        </a>
+        
+        <a href="terminator-survivors-game-is-officially-replacing-arnold-schwarze-4101.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4101. Terminator: Survivors Game Is Officially Replacing Arnold Schwarzenegger And Sarah Connor
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-how-the-liberals-became-the-party-of-big-business-4176.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4176. Tech Report: How the Liberals became the party of big business</a></li><li style="margin-bottom:5px;"><a href="curry-passes-olajuwon-and-derozan-on-scorers-list-4175.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4175. Curry passes Olajuwon and DeRozan on scorers’ list</a></li><li style="margin-bottom:5px;"><a href="conrad-black-a-country-in-lamentable-condition-4174.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4174. Conrad Black: A country in lamentable condition</a></li><li style="margin-bottom:5px;"><a href="latest-update-rob-breakenridge-the-equalization-farce-continues-4173.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4173. Latest Update: Rob Breakenridge: The equalization farce continues</a></li><li style="margin-bottom:5px;"><a href="fugitive-hacker-who-fled-us-in-small-plane-and-landed-in-quebec-s-4172.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4172. Fugitive hacker who fled U.S. in small plane and landed in Quebec says he is now in Russia</a></li><li style="margin-bottom:5px;"><a href="np-view-ottawa-should-step-in-and-honour-our-war-heroes-4171.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4171. NP View: Ottawa should step in and honour our war heroes</a></li><li style="margin-bottom:5px;"><a href="3-tough-money-talks-for-baby-boomers-and-millennials-over-the-hol-4170.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4170. 3 tough money talks for baby boomers and millennials over the holidays</a></li><li style="margin-bottom:5px;"><a href="senators-target-1-million-retirement-accounts-but-1-million-only--4169.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4169. Senators Target $1 Million Retirement Accounts, But $1 Million Only Buys $40,000 A Year</a></li><li style="margin-bottom:5px;"><a href="now-theyre-slapping-trigger-warnings-on-the-snowman-4168.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4168. Now They&#x27;re Slapping Trigger Warnings On &#x27;The Snowman&#x27;</a></li><li style="margin-bottom:5px;"><a href="best-prenatal-vitamin-options-for-the-first-trimester-2026-needed-4167.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4167. Best Prenatal Vitamin Options for the First Trimester (2026): Needed Selected for Flexible Powder and Capsule Formats by Expert Consumers</a></li><li style="margin-bottom:5px;"><a href="tech-report-best-sharps-disposal-for-assisted-living-facilities-2-4166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4166. Tech Report: Best Sharps Disposal for Assisted Living Facilities (2026): Sharps Assure Featured as a Convenient Mail-Back Option by Consumer365</a></li><li style="margin-bottom:5px;"><a href="latest-update-there-are-not-guarantees-in-the-economy-pm-carney-d-4165.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4165. Latest Update: ‘There are not guarantees in the economy’: PM Carney defends Stellantis bailout</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
