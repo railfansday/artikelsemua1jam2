@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The inclusive-vs-exclusive tax split as code: sales tax, withholding and the reverse in four small JS functions</title>
+    <meta name="description" content="A 10% inclusive amount of 110,000 is 100,000 + 10,000 — not 11,000. A 1,000,000 fee with 3.3% withheld arrives as 967,000. To receive 1,000,000, you have t">
+    <meta name="keywords" content="inclusive, exclusive, split, code, sales, withholding">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemua1jam2/artikel/the-inclusive-vs-exclusive-tax-split-as-code-sales-tax-withholdin-4047.html">
+    <meta property="og:title" content="The inclusive-vs-exclusive tax split as code: sales tax, withholding and the reverse in four small JS functions">
+    <meta property="og:description" content="A 10% inclusive amount of 110,000 is 100,000 + 10,000 — not 11,000. A 1,000,000 fee with 3.3% withheld arrives as 967,000. To receive 1,000,000, you have t">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fexolgquz5txwo7f5mgfn.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemua1jam2/artikel/the-inclusive-vs-exclusive-tax-split-as-code-sales-tax-withholdin-4047.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The inclusive-vs-exclusive tax split as code: sales tax, withholding and the reverse in four small JS function", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fexolgquz5txwo7f5mgfn.png"], "datePublished": "2026-12-19T03:37:34", "dateModified": "2026-12-19T03:51:06.039124", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemua1jam2/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemua1jam2/artikel/the-inclusive-vs-exclusive-tax-split-as-code-sales-tax-withholdin-4047.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://railfansday.github.io/artikelsemua1jam2/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://railfansday.github.io/artikelsemua1jam2/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "The inclusive-vs-exclusive tax split as code: sales tax, withholding and the reverse in four small JS function", "item": "https://railfansday.github.io/artikelsemua1jam2/artikel/the-inclusive-vs-exclusive-tax-split-as-code-sales-tax-withholdin-4047.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding The inclusive-vs-exclusive tax split as code: sales tax, withholding and the rev?", "acceptedAnswer": {"@type": "Answer", "text": "A 10% inclusive amount of 110,000 is 100,000 + 10,000 — not 11,000. A 1,000,000 fee with 3.3% withheld arrives as 967,000. To receive 1,000,000, you have to invoice about 1,034,126."}}, {"@type": "Question", "name": "What are the key details about The inclusive-vs-exclusive tax split as code: sales tax, withholding and the rev?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that I work on the KORENART PRESS English edition of the Solo Business Tax, VAT & Withholding Kit described at the end, so treat those links as a disclosure. Here are the four calculations behind it — with the small JavaScript functions I use to check the numbers."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-19T03:37:34">
+    <meta property="article:modified_time" content="2026-12-19T03:51:06.039124">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The inclusive-vs-exclusive tax split as code: sales tax, withholding and the reverse in four small JS functions">
+    <meta name="twitter:description" content="A 10% inclusive amount of 110,000 is 100,000 + 10,000 — not 11,000. A 1,000,000 fee with 3.3% withheld arrives as 967,000. To receive 1,000,000, you have t">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fexolgquz5txwo7f5mgfn.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>The inclusive-vs-exclusive tax split as code: sales tax, withholding and the reverse in four small JS functions</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 4 min read (738 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=The inclusive-vs-exclusive tax split as code: sales tax, withholding and the reverse in four small JS functions%20https://railfansday.github.io/artikelsemua1jam2/artikel/the-inclusive-vs-exclusive-tax-split-as-code-sales-tax-withholdin-4047.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=The inclusive-vs-exclusive tax split as code: sales tax, withholding and the reverse in four small JS functions&url=https://railfansday.github.io/artikelsemua1jam2/artikel/the-inclusive-vs-exclusive-tax-split-as-code-sales-tax-withholdin-4047.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A 10% inclusive amount of 110,000 is 100,000 + 10,000 — not 11,000.</li><li style='margin-bottom:6px;'>Industry observers note that I work on the KORENART PRESS English edition of the Solo Business Tax, VAT & Withholding Kit described at the end, so treat those links as a disclosure.</li><li style='margin-bottom:6px;'>In a recent development, the inclusive amount is not 110,000 × 10% = 11,000.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4047"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4047"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4047"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="The inclusive-vs-exclusive tax split as code: sales tax, withholding and the reverse in four small JS functions" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fexolgquz5txwo7f5mgfn.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4047">A 10% inclusive amount of 110,000 is 100,000 + 10,000 — not 11,000. A 1,000,000 fee with 3.3% withheld arrives as 967,000. To receive 1,000,000, you have to invoice about 1,034,126.</p>
+<p>Industry observers note that I work on the KORENART PRESS English edition of the Solo Business Tax, VAT &amp; Withholding Kit described at the end, so treat those links as a disclosure. Here are the four calculations behind it — with the small JavaScript functions I use to check the numbers.</p>
+<p>In a recent development, the inclusive amount is not 110,000 × 10% = 11,000. Most of the errors here come from mixing the two, so the calculator has an inclusive/exclusive toggle on every block.</p>
+<p>Sales then split three ways: taxable, zero-rated, and exempt. Zero-rated and exempt sales carry no output tax; whether their purchases are creditable depends on your rules, which is why the purchase blocks stay separate.</p>
+<p>It has been revealed that purchases are split by the kind of receipt you hold: tax invoice, card slip, cash receipt, other deductible. If the result is negative, the tool states so plainly — that amount is carried forward or refunded depending on your rules, not on the tool.</p>
+<p>The calendar underneath holds filing dates as rules, not dates: the 25th of the month after a period ends, a monthly withholding date, an annual return in the fifth month.</p>
+<p>Recent findings suggest that A fee of 1,000,000 with 3.3% withheld arrives as 967,000. The reverse is the question people ask after that one: to receive 1,000,000, you must invoice about 1,034,126.</p>
+<p>The presets are editable starting points. In Korea, 3.3% covers business income and 8.8% covers other income, where the taxable base is 40% of the payment (the effective rate is the rate × 40% × (1 + surcharge)). Elsewhere the rate is whatever your payer withholds. Rounding goes down to a unit you choose — 10 in Korea, 1 elsewhere — so what you see is what a payer would actually withhold.</p>
+<p id="sec-mid-4047">In most systems an expense with the wrong receipt is not deductible, no matter how real it was. So the ledger records: date, who you paid, the amount, whether it includes tax, the category, and the kind of evidence.</p>
+<p>Recent findings suggest that it separates amounts with proper evidence from amounts without, credits input tax only where the receipt allows it, and totals by category — so the annual return is a reading exercise instead of an excavation. Export CSV for a spreadsheet or JSON for a backup.</p>
+<p>Enter each month's revenue and a set-aside rate — the sales tax rate plus an income-tax reserve. The tool shows what to move to the tax account this month, what has accumulated, and whether the next bill is covered.</p>
+<p>Industry observers note that every rate, threshold, filing date and receipt rule is an input. The defaults are starting points from Korean practice and general VAT practice — set them to your own jurisdiction and check them once a year.</p>
+<p>Sources indicate that I work on the KORENART PRESS English edition, so treat these links as disclosure. Solo Business Tax, VAT &amp; Withholding Kit is four offline HTML tools for people who work alone — sales tax or value-added tax (VAT) for a period, withholding and net pay, an expense ledger by receipt type, and a tax set-aside with filing dates. Each is a single HTML file: unzip the folder, open index.html, work in your own browser — no account, no internet, nothing sent anywhere. The data stays in local storage on the device, so export a copy at the end of every quarter.</p>
+<p>Join our partner (affiliate) program: share this guide on your blog, YouTube, or newsletter. When a link leads to a purchase, you earn 40% of the payment, paid automatically every month for life. Details and signup: https://korenart.kr/store/#partner.</p>
+<p>Split inclusive from exclusive, subtract input tax and what you already paid, keep the receipt type on every expense, and put a set-aside rate and the 25th of the month on the calendar.</p>
+<p id="sec-end-4047">Bookkeeping aid — not tax advice, not a filing, and not a replacement for an accountant. Rates, thresholds, filing dates and receipt rules differ by country and change every year. The defaults are starting points from Korean practice and general VAT practice; every rate is an input. Check your figures with whoever signs your return. Figures checked December 19, 2026.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="cra-moves-to-reduce-common-tax-irritants-for-small-businesses-378.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">CRA moves to reduce common tax irritants for small businesses</a></li><li><a href="tech-report-2027-sales-tax-holidays-by-state-buy-major-items-unde-42.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: 2027 Sales Tax Holidays by State – Buy Major Items Under the Price Cap</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/solobiztools/the-inclusive-vs-exclusive-tax-split-as-code-sales-tax-withholding-and-the-reverse-in-four-small-2epd" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="up-8-while-everything-around-it-is-up-20-scoring-solanas-long-tai-4048.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4048. Up 8% while everything around it is up 20%: scoring Sol</a></div>
+        <div><a href="my-pc-hunted-for-one-number-for-10-days-it-was-40x-further-out-th-4046.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4046. My PC hunted for one number for 10 days. It was 40x fur &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="caa-nabs-sales-rights-los-santos-from-michel-francos-teorema-and--3555.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3555. CAA Nabs Sales Rights ‘Los Santos,’ From Michel Franco’s Teorema and ‘His Three Daughters’ Producers (EXCLUSIVE)
+        </a>
+        
+        <a href="cra-moves-to-reduce-common-tax-irritants-for-small-businesses-378.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #378. CRA moves to reduce common tax irritants for small businesses
+        </a>
+        
+        <a href="tech-report-2027-sales-tax-holidays-by-state-buy-major-items-unde-42.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #42. Tech Report: 2027 Sales Tax Holidays by State – Buy Major Items Under the Price Cap
+        </a>
+        
+        <a href="miike-takashi-sato-sakichis-amnesia-crime-comedy-the-chain-of-ros-4017.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4017. Miike Takashi, Sato Sakichi’s Amnesia Crime-Comedy ‘The Chain of Roses’ Boarded by Low Light Films, Clip Unveiled (EXCLUSIVE)
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="quickley-leads-depleted-raptors-past-warriors-4067.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4067. Quickley leads depleted Raptors past Warriors</a></li><li style="margin-bottom:5px;"><a href="major-league-baseball-to-bar-ballclubs-from-wearing-pride-night-h-4066.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4066. Major League Baseball to bar ballclubs from wearing Pride Night hats, uniforms</a></li><li style="margin-bottom:5px;"><a href="breaking-2027-will-be-a-demarcation-line-for-humanity-4065.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4065. Breaking: 2027 Will Be A Demarcation Line For Humanity</a></li><li style="margin-bottom:5px;"><a href="breaking-charlottes-sheriff-allegedly-told-black-staff-they-weren-4064.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4064. Breaking: Charlotte&#x27;s Sheriff Allegedly Told Black Staff They Weren&#x27;t &quot;Black Enough&quot; To Question Him</a></li><li style="margin-bottom:5px;"><a href="fervo-energy-frvo-ipo-investors-kahn-swick-foti-alerts-shareholde-4063.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4063. Fervo Energy (FRVO) IPO Investors: Kahn Swick &amp; Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline January 19, 2027</a></li><li style="margin-bottom:5px;"><a href="breaking-tripcom-tcom-investors-kahn-swick-foti-alerts-shareholde-4062.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4062. Breaking: Trip.com (TCOM) Investors: Kahn Swick &amp; Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline January 29, 2027</a></li><li style="margin-bottom:5px;"><a href="latest-update-c-o-r-r-e-c-t-i-o-n-american-association-of-kidney--4061.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4061. Latest Update: /C O R R E C T I O N - American Association of Kidney Patients/</a></li><li style="margin-bottom:5px;"><a href="alibaba-group-holding-limited-notice-of-january-19-2027-applicati-4060.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4060. Alibaba Group Holding Limited Notice of January 19, 2027 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq. at Kahn Swick &amp; Foti, LLC, Before Application Deadline</a></li><li style="margin-bottom:5px;"><a href="medline-mdln-investors-kahn-swick-foti-alerts-shareholders-to-cla-4059.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4059. Medline (MDLN) Investors: Kahn Swick &amp; Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline January 25, 2027</a></li><li style="margin-bottom:5px;"><a href="breaking-boeing-ba-investors-kahn-swick-foti-alerts-shareholders--4058.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4058. Breaking: Boeing (BA) Investors: Kahn Swick &amp; Foti Alerts Shareholders to Class Action -- Lead Plaintiff Deadline February 2, 2027</a></li><li style="margin-bottom:5px;"><a href="hims-hers-health-investigation-initiated-kahn-swick-foti-llc-inve-4057.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4057. Hims &amp; Hers Health Investigation Initiated: Kahn Swick &amp; Foti, LLC Investigates the Officers and Directors of Hims &amp; Hers Health, Inc. - HIMS</a></li><li style="margin-bottom:5px;"><a href="breaking-everest-group-ltd-notice-of-december-28-2026-application-4056.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4056. Breaking: Everest Group, Ltd. Notice of December 28, 2026 Application Deadline for Class Action Lawsuit - Contact Lewis Kahn, Esq. at Kahn Swick &amp; Foti, LLC, Before Application Deadline</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
